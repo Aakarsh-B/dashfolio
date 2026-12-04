@@ -1273,3 +1273,5 @@ h2.h3{font:600 28px/1.2 var(--disp);letter-spacing:-.025em}
 .l-hero h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;letter-spacing:-.035em}
 .l-hero h1{font-size:clamp(25px,4.6vw,40px)}
 @media(max-width:380px){.l-hero h1{font-size:22px;letter-spacing:-.03em}}
+/* v3.3: the trail is painted by JS as inline background-image, so the copy is always visible and empty by default */
+.gl-c,.glow:hover .gl-c,.glow.lit .gl-c{opacity:1;background-image:none;-webkit-background-clip:text;background-clip:text;transition:none}

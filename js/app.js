@@ -620,16 +620,30 @@ if(!HASH&&location.hash.startsWith('#/')){const [r0,qs]=location.hash.slice(1).s
 render();
 if(location.hash&&!location.hash.startsWith('#/')){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
 
-/* ---------- Headline spotlight ----------
-   A second copy of the heading sits on top, clipped to the letters; its gradient follows the cursor (fine pointers only). */
+/* ---------- Headline colour trail ----------
+   Same idea as Rakshit Keswani's hero (our own code): every bit of cursor movement over the heading drops a soft
+   radial blob of brand colour at that spot, with a little random size and colour mix. A second copy of the text,
+   clipped to the letters, shows the blobs; they fade out over about a second and a half, so the colour trails the mouse. */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
- // Lit only while the cursor is over the heading; the light eases after the cursor instead of snapping.
- let g=null,tx=0,ty=0,x=0,y=0,raf=0;
- const tick=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;if(g){g.style.setProperty('--x',x+'px');g.style.setProperty('--y',y+'px')}
-  raf=g&&(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5)?requestAnimationFrame(tick):0};
+ const PAL={light:['#2f56f5','#4f73ff','#40c8ff','#6a5cff','#1f3fd1'],dark:['#8ea6ff','#6d8bff','#5fd6ff','#b29bff','#a9c0ff']};
+ const LIFE=1500,MAX=14,GAP=18;let g=null,blobs=[],raf=0,lx=-1e3,ly=-1e3;
+ const pick=a=>a[Math.random()*a.length|0];
+ const hex=(c,a)=>{const n=parseInt(c.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a.toFixed(3)})`};
+ const paint=()=>{const now=performance.now();
+  document.querySelectorAll('.glow').forEach(el=>{
+   const own=blobs.filter(b=>b.el===el&&now-b.t<LIFE),c=el.querySelector('.gl-c');if(!c)return;
+   c.style.backgroundImage=own.length?own.map(b=>{const a=Math.max(0,1-(now-b.t)/LIFE)**1.4;
+    return `radial-gradient(${b.w}px ${b.h}px at ${b.x}px ${b.y}px,${b.c.map((k,i)=>hex(k,a)+' '+[0,30,60,80][i]+'%').join(',')},transparent 100%)`}).join(','):'none';
+  });
+  blobs=blobs.filter(b=>now-b.t<LIFE);raf=blobs.length?requestAnimationFrame(paint):0;
+ };
  document.addEventListener('pointermove',e=>{
-  const h=e.target.closest&&e.target.closest('.glow');
-  if(h!==g){if(g)g.classList.remove('lit');g=h;if(!g)return;const r=g.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;g.classList.add('lit')}
-  if(!g)return;const r=g.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!raf)raf=requestAnimationFrame(tick);
+  const el=e.target.closest&&e.target.closest('.glow');if(!el)return;
+  const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(el!==g){g=el;lx=-1e3}
+  if(Math.hypot(x-lx,y-ly)<GAP)return;lx=x;ly=y;
+  const pal=el.closest('.foot')?PAL.dark:PAL.light,s=parseFloat(getComputedStyle(el).fontSize)/48,w=(100+Math.random()*80)*s;
+  blobs.push({el,x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(w*.85),c:[pick(pal),pick(pal),pick(pal),pick(pal)],t:performance.now()});
+  if(blobs.length>MAX)blobs.shift();if(!raf)raf=requestAnimationFrame(paint);
  },{passive:true});
 }
