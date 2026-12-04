@@ -84,9 +84,6 @@ const story=()=>`<ol class="journey">${STORY.map(jrow).join('')}<li class="jrow 
 const yr=d=>d.replace(/\b[A-Z][a-z]{2} /g,'').replace(' – ','–');
 // One row per company, titled with the role I joined as; early freelance and teaching stay on the Experience page.
 const ROLES=EXPERIENCE.filter(c=>c.logo).map(c=>{const f=c.roles[c.roles.length-1],l=c.roles[0];return {t:f.t.split(',')[0],co:c.co.replace(/ \(.*\)/,''),d:yr(f.d.split(' – ')[0]+' – '+l.d.split(' – ')[1]),logo:c.logo}});
-// Logo row under the hero: the tech companies, logos tinted to ink.
-const TECH=BRANDS.filter(b=>['BiteSpeed','CloudEagle.ai','Hexnode','Mavion'].includes(b.n));
-const logos=()=>`<section class="l-logos"><div class="wrap"><p class="l-eye">The tech brands I design for</p><ul>${TECH.map(b=>`<li><a href="${b.url}" target="_blank" rel="noopener"><img src="images/brands/${b.logo}" alt="${b.n}" height="26" loading="lazy"></a></li>`).join('')}</ul></div></section>`;
 const journey=()=>`<ul class="jt">${ROLES.map(r=>`<li class="rv"><b>${r.t}</b><span class="jt-co">${r.logo?`<img src="${r.logo}" alt="" width="18" height="18">`:''}${r.co}</span><span class="jt-d">${r.d}</span></li>`).join('')}</ul>`;
 const HOME_TOOLS=['style-guide','webflow-speed','palette-generator','contrast-checker'];
 const ME=WORLD.find(w=>w.src.endsWith('me.jpg'));
@@ -96,7 +93,7 @@ const home=()=>`<section class="l-hero"><div class="wrap">
 ${glow('h1','I make SaaS brands look credible, and make their pages and ads pull their weight.')}
 <p class="l-lead">Brand Designer at <a href="experience">BiteSpeed</a>. Five years of brand, web and growth design for SaaS teams. The craft matters, and so do the numbers it moves.</p>
 <div class="btns"><a class="btn p" href="work-with-me">Work with me</a><a class="btn" href="resume.html" target="_blank" rel="noopener">Resume ↗</a></div>
-</div></section>${logos()}
+</div></section>
 <section class="l-sec" id="work"><div class="wrap"><h2 class="l-h">Work</h2>
 <div class="wcards">${PROJECTS.slice(0,4).map(wcard).join('')}</div>
 <h2 class="l-h l-h2">More projects</h2><div class="mgrid">${PROJECTS.slice(4,8).map(mcard).join('')}</div>

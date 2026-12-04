@@ -622,13 +622,14 @@ if(location.hash&&!location.hash.startsWith('#/')){const t=document.getElementBy
 
 /* ---------- Headline spotlight ----------
    A second copy of the heading sits on top, clipped to the letters; its gradient follows the cursor (fine pointers only). */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.addEventListener('pointermove',e=>{
- // Anywhere inside the heading's section counts, so the colour follows the cursor around, not just over the letters.
- document.querySelectorAll('.glow').forEach(g=>{
-  const box=(g.closest('section,header,footer')||g).getBoundingClientRect();
-  const on=e.clientX>=box.left&&e.clientX<=box.right&&e.clientY>=box.top&&e.clientY<=box.bottom;
-  g.classList.toggle('lit',on);if(!on)return;
-  const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px');
- });
-},{passive:true});
-document.addEventListener('pointerleave',()=>document.querySelectorAll('.glow.lit').forEach(g=>g.classList.remove('lit')));
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ // Lit only while the cursor is over the heading; the light eases after the cursor instead of snapping.
+ let g=null,tx=0,ty=0,x=0,y=0,raf=0;
+ const tick=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;if(g){g.style.setProperty('--x',x+'px');g.style.setProperty('--y',y+'px')}
+  raf=g&&(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5)?requestAnimationFrame(tick):0};
+ document.addEventListener('pointermove',e=>{
+  const h=e.target.closest&&e.target.closest('.glow');
+  if(h!==g){if(g)g.classList.remove('lit');g=h;if(!g)return;const r=g.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;g.classList.add('lit')}
+  if(!g)return;const r=g.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!raf)raf=requestAnimationFrame(tick);
+ },{passive:true});
+}
