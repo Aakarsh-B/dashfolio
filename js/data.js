@@ -90,7 +90,7 @@ const BOARD = [
 {id:'travel',src:'images/board/travel.jpg',alt:'A palace in Udaipur lit up at night',caption:'Udaipur, after dark',color:'var(--a3)',x:74,y:3,r:3},
 {id:'coffee',src:'images/board/coffee.jpg',alt:'Iced coffee next to an open laptop on a café table',caption:'coffee first, pixels later',color:'var(--tile)',x:12,y:50,r:5},
 {id:'run',src:'images/board/run.jpg',alt:'Garmin watch showing 38 hours of recovery after a run',caption:'long runs, longer recovery',color:'var(--a2)',x:40,y:52,r:-2},
-{id:'tools',note:true,caption:'currently: Claude maxxxing',color:'var(--a3)',x:68,y:56,r:6}];
+{id:'tools',note:true,caption:'currently: Claudemaxxxing',color:'var(--a3)',x:68,y:56,r:6}];
 
 // Experience, from the resume (Oct 2026; AI Ads vertical added Nov 2026). Newest first; a company can hold several roles.
 const EXPERIENCE = [
