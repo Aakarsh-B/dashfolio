@@ -617,3 +617,10 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(!HASH&&location.hash.startsWith('#/')){const [r0,qs]=location.hash.slice(1).split('?');history.replaceState({},'',new URL(tidy(r0).slice(1)+(qs?'?'+qs:''),document.baseURI))}
 render();
 if(location.hash&&!location.hash.startsWith('#/')){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+
+/* ---------- Headline spotlight ----------
+   A second copy of the heading sits on top, clipped to the letters; its gradient follows the cursor (fine pointers only). */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.addEventListener('pointermove',e=>{
+ const g=e.target.closest&&e.target.closest('.glow');if(!g)return;
+ const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px');
+},{passive:true});
