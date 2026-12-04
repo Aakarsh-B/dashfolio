@@ -74,19 +74,30 @@ const story=()=>`<ol class="metro">${STORY.map((c,i)=>`<li class="stop rv"><span
 const pin=(b,attrs='')=>{const t=attrs?'div':'figure',c=attrs?'div class="cap"':'figcaption';return `<${t} class="pin${b.note?' note':''}" style="--r:${b.r}deg;--c:${b.color}" ${attrs}>${b.note?'':`<img src="${b.src}" alt="${b.alt||b.caption}" draggable="false">`}<${c}>${b.caption}</${c.split(' ')[0]}></${t}>`};
 const board=()=>`<div class="board" id="board" role="region" aria-label="Photo board. Tab to a photo, arrow keys move it, Enter opens it."></div><div class="board-foot"><span>Go on, drag them around.</span><button class="btn sm" id="reset" type="button">Tidy up</button></div>`;
 
-const home=()=>`<section class="band dark hero"><div class="wrap">
-<p class="where"><i class="live" aria-hidden="true"></i>Brand designer · Bengaluru · open to freelance</p>
-<h1>Aakarsh B</h1>
-<p class="lead">I make SaaS brands look credible, and make their pages and ads pull their weight.</p>
-${heroCards()}</div></section>${fade('d2l')}
-${sec('work','light',`<h2>Design that<br>pulls its weight</h2><p class="lead">Five years of brand, web and growth design for SaaS teams. The craft matters, and so do the numbers it moves.</p>
-<div class="stats">${STATS.map(s=>`<div class="stat rv"><span class="ic">${SVG(ICON[s[0]],16)}</span><b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div>
-<h3 class="h3">Things I've made</h3><div class="tiles">${PROJECTS.slice(0,6).map(tile).join('')}</div><div class="sec-cta"><a class="btn sm" href="projects">See all ${PROJECTS.length} projects →</a><a class="btn sm" href="work-with-me">Work with me</a></div>
-`)}
-${fade('l2d')}${sec('tools','dark',`<h2>Tools,<br>free forever</h2><p class="lead">Small things I built for designers and marketers. They run in your browser: no sign-up, no uploads, no catch.</p><div class="ttools">${FREE.map(toolTile).join('')}</div><div class="sec-cta"><a class="btn sm dk" href="tools">All tools →</a></div>`)}
-${fade('d2l')}${sec('words','light',`<h2 class="c">Kind words,<br>unedited</h2><div class="stack" id="stack" aria-roledescription="carousel">${QUOTES.map(qcard).join('')}</div><p class="stack-hint">Flick the card to read the next one</p>`)}
-${fade('l2d')}${sec('story','dark',`<h2>The long<br>way round</h2><p class="lead">Five stops between a computer science degree and designing for growth.</p>${story()}`)}${fade('d2l')}
-${sec('life','light',`<h2>Off the clock</h2><p class="lead">Rides, runs, travel, coffee, and a cat who runs the house.</p>${board()}`)}`;
+// v2 home. Section ideas borrowed (not copied) from five portfolios:
+// big name + meta (Cole Holyoake), dotted experience rows (Rakshit Keswani), a ticker strip and numbered work rows
+// (Lipika Shantharam), mono labels and two-up "more work" cards (Aditya Muralidhar), colour-blocked cards (Urjasi Dutta).
+const yrs=c=>c.roles.length>1?c.roles[c.roles.length-1].d.split(' – ')[0].replace(/^\w+ /,'')+' – '+c.roles[0].d.split(' – ')[1].replace(/^\w+ /,''):c.roles[0].d.replace(/\b[A-Z][a-z]{2} /g,'');
+const xrow=c=>`<li>${c.logo?`<img src="${c.logo}" alt="" width="20" height="20">`:`<span class="xi" aria-hidden="true">${c.co[0]}</span>`}<b>${c.co.replace(/ \(.*\)/,'')}</b><span class="xr">${c.roles[0].t.split(',')[0]}</span><i aria-hidden="true"></i><span class="xd">${yrs(c)}</span></li>`;
+const TICK=[STATS[0][1],'+50% ad click-through','−50% cost per demo','50 → 84 landing page PageSpeed',STATS[2][1],'Open to freelance'];
+const ticker=()=>{const run=TICK.map(t=>`<span>${t}</span><i aria-hidden="true">✦</i>`).join('');return `<div class="tick" aria-label="${TICK.join(', ')}"><div class="tick-r" aria-hidden="true">${run}${run}</div></div>`};
+const wrow=(p,i)=>`<a class="wrow rv" href="projects/${p.id}"><div class="wtx"><span class="mono">/ 0${i+1}</span><h3>${p.t}</h3><p>${p.s}</p><span class="wlink">View case study →</span><div class="wfoot"><ul class="tags">${(p.made||[]).slice(0,3).map(m=>`<li>${m}</li>`).join('')}</ul><span class="mono">/ ${p.ty}${p.when?' / '+p.when:''}</span></div></div><div class="wimg"><img src="${coverSm(p)}" srcset="${coverSm(p)} 600w, ${cover(p)} 1200w" sizes="(max-width:760px) 92vw, 560px" width="1200" height="900" alt="${p.t} cover" ${i<1?'':'loading="lazy"'}></div></a>`;
+const mcard=p=>`<a class="mcard rv" href="projects/${p.id}"><div class="mimg"><img src="${coverSm(p)}" width="600" height="450" alt="${p.t} cover" loading="lazy"></div><div class="mtx"><h3>${p.t}</h3><span class="mono">${p.ty}</span></div><span class="marr" aria-hidden="true">↗</span></a>`;
+const jrow=c=>`<li class="jrow rv"><span class="mono">${c.y}</span><div><h3>${c.t}</h3>${c.p.map(x=>`<p>${x}</p>`).join('')}${c.link?`<a class="wlink" href="${c.link[1]}">${c.link[0]} →</a>`:''}</div><div class="jimg" aria-hidden="true">${c.img.slice(0,2).map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div></li>`;
+const home=()=>`<section class="v-hero"><div class="wrap">
+<div class="v-name"><h1>Aakarsh B</h1><ul class="v-meta"><li><i class="live" aria-hidden="true"></i>Brand designer · open to freelance</li><li>Based in Bengaluru</li></ul></div>
+<p class="v-lead">I make SaaS brands look credible, and make their pages and ads pull their weight.</p>
+<div class="v-xp"><span class="mono lbl">Experience</span><ul>${EXPERIENCE.slice(0,3).map(xrow).join('')}</ul></div>
+</div></section>${ticker()}
+<section class="v-sec" id="work"><div class="wrap"><div class="v-h"><h2>Things I've made</h2><span class="v-yr">’20 – ’26</span></div>
+<p class="v-sub">Five years of brand, web and growth design for SaaS teams. The craft matters, and so do the numbers it moves.</p>
+<div class="wrows">${PROJECTS.slice(0,4).map(wrow).join('')}</div>
+<span class="mono lbl">Other projects</span><div class="mgrid">${PROJECTS.slice(4,8).map(mcard).join('')}</div>
+<div class="sec-cta"><a class="btn sm" href="projects">See all ${PROJECTS.length} projects →</a><a class="btn sm" href="work-with-me">Work with me</a></div></div></section>
+<section class="v-sec v-dark" id="tools"><div class="wrap"><div class="v-h"><h2>Tools, <em>free forever</em></h2></div><p class="v-sub">Small things I built for designers and marketers. They run in your browser: no sign-up, no uploads, no catch.</p><div class="ttools bento">${FREE.map(toolTile).join('')}</div><div class="sec-cta"><a class="btn sm dk" href="tools">All tools →</a></div></div></section>
+<section class="v-sec" id="words"><div class="wrap"><div class="v-h"><h2>Kind words, <em>unedited</em></h2></div><div class="stack" id="stack" aria-roledescription="carousel">${QUOTES.map(qcard).join('')}</div><p class="stack-hint">Flick the card to read the next one</p></div></section>
+<section class="v-sec v-tint" id="story"><div class="wrap"><div class="v-h"><h2>The long way round</h2></div><p class="v-sub">Five stops between a computer science degree and designing for growth.</p><ol class="journey">${STORY.map(jrow).join('')}<li class="jrow end"><span class="mono">Next</span><div><h3>Your brand?</h3><p>I take on a few freelance projects alongside my work at BiteSpeed.</p><a class="wlink" href="work-with-me">Work with me →</a></div></li></ol></div></section>
+<section class="v-sec" id="life"><div class="wrap"><div class="v-h"><h2>Off the clock</h2></div><p class="v-sub">Rides, runs, travel, coffee, and a cat who runs the house.</p>${board()}</div></section>`;
 
 /* ---------- Inner pages ---------- */
 const head=(t,lead,extra='')=>`<header class="ph-head"><h1>${t}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</header>`;
