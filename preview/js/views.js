@@ -67,44 +67,43 @@ const heroCards=()=>`<div class="route">${ROUTE.map(r=>`<a class="cp${Array.isAr
 
 const STATS=[['figma',`5+ years in design`,'Brand, web and growth design at BiteSpeed, CloudEagle.ai and Hexnode.'],['chart','+50% ad click-through','From creative testing on BiteSpeed\'s paid campaigns.'],['bolt',`${(Math.floor(USES/100)*100).toLocaleString('en-IN')}+ Figma duplicates`,'Free community files other designers actually use.']];
 
-// The story as a metro line: one stop per chapter, each with its year, a few lines and two pictures.
-const story=()=>`<ol class="metro">${STORY.map((c,i)=>`<li class="stop rv"><span class="yr">${c.y}</span><div class="sb"><h3>${c.t}</h3>${c.p.map(x=>`<p>${x}</p>`).join('')}${c.link?`<a class="more lt" href="${c.link[1]}">${c.link[0]} →</a>`:''}</div><div class="sp2" aria-hidden="true">${c.img.slice(0,2).map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div></li>`).join('')}<li class="stop end"><span class="yr">Next</span><div class="sb"><h3>Your brand?</h3><p>I take on a few freelance projects alongside my work at BiteSpeed.</p><a class="more lt" href="work-with-me">Work with me →</a></div></li></ol>`;
 
 // The photo board: polaroids and sticky notes you can drag around (positions saved per visitor).
 const pin=(b,attrs='')=>{const t=attrs?'div':'figure',c=attrs?'div class="cap"':'figcaption';return `<${t} class="pin${b.note?' note':''}" style="--r:${b.r}deg;--c:${b.color}" ${attrs}>${b.note?'':`<img src="${b.src}" alt="${b.alt||b.caption}" draggable="false">`}<${c}>${b.caption}</${c.split(' ')[0]}></${t}>`};
 const board=()=>`<div class="board" id="board" role="region" aria-label="Photo board. Tab to a photo, arrow keys move it, Enter opens it."></div><div class="board-foot"><span>Go on, drag them around.</span><button class="btn sm" id="reset" type="button">Tidy up</button></div>`;
 
-// v2 home. Section ideas mixed from five portfolios (none copied): big name + meta (Cole Holyoake), dotted
-// experience rows (Rakshit Keswani), ticker strip and numbered work rows (Lipika Shantharam), mono labels, framed
-// images and two-up "other projects" (Aditya Muralidhar), colour-blocked cards (Urjasi Dutta).
-const yrs=c=>c.roles.length>1?c.roles[c.roles.length-1].d.split(' – ')[0].replace(/^\w+ /,'')+' – '+c.roles[0].d.split(' – ')[1].replace(/^\w+ /,''):c.roles[0].d.replace(/\b[A-Z][a-z]{2} /g,'');
-const xrow=c=>`<li>${c.logo?`<img src="${c.logo}" alt="" width="20" height="20">`:`<span class="xi" aria-hidden="true">${c.co[0]}</span>`}<b>${c.co.replace(/ \(.*\)/,'')}</b><span class="xr">${c.roles[0].t.split(',')[0]}</span><i aria-hidden="true"></i><span class="xd">${yrs(c)}</span></li>`;
-const TICK=[STATS[0][1],'+50% ad click-through','−50% cost per demo','50 → 84 landing page PageSpeed',STATS[2][1],'Open to freelance'];
-const ticker=()=>{const run=TICK.map(t=>`<span>${t}</span><i aria-hidden="true">✦</i>`).join('');return `<div class="tick" aria-label="${TICK.join(', ')}"><div class="tick-r" aria-hidden="true">${run}${run}</div></div>`};
-const frame=(p,lazy)=>`<div class="frame"><img src="${coverSm(p)}" srcset="${coverSm(p)} 600w, ${cover(p)} 1200w" sizes="(max-width:760px) 86vw, 520px" width="1200" height="900" alt="${p.t} cover" ${lazy?'loading="lazy"':''}></div>`;
-const wrow=(p,i)=>`<a class="wrow rv" href="projects/${p.id}"><div class="wtx"><span class="mono">/ 0${i+1}</span><h3>${p.t}</h3><p>${p.s}</p><span class="wlink">View case study →</span><div class="wfoot"><ul class="tags">${(p.made||[]).slice(0,3).map(m=>`<li>${m}</li>`).join('')}</ul><span class="mono">/ ${p.ty}${p.when?' / '+p.when:''}</span></div></div>${frame(p,i>0)}</a>`;
-const mcard=p=>`<a class="mcard rv" href="projects/${p.id}">${frame(p,1)}<div class="mtx"><h3>${p.t}</h3><span class="mono">${p.ty}</span></div><span class="marr" aria-hidden="true">↗</span></a>`;
+// v3 home: light and quiet, after Rakshit Keswani's portfolio (not copied): a small portrait, a one-line headline with a
+// cursor spotlight, big calm work panels, an about block with the photo pegboard, and the journey as a plain table.
+const glow=(tag,txt,cls='')=>`<${tag} class="glow${cls?' '+cls:''}"><span class="gl-t">${txt}</span><span class="gl-c" aria-hidden="true">${txt}</span></${tag}>`;
+const frame=(p,lazy)=>`<div class="frame"><img src="${coverSm(p)}" srcset="${coverSm(p)} 600w, ${cover(p)} 1200w" sizes="(max-width:760px) 86vw, 640px" width="1200" height="900" alt="${p.t} cover" ${lazy?'loading="lazy"':''}></div>`;
+const wcard=(p,i)=>`<a class="wcard rv" href="projects/${p.id}">${frame(p,i>0)}<div class="wc-t"><div><h3>${p.t}</h3><p>${p.s}</p></div><span class="wc-ty">${p.ty}</span></div></a>`;
+const mcard=p=>`<a class="mcard rv" href="projects/${p.id}"><div class="mframe"><img src="${coverSm(p)}" width="600" height="450" alt="${p.t} cover" loading="lazy"></div><h3>${p.t}</h3><p>${p.ty}</p></a>`;
 const jrow=c=>`<li class="jrow rv"><span class="jy">${c.y}</span><span class="jdot" aria-hidden="true"></span><div class="jb"><h3>${c.t}</h3>${c.p.map(x=>`<p>${x}</p>`).join('')}${c.link?`<a class="wlink" href="${c.link[1]}">${c.link[0]} →</a>`:''}</div><div class="jimg" aria-hidden="true">${c.img.slice(0,2).map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div></li>`;
+const story=()=>`<ol class="journey">${STORY.map(jrow).join('')}<li class="jrow end rv"><span class="jy">Next</span><span class="jdot" aria-hidden="true"></span><div class="jb"><h3>Your brand?</h3><p>I take on a few freelance projects alongside my work at BiteSpeed.</p><a class="wlink" href="work-with-me">Work with me →</a></div></li></ol>`;
+// Journey table: one row per role, newest first. Teaching roles carry the school in the title ("Tutor, Superprof").
+const yr=d=>d.replace(/\b[A-Z][a-z]{2} /g,'').replace(' – ','–');
+const ROLES=EXPERIENCE.flatMap(c=>c.roles.map(r=>{const t=c.co==='Teaching'?r.t.split(', '):[r.t,c.co.replace(/ \(.*\)/,'')];return {t:t[0],co:t[1],d:yr(r.d),logo:c.logo,k:+(r.d.match(/\d{4}/)||[0])[0]}})).sort((a,b)=>b.k-a.k);
+const journey=()=>`<ul class="jt">${ROLES.map(r=>`<li class="rv"><b>${r.t}</b><span class="jt-co">${r.logo?`<img src="${r.logo}" alt="" width="18" height="18">`:''}${r.co}</span><span class="jt-d">${r.d}</span></li>`).join('')}</ul>`;
 const HOME_TOOLS=['style-guide','webflow-speed','palette-generator','contrast-checker'];
 const ME=WORLD.find(w=>w.src.endsWith('me.jpg'));
-const life=()=>`<div class="life">${BOARD.filter(b=>b.src).map((b,i)=>`<figure class="lf rv${i===1?' big':''}"><img src="${b.src}" alt="${b.alt}" loading="lazy"><figcaption class="mono">${b.caption}</figcaption></figure>`).join('')}<div class="lf note rv"><span class="mono">Currently</span><b>${BOARD.find(b=>b.id==='tools').caption.replace(/^currently: /,'')}</b></div></div>`;
-const home=()=>`<section class="v-hero"><div class="wrap">
-<div class="vh-grid"><div class="vh-l"><p class="mono vh-meta"><i class="live" aria-hidden="true"></i>Brand designer · Bengaluru · open to freelance</p><h1>Aakarsh B</h1><p class="v-lead">I make SaaS brands look credible, and make their pages and ads pull their weight.</p><div class="btns"><a class="btn p" href="work-with-me">Work with me</a><a class="btn" href="./#work">See the work</a></div></div>
-<figure class="vh-me"><img src="${ME.src}" alt="${ME.alt}" width="600" height="750"><figcaption class="mono">${ME.caption}</figcaption></figure></div>
-<div class="v-xp"><span class="mono lbl">Experience</span><ul>${EXPERIENCE.slice(0,3).map(xrow).join('')}</ul></div>
-</div></section>${ticker()}
-<section class="v-sec" id="work"><div class="wrap"><div class="v-h"><h2>Things I've made</h2><span class="v-yr">’20 – ’26</span></div>
-<p class="v-sub">Five years of brand, web and growth design for SaaS teams. The craft matters, and so do the numbers it moves.</p>
-<div class="wrows">${PROJECTS.slice(0,4).map(wrow).join('')}</div>
-<span class="mono lbl">Other projects</span><div class="mgrid">${PROJECTS.slice(4,8).map(mcard).join('')}</div>
-<div class="sec-cta"><a class="btn sm" href="projects">See all ${PROJECTS.length} projects →</a><a class="btn sm" href="work-with-me">Work with me</a></div></div></section>
-<section class="v-sec v-dark" id="tools"><div class="wrap"><div class="v-h"><h2>Tools, <em>free forever</em></h2></div><p class="v-sub">Small things I built for designers and marketers. They run in your browser: no sign-up, no uploads, no catch.</p><div class="ttools bento">${FREE.filter(t=>HOME_TOOLS.includes(t[0])).map(toolTile).join('')}</div><div class="sec-cta"><a class="btn sm dk" href="tools">All tools →</a></div></div></section>
-<section class="v-sec" id="words"><div class="wrap"><div class="v-h"><h2>Kind words, <em>unedited</em></h2></div><div class="stack" id="stack" aria-roledescription="carousel">${QUOTES.map(qcard).join('')}</div><p class="stack-hint">Flick the card to read the next one</p></div></section>
-<section class="v-sec v-tint" id="story"><div class="wrap"><div class="v-h"><h2>The long way round</h2></div><p class="v-sub">Five stops between a computer science degree and designing for growth.</p><ol class="journey">${STORY.map(jrow).join('')}<li class="jrow end rv"><span class="jy">Next</span><span class="jdot" aria-hidden="true"></span><div class="jb"><h3>Your brand?</h3><p>I take on a few freelance projects alongside my work at BiteSpeed.</p><a class="wlink" href="work-with-me">Work with me →</a></div></li></ol></div></section>
-<section class="v-sec" id="life"><div class="wrap"><div class="v-h"><h2>Off the clock</h2></div><p class="v-sub">Rides, runs, travel, coffee, and a cat who runs the house.</p>${life()}</div></section>`;
+const home=()=>`<section class="l-hero"><div class="wrap">
+<img class="l-me" src="${ME.src}" alt="${ME.alt}" width="600" height="750">
+<p class="l-hi"><b>Aakarsh B</b><span>Brand designer · Bengaluru</span><span class="l-open"><i class="live" aria-hidden="true"></i>Open to freelance</span></p>
+${glow('h1','I make SaaS brands look credible, and make their pages and ads pull their weight.')}
+<p class="l-lead">Brand Designer at <a href="experience">BiteSpeed</a>. Five years of brand, web and growth design for SaaS teams. The craft matters, and so do the numbers it moves.</p>
+<div class="btns"><a class="btn p" href="work-with-me">Work with me</a><a class="btn" href="resume.html" target="_blank" rel="noopener">Resume ↗</a></div>
+</div></section>
+<section class="l-sec" id="work"><div class="wrap"><h2 class="l-h">Work</h2>
+<div class="wcards">${PROJECTS.slice(0,4).map(wcard).join('')}</div>
+<h2 class="l-h l-h2">More projects</h2><div class="mgrid">${PROJECTS.slice(4,8).map(mcard).join('')}</div>
+<a class="l-more" href="projects">See all ${PROJECTS.length} projects →</a></div></section>
+<section class="l-sec" id="tools"><div class="wrap"><h2 class="l-h">Tools, <em>free forever</em></h2><p class="l-sub">Small things I built for designers and marketers. They run in your browser: no sign-up, no uploads, no catch.</p><div class="ttools lt l-tools">${FREE.filter(t=>HOME_TOOLS.includes(t[0])).map(toolTile).join('')}</div><a class="l-more" href="tools">All tools →</a></div></section>
+<section class="l-sec" id="words"><div class="wrap"><h2 class="l-h">Kind words, <em>unedited</em></h2><div class="stack" id="stack" aria-roledescription="carousel">${QUOTES.map(qcard).join('')}</div><p class="stack-hint">Flick the card to read the next one</p></div></section>
+<section class="l-sec l-tint" id="life"><div class="wrap"><p class="l-eye">About me</p><h2 class="l-h">Designer at work. Curious human otherwise.</h2><p class="l-sub">I care less about the tool and more about what we're trying to achieve with it. I like getting involved beyond the design file: understanding the audience, thinking about conversion and improving the website.</p><p class="l-sub">Usually planning a ride, playing chess, travelling, or being managed by my cat.</p>${board()}</div></section>
+<section class="l-sec l-tint l-last" id="story"><div class="wrap"><h2 class="l-h">Journey</h2>${journey()}<a class="l-more" href="experience">Full experience →</a></div></section>`;
 
 /* ---------- Inner pages ---------- */
-const head=(t,lead,extra='')=>`<header class="ph-head"><h1>${t}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</header>`;
+const head=(t,lead,extra='')=>`<header class="ph-head">${glow('h1',t)}${lead?`<p class="lead">${lead}</p>`:''}${extra}</header>`;
 // Colour field: the native picker (a swatch you click) beside a hex box you can type or paste into.
 const cfield=(id,label,val)=>`<div class="cf"><label for="${id}">${label}</label><div class="cf-in"><input type="color" id="${id}P" value="${val}" aria-label="${label} picker"><input id="${id}" value="${val.toUpperCase()}" spellcheck="false" autocomplete="off" maxlength="7" inputmode="text"></div></div>`;
 const V={
@@ -115,7 +114,7 @@ const V={
 '/tools':()=>`${head('Tools, free forever','Small things I built for designers and marketers. They run entirely in your browser: no sign-up, no uploads, no catch. More are on the way.')}<div class="ttools lt">${FREE.map(toolTile).join('')}</div>`,
 '/writing':()=>`${head('Writing','Longer thoughts on design, process and the occasional expensive mistake. Each one opens on Medium.')}<div class="tiles">${WRITING.map(post).join('')}</div><a class="more" href="${WRITING_URL}" target="_blank" rel="noopener">Follow me on Medium ↗</a>`,
 '/freebies':()=>`${head('Freebies','Free Figma files I\'ve published. Duplicate them, take them apart and use them in your own work.')}<div class="tiles">${COMMUNITY.map(freebie).join('')}</div><a class="more" href="${COMMUNITY_URL}" target="_blank" rel="noopener">See everything on Figma ↗</a>`,
-'/about':()=>`<div class="ab"><figure class="ab-me"><img src="${ME.src}" alt="${ME.alt}" width="600" height="750"><figcaption><span class="mono">Based in</span><b>Bengaluru</b><span class="mono">Currently</span><b>${EXPERIENCE[0].co} · ${EXPERIENCE[0].roles[EXPERIENCE[0].roles.length-1].t}</b></figcaption></figure><div class="ab-tx">${head('About','I\'m a brand and visual designer who likes where craft meets business results. My work spans identity, websites, campaigns and presentations, from concept through production.')}<p class="lead">I care less about the tool and more about what we're trying to achieve with it. I like getting involved beyond the design file: understanding the audience, thinking about conversion and improving the website.</p><p class="lead">Designer at work. Curious human otherwise. Usually planning a ride, playing chess, travelling, or being managed by my cat.</p></div></div><h2 class="h3">Certificates</h2>${certs()}`,
+'/about':()=>`<div class="ab"><figure class="ab-me"><img src="${ME.src}" alt="${ME.alt}" width="600" height="750"><figcaption><span class="mono">Based in</span><b>Bengaluru</b><span class="mono">Currently</span><b>${EXPERIENCE[0].co} · ${EXPERIENCE[0].roles[EXPERIENCE[0].roles.length-1].t}</b></figcaption></figure><div class="ab-tx">${head('About','I\'m a brand and visual designer who likes where craft meets business results. My work spans identity, websites, campaigns and presentations, from concept through production.')}<p class="lead">I care less about the tool and more about what we're trying to achieve with it. I like getting involved beyond the design file: understanding the audience, thinking about conversion and improving the website.</p><p class="lead">Designer at work. Curious human otherwise. Usually planning a ride, playing chess, travelling, or being managed by my cat.</p></div></div><h2 class="h3">The long way round</h2><p class="lead ab-sl">Five stops between a computer science degree and designing for growth.</p>${story()}<h2 class="h3">Certificates</h2>${certs()}`,
 // Free tools. Each runs entirely in the visitor's browser: no uploads, no server.
 '/tools/image-compressor':()=>`${head('Image compressor','Make JPG, PNG and WebP images smaller, or turn them into WebP. It all happens in your browser, so your images never leave your device.')}
 <div class="tk">
