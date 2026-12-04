@@ -35,7 +35,7 @@ function renderNow(){
  if(!(firstRender&&main.dataset.pre===path()))main.innerHTML=html;
  main.removeAttribute('data-pre');
  $('nav').innerHTML=nav;menu(false);
- if(!$('brands').children.length)$('brands').innerHTML=brands();
+ if($('brands')&&!$('brands').children.length)$('brands').innerHTML=brands();
  document.title=key==='/'&&!proj?'Aakarsh B · Brand & Visual Designer in Bengaluru':(proj?proj.t:TITLES[key]||'Aakarsh B')+' · Aakarsh B · Brand Designer';
  motion(main,firstRender);firstRender=false;
  if($('stack'))initStack($('stack'));
@@ -60,6 +60,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
    The front card sits on top; drag it aside (or tap it) and it tucks in behind the others. */
 function initStack(el){
  let cards=[...el.querySelectorAll('.qc')];
+ const fit=()=>{cards.forEach(c=>c.style.height='auto');const h=Math.max(...cards.map(c=>c.offsetHeight));el.style.height=h+'px';cards.forEach(c=>c.style.height=h+'px')};
+ fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);
  const lay=()=>cards.forEach((c,i)=>{c.style.zIndex=cards.length-i;c.style.transform=`translate(${i*10}px,${-i*10}px) rotate(${i?2+i*1.5:-3}deg)`;c.style.opacity=i>2?0:1;c.setAttribute('aria-hidden',i?'true':'false')});
  const next=()=>{cards.push(cards.shift());lay()};
  lay();
@@ -621,6 +623,12 @@ if(location.hash&&!location.hash.startsWith('#/')){const t=document.getElementBy
 /* ---------- Headline spotlight ----------
    A second copy of the heading sits on top, clipped to the letters; its gradient follows the cursor (fine pointers only). */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.addEventListener('pointermove',e=>{
- const g=e.target.closest&&e.target.closest('.glow');if(!g)return;
- const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px');
+ // Anywhere inside the heading's section counts, so the colour follows the cursor around, not just over the letters.
+ document.querySelectorAll('.glow').forEach(g=>{
+  const box=(g.closest('section,header,footer')||g).getBoundingClientRect();
+  const on=e.clientX>=box.left&&e.clientX<=box.right&&e.clientY>=box.top&&e.clientY<=box.bottom;
+  g.classList.toggle('lit',on);if(!on)return;
+  const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px');
+ });
 },{passive:true});
+document.addEventListener('pointerleave',()=>document.querySelectorAll('.glow.lit').forEach(g=>g.classList.remove('lit')));

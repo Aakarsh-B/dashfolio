@@ -70,7 +70,7 @@ const STATS=[['figma',`5+ years in design`,'Brand, web and growth design at Bite
 
 // The photo board: polaroids and sticky notes you can drag around (positions saved per visitor).
 const pin=(b,attrs='')=>{const t=attrs?'div':'figure',c=attrs?'div class="cap"':'figcaption';return `<${t} class="pin${b.note?' note':''}" style="--r:${b.r}deg;--c:${b.color}" ${attrs}>${b.note?'':`<img src="${b.src}" alt="${b.alt||b.caption}" draggable="false">`}<${c}>${b.caption}</${c.split(' ')[0]}></${t}>`};
-const board=()=>`<div class="board" id="board" role="region" aria-label="Photo board. Tab to a photo, arrow keys move it, Enter opens it."></div><div class="board-foot"><span>Go on, drag them around.</span><button class="btn sm" id="reset" type="button">Tidy up</button></div>`;
+const board=()=>`<div class="board" id="board" role="region" aria-label="Photo board. Tab to a photo, arrow keys move it, Enter opens it."></div><div class="board-foot"><button class="btn sm" id="reset" type="button">Tidy up</button></div>`;
 
 // v3 home: light and quiet, after Rakshit Keswani's portfolio (not copied): a small portrait, a one-line headline with a
 // cursor spotlight, big calm work panels, an about block with the photo pegboard, and the journey as a plain table.
@@ -82,7 +82,11 @@ const jrow=c=>`<li class="jrow rv"><span class="jy">${c.y}</span><span class="jd
 const story=()=>`<ol class="journey">${STORY.map(jrow).join('')}<li class="jrow end rv"><span class="jy">Next</span><span class="jdot" aria-hidden="true"></span><div class="jb"><h3>Your brand?</h3><p>I take on a few freelance projects alongside my work at BiteSpeed.</p><a class="wlink" href="work-with-me">Work with me →</a></div></li></ol>`;
 // Journey table: one row per role, newest first. Teaching roles carry the school in the title ("Tutor, Superprof").
 const yr=d=>d.replace(/\b[A-Z][a-z]{2} /g,'').replace(' – ','–');
-const ROLES=EXPERIENCE.flatMap(c=>c.roles.map(r=>{const t=c.co==='Teaching'?r.t.split(', '):[r.t,c.co.replace(/ \(.*\)/,'')];return {t:t[0],co:t[1],d:yr(r.d),logo:c.logo,k:+(r.d.match(/\d{4}/)||[0])[0]}})).sort((a,b)=>b.k-a.k);
+// One row per company, titled with the role I joined as; early freelance and teaching stay on the Experience page.
+const ROLES=EXPERIENCE.filter(c=>c.logo).map(c=>{const f=c.roles[c.roles.length-1],l=c.roles[0];return {t:f.t.split(',')[0],co:c.co.replace(/ \(.*\)/,''),d:yr(f.d.split(' – ')[0]+' – '+l.d.split(' – ')[1]),logo:c.logo}});
+// Logo row under the hero: the tech companies, logos tinted to ink.
+const TECH=BRANDS.filter(b=>['BiteSpeed','CloudEagle.ai','Hexnode','Mavion'].includes(b.n));
+const logos=()=>`<section class="l-logos"><div class="wrap"><p class="l-eye">The tech brands I design for</p><ul>${TECH.map(b=>`<li><a href="${b.url}" target="_blank" rel="noopener"><img src="images/brands/${b.logo}" alt="${b.n}" height="26" loading="lazy"></a></li>`).join('')}</ul></div></section>`;
 const journey=()=>`<ul class="jt">${ROLES.map(r=>`<li class="rv"><b>${r.t}</b><span class="jt-co">${r.logo?`<img src="${r.logo}" alt="" width="18" height="18">`:''}${r.co}</span><span class="jt-d">${r.d}</span></li>`).join('')}</ul>`;
 const HOME_TOOLS=['style-guide','webflow-speed','palette-generator','contrast-checker'];
 const ME=WORLD.find(w=>w.src.endsWith('me.jpg'));
@@ -92,7 +96,7 @@ const home=()=>`<section class="l-hero"><div class="wrap">
 ${glow('h1','I make SaaS brands look credible, and make their pages and ads pull their weight.')}
 <p class="l-lead">Brand Designer at <a href="experience">BiteSpeed</a>. Five years of brand, web and growth design for SaaS teams. The craft matters, and so do the numbers it moves.</p>
 <div class="btns"><a class="btn p" href="work-with-me">Work with me</a><a class="btn" href="resume.html" target="_blank" rel="noopener">Resume ↗</a></div>
-</div></section>
+</div></section>${logos()}
 <section class="l-sec" id="work"><div class="wrap"><h2 class="l-h">Work</h2>
 <div class="wcards">${PROJECTS.slice(0,4).map(wcard).join('')}</div>
 <h2 class="l-h l-h2">More projects</h2><div class="mgrid">${PROJECTS.slice(4,8).map(mcard).join('')}</div>
