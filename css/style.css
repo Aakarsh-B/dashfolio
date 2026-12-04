@@ -1275,3 +1275,12 @@ h2.h3{font:600 28px/1.2 var(--disp);letter-spacing:-.025em}
 @media(max-width:380px){.l-hero h1{font-size:22px;letter-spacing:-.03em}}
 /* v3.3: the trail is painted by JS as inline background-image, so the copy is always visible and empty by default */
 .gl-c,.glow:hover .gl-c,.glow.lit .gl-c{opacity:1;background-image:none;-webkit-background-clip:text;background-clip:text;transition:none}
+/* v3.4 */
+.jrow{grid-template-columns:64px 28px minmax(0,1fr) 200px}
+.jrow::before,.jrow::after{left:calc(64px + 22px + 13px)}
+.jy{font:600 15px/1 var(--disp);letter-spacing:-.01em;color:var(--faint);padding-top:10px}
+.jb h3{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 10px;letter-spacing:-.03em}
+@media(max-width:760px){.jrow{grid-template-columns:28px minmax(0,1fr)}.jrow::before,.jrow::after{left:13px}.jy{padding-top:6px;font-size:14px}}
+.certs .tb img{aspect-ratio:auto;height:auto;object-fit:contain}
+.ctr{text-align:center}
+.soc a[aria-label="Behance"] svg{width:22px;height:22px}
