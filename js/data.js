@@ -191,5 +191,5 @@ const BRANDS = [
 {n:'Hexnode',url:'https://www.hexnode.com',logo:'hexnode.svg'},
 {n:'Mavion',url:'https://mavion.in',logo:'mavion.png'},
 {n:'Creativate',url:'https://creativate.in',logo:'creativate.svg'},
-{n:'Galeno Hygiene'},{n:'Education Today'},{n:'Wedding Memories'},{n:'Daksha Ayuretreat'},{n:'Assure'},{n:'Travel Memories'},{n:'Personova'}];
+{n:'Galeno Hygiene'},{n:'Education Today'},{n:'Wedding Memories'},{n:'Daksha Ayuretreat'},{n:'Assure'},{n:'Travel Memories'},{n:'Personova'},{n:'Sharda Greens'},{n:'Sudama Stays'},{n:'Enchantive Asia'}];
 const SHOW_LOGOS = false; // true shows the white logo files instead of names
