@@ -639,7 +639,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  };
  document.addEventListener('pointermove',e=>{
   const el=e.target.closest&&e.target.closest('.glow');if(!el)return;
-  const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const r=(el.querySelector('.gl-c')||el).getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   if(el!==g){g=el;lx=-1e3}
   if(Math.hypot(x-lx,y-ly)<GAP)return;lx=x;ly=y;
   const pal=el.closest('.foot')?PAL.dark:PAL.light,s=parseFloat(getComputedStyle(el).fontSize)/48,w=(100+Math.random()*80)*s;

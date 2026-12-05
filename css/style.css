@@ -1284,3 +1284,5 @@ h2.h3{font:600 28px/1.2 var(--disp);letter-spacing:-.025em}
 .certs .tb img{aspect-ratio:auto;height:auto;object-fit:contain}
 .ctr{text-align:center}
 .soc a[aria-label="Behance"] svg{width:22px;height:22px}
+/* v3.5: the colour copy reaches past the line box so descenders (p, g, y) get colour too; padding keeps the text aligned */
+.gl-c{inset:-.15em -.1em -.35em;padding:.15em .1em 0}
