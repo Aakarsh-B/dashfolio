@@ -21,7 +21,7 @@ const tpl=stamp(fs.readFileSync(path.join(root,'index.html'),'utf8'))
 // A copy in a sub-folder (or 404.html, at any depth) resolves every relative link from the site root.
 const rel=(html,pre)=>html.replace('<meta charset="utf-8">',`<meta charset="utf-8">\n<base href="${pre}">`);
 const src=f=>fs.readFileSync(path.join(root,f),'utf8');
-const data=new Function(src('js/data.js')+';'+src('js/views.js')+';return {PROJECTS,COMMUNITY,page}')();
+const data=new Function(src('js/data.js')+';'+src('js/views.js')+';return {PROJECTS,COMMUNITY,SERVICES,FREE,page}')();
 const PROJ=Object.fromEntries(data.PROJECTS.map(p=>['projects/'+p.id,p]));
 // Fill the sidebar, page content and tab bar for one route, as app.js would on load.
 const fill=(html,route)=>{const p=data.page(route);return html
@@ -32,20 +32,23 @@ const fill=(html,route)=>{const p=data.page(route);return html
 const SITE=(process.env.SITE_URL||'').replace(/\/$/,'');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const base='Aakarsh B · Brand Designer';
-const HOME=['Aakarsh B · Brand & Visual Designer in Bengaluru','Aakarsh B is a brand and visual designer in Bengaluru, formerly at CloudEagle.ai. Brand identities, websites, Webflow builds and campaign creative.'];
+const HOME=['Aakarsh B · Brand & Visual Designer in Bengaluru','Aakarsh B is a brand designer in Bengaluru and Brand & Creative Lead at BiteSpeed: brand identities, websites, Webflow builds and ads for SaaS teams.'];
+// Search results cut titles near 60 characters and descriptions near 160: shorten the suffix, then trim at a word.
+const fitT=t=>t.length>60?t.replace(' · '+base,' · Aakarsh B'):t;
+const fitD=d=>{if(d.length<=158)return d;const c=d.slice(0,155);return c.slice(0,c.lastIndexOf(' ')).replace(/[,:;.\s]+$/,'')+'…'};
 const pages=[
  ['projects','Projects · '+base,'Brand identity, website and marketing design by Aakarsh B, including BiteSpeed, Bose Professional, Mavion and Creativate.'],
  ['experience','Experience · '+base,'5+ years of brand, web and growth design across SaaS and marketing teams: BiteSpeed, CloudEagle.ai, Hexnode.'],
  ['work-with-me','Work with me · '+base,'Hire Aakarsh B for freelance brand identity, websites, landing pages, decks and campaign creative for startups and SaaS teams.'],
- ['tools','Free design tools · '+base,'Free tools for designers and marketers by Aakarsh B: style guide from any website, link preview checker, Webflow speed check, text match cut videos, image compressor and WebP converter, palette generator and contrast checker. No sign-up, no uploads.'],
+ ['tools','Free design tools · '+base,'Free browser tools for designers and marketers by Aakarsh B: style guide from any site, link preview checker, Webflow speed check and more. No sign-up.'],
  ['tools/text-match-cut','Free text match cut video maker · '+base,'Make a text match cut video for free: your phrase stays highlighted while newspapers and web pages flash past. MP4, no watermark, no sign-up.'],
  ['tools/image-compressor','Free image compressor and WebP converter · '+base,'Compress JPG, PNG and WebP images and convert them to WebP for free, right in your browser. No uploads, no sign-up.'],
  ['tools/palette-generator','Free colour palette generator · '+base,'Lock the colours you love and generate the rest, up to five, then export full 50–950 scales as CSS, Tailwind, JSON or PNG. Free, in your browser.'],
  ['tools/image-palette','Free palette from image · '+base,'Pull the main colours out of any photo or screenshot, or click to pick an exact colour. Copy hex codes or open them in the palette generator. Free, in your browser.'],
  ['tools/contrast-checker','Free colour contrast checker · '+base,'Check text and background colours against WCAG 2.2 AA and AAA, and get the nearest colour that passes. Free, in your browser.'],
  ['tools/style-guide','Free style guide from any website · '+base,'Paste any website and get its brand colours, fonts and type scale on one sheet. Copy it into Figma as editable SVG, download a PNG or copy CSS variables. Free.'],
- ['tools/link-preview','Free link preview checker · '+base,'See how any link looks when shared on LinkedIn, X, Facebook, Slack, WhatsApp, iMessage and in Google. Check the title, description and share image, with fixes for Webflow. Free.'],
- ['tools/webflow-speed','Webflow speed check · '+base,'Free Lighthouse-style audit for Webflow sites: a stable speed score, SEO and accessibility checks, broken links, staging indexing and fixes in Webflow\'s own words. Up to 500 pages, no login.'],
+ ['tools/link-preview','Free link preview checker · '+base,'See how any link looks when shared on LinkedIn, X, Slack, WhatsApp and Google. Check the title, description and share image, with Webflow fixes. Free.'],
+ ['tools/webflow-speed','Webflow speed check · '+base,'Free Lighthouse-style audit for Webflow sites: speed score, SEO and accessibility checks, broken links and fixes in Webflow\'s own words. No login.'],
  ['writing','Writing · '+base,'Articles by Aakarsh B on design, process and lessons learned the hard way.'],
  ['freebies','Freebies · '+base,'Free Figma Community files by Aakarsh B: hotel booking app UI, Dynamic Island prototype, auto layout cards and more.'],
  ['about','About · '+base,'Aakarsh B, brand and visual designer in Bengaluru: how I work, and certificates from Google and CalArts.'],
@@ -67,14 +70,19 @@ let home=fill(tpl,'/').replace(/<title>[^<]*<\/title>/,`<title>${esc(HOME[0])}</
  .replace(/(<meta property="og:title" content=")[^"]*/,'$1'+esc(HOME[0]))
  .replace(/(<meta property="og:description" content=")[^"]*/,'$1'+esc(HOME[1]));
 // Who this site is about, for search engines: name, role and the profiles that belong to the same person.
-const person={'@context':'https://schema.org','@type':'Person',name:'Aakarsh B',jobTitle:'Brand Designer',worksFor:{'@type':'Organization',name:'BiteSpeed'},
+const person={'@context':'https://schema.org','@type':'Person',name:'Aakarsh B',jobTitle:'Brand & Creative Lead',worksFor:{'@type':'Organization',name:'BiteSpeed',url:'https://www.bitespeed.co'},
+ description:'Brand designer in Bengaluru. Brand & Creative Lead at BiteSpeed; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode.',
+ alumniOf:{'@type':'CollegeOrUniversity',name:'Government Engineering College, Idukki'},
  knowsAbout:['Brand identity','Visual design','Web design','Webflow','UI/UX design','Campaign creative'],
  address:{'@type':'PostalAddress',addressLocality:'Bengaluru',addressCountry:'IN'},
- sameAs:['https://www.linkedin.com/in/aakarshb/','https://www.behance.net/aakarshb','https://dribbble.com/aakarshb','https://aakarshbiju.medium.com/','https://www.figma.com/@aakarsh']};
+ sameAs:['https://www.linkedin.com/in/aakarshb/','https://www.behance.net/aakarshb','https://dribbble.com/aakarshb','https://aakarshbiju.medium.com/','https://www.figma.com/@aakarsh','https://x.com/Aakarsh_B']};
 if(SITE){person['@id']=SITE+'/#me';person.url=SITE+'/';person.image=SITE+'/images/board/me.jpg';home=home.replace('</title>',`</title>\n<link rel="canonical" href="${SITE}/">${social(SITE+'/','Aakarsh B, brand designer: brand identities, websites and campaign creative')}${ogTags(og('home','images/board/me.jpg'))}`)}
-home=home.replace('</head>',()=>ld(person));
+const site=SITE?{'@type':'WebSite','@id':SITE+'/#site',name:'Aakarsh B',url:SITE+'/',inLanguage:'en',author:{'@id':SITE+'/#me'},publisher:{'@id':SITE+'/#me'}}:null;
+const {['@context']:_c,...me}=person;
+home=home.replace('</head>',()=>ld({'@context':'https://schema.org','@graph':[me,...(site?[site]:[])]}));
 fs.writeFileSync(path.join(root,'index.html'),home);
-for(const [dir,title,desc,img] of pages){
+for(let [dir,title,desc,img] of pages){
+ title=fitT(title);desc=fitD(desc);
  const url=SITE+'/'+dir+'/',p=PROJ[dir];
  let html=fill(tpl,'/'+dir).replace(/<title>[^<]*<\/title>/,`<title>${esc(title)}</title>`)
   .replace(/(<meta name="description" content=")[^"]*/,'$1'+esc(desc))
@@ -86,12 +94,52 @@ for(const [dir,title,desc,img] of pages){
  if(SITE&&p)html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@graph':[
   {'@type':'CreativeWork',name:p.t,description:p.s,genre:p.ty,image:SITE+'/'+img,url,author:{'@type':'Person','@id':SITE+'/#me',name:'Aakarsh B',url:SITE+'/'}},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Projects',item:SITE+'/projects/'},{'@type':'ListItem',position:2,name:p.t,item:url}]}]}));
+ const who={'@type':'Person','@id':SITE+'/#me',name:'Aakarsh B',url:SITE+'/'};
+ // Free tools: what each one is, that it's free and runs in the browser, plus a Tools › name breadcrumb.
+ const tool=SITE&&dir.startsWith('tools/')&&data.FREE.find(t=>'tools/'+t[0]===dir);
+ if(tool)html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@graph':[
+  {'@type':'WebApplication',name:tool[1],description:desc,url,applicationCategory:'DesignApplication',operatingSystem:'Any (runs in the browser)',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'INR'},author:who},
+  {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Tools',item:SITE+'/tools/'},{'@type':'ListItem',position:2,name:tool[1],item:url}]}]}));
+ if(SITE&&dir==='about')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'ProfilePage',url,mainEntity:who}));
+ if(SITE&&dir==='projects')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'CollectionPage',name:'Projects',url,author:who,mainEntity:{'@type':'ItemList',itemListElement:data.PROJECTS.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.t,url:SITE+'/projects/'+x.id+'/'}))}}));
+ if(SITE&&dir==='tools')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'CollectionPage',name:'Free design tools',url,author:who,mainEntity:{'@type':'ItemList',itemListElement:data.FREE.map((x,i)=>({'@type':'ListItem',position:i+1,name:x[1],url:SITE+'/tools/'+x[0]+'/'}))}}));
+ if(SITE&&dir==='work-with-me')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'Service',name:'Freelance brand and web design',url,provider:who,areaServed:'Worldwide',serviceType:data.SERVICES.map(x=>x.t),description:desc}));
  html=rel(html,'../'.repeat(dir.split('/').length));
  fs.mkdirSync(path.join(root,dir),{recursive:true});
  if(UNLISTED.has(dir))html=html.replace('</title>','</title>\n<meta name="robots" content="noindex">');
  fs.writeFileSync(path.join(root,dir,'index.html'),html);if(!UNLISTED.has(dir))urls.push(dir+'/');
 }
-fs.writeFileSync(path.join(root,'404.html'),rel(tpl,process.env.BASE_PATH||'/'));
+fs.writeFileSync(path.join(root,'404.html'),rel(tpl,process.env.BASE_PATH||'/').replace(/<title>[^<]*<\/title>/,'<title>Page not found · Aakarsh B</title>\n<meta name="robots" content="noindex">'));
+// llms.txt: a plain summary for AI answer engines (who, what, where to look), built from the same data as the pages.
+if(SITE)fs.writeFileSync(path.join(root,'llms.txt'),`# Aakarsh B
+
+> ${HOME[1]}
+
+Aakarsh B is a brand designer based in Bengaluru, India, with 5+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, leading the AI ads vertical; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
+
+## Pages
+- [Work](${SITE}/projects/): case studies
+- [Experience](${SITE}/experience/): roles and results
+- [Work with me](${SITE}/work-with-me/): freelance services and how a project runs
+- [About](${SITE}/about/): background and certificates
+- [Free tools](${SITE}/tools/): browser tools for designers and marketers
+- [Writing](${SITE}/writing/): articles
+- [Contact](${SITE}/contact/): contact form and email
+
+## Freelance services
+${data.SERVICES.map(x=>'- '+x.t).join('\n')}
+
+## Projects
+${data.PROJECTS.map(p=>`- [${p.t}](${SITE}/projects/${p.id}/): ${p.s}`).join('\n')}
+
+## Free tools
+${data.FREE.map(t=>`- [${t[1]}](${SITE}/tools/${t[0]}/): ${t[2]}`).join('\n')}
+
+## Profiles
+- LinkedIn: https://www.linkedin.com/in/aakarshb/
+- Behance: https://www.behance.net/aakarshb
+- Dribbble: https://dribbble.com/aakarshb
+`);
 if(SITE)fs.writeFileSync(path.join(root,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 if(SITE)fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${SITE}/${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`v=${ver} · Wrote ${pages.length} pages + 404.html${SITE?' + sitemap.xml':''}`);
