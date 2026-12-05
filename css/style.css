@@ -1303,3 +1303,21 @@ h2.h3{font:600 28px/1.2 var(--disp);letter-spacing:-.025em}
 @media(prefers-reduced-motion:reduce){.cm-b i{transform:none;transition:none}}
 @media(max-width:640px){.cm{padding:22px 20px 18px}.cm-s{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.cm-h{flex-direction:column;gap:2px}}
 .cm-s div{flex-direction:column;justify-content:flex-start}.cm-s dd{order:-1}
+
+/* v3.6 Work with me for agencies: FAQ, closing call to action, invite link */
+.inv-price{display:grid;gap:10px;justify-items:start}
+.inv-l{color:rgba(255,255,255,.75);font-size:14px;text-decoration:none}.inv-l:hover{color:#fff}
+.keys b{color:var(--ink);font-weight:600}
+.faq{margin-top:14px;border-radius:13px;background:var(--panel);box-shadow:var(--ring);overflow:hidden}
+.faq details+details{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 24px;cursor:pointer;list-style:none;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:22px;font-weight:400;color:var(--a1);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{background:rgba(0,0,0,.02)}
+.faq p{margin:0;padding:0 24px 20px;color:var(--soft);max-width:64ch}
+.faq-end{margin:44px 0 0;text-align:center}
+.faq-end p{font-family:var(--fd,inherit);font-size:clamp(22px,3vw,28px);font-weight:600;margin:0 0 16px;color:var(--ink)}
+.faq-end .btns{justify-content:center}
+@media(max-width:600px){.faq summary{padding:16px 18px;font-size:16px}.faq p{padding:0 18px 18px}}
+main,#app{overflow-x:clip}

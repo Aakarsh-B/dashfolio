@@ -21,7 +21,7 @@ const tpl=stamp(fs.readFileSync(path.join(root,'index.html'),'utf8'))
 // A copy in a sub-folder (or 404.html, at any depth) resolves every relative link from the site root.
 const rel=(html,pre)=>html.replace('<meta charset="utf-8">',`<meta charset="utf-8">\n<base href="${pre}">`);
 const src=f=>fs.readFileSync(path.join(root,f),'utf8');
-const data=new Function(src('js/data.js')+';'+src('js/views.js')+';return {PROJECTS,COMMUNITY,SERVICES,FREE,page}')();
+const data=new Function(src('js/data.js')+';'+src('js/views.js')+';return {PROJECTS,COMMUNITY,SERVICES,FAQ,FREE,page}')();
 const PROJ=Object.fromEntries(data.PROJECTS.map(p=>['projects/'+p.id,p]));
 // Fill the sidebar, page content and tab bar for one route, as app.js would on load.
 const fill=(html,route)=>{const p=data.page(route);return html
@@ -39,7 +39,7 @@ const fitD=d=>{if(d.length<=158)return d;const c=d.slice(0,155);return c.slice(0
 const pages=[
  ['projects','Projects · '+base,'Brand identity, website and marketing design by Aakarsh B, including BiteSpeed, Bose Professional, Mavion and Creativate.'],
  ['experience','Experience · '+base,'5+ years of brand, web and growth design across SaaS and marketing teams: BiteSpeed, CloudEagle.ai, Hexnode.'],
- ['work-with-me','Work with me · '+base,'Hire Aakarsh B for freelance brand identity, websites, landing pages, decks and campaign creative for startups and SaaS teams.'],
+ ['work-with-me','Work with me · '+base,'Freelance brand, web and Webflow designer for agencies: white-label brand identities, Figma website design, Webflow builds, landing pages and ads.'],
  ['tools','Free design tools · '+base,'Free browser tools for designers and marketers by Aakarsh B: style guide from any site, link preview checker, Webflow speed check and more. No sign-up.'],
  ['tools/text-match-cut','Free text match cut video maker · '+base,'Make a text match cut video for free: your phrase stays highlighted while newspapers and web pages flash past. MP4, no watermark, no sign-up.'],
  ['tools/image-compressor','Free image compressor and WebP converter · '+base,'Compress JPG, PNG and WebP images and convert them to WebP for free, right in your browser. No uploads, no sign-up.'],
@@ -103,7 +103,8 @@ for(let [dir,title,desc,img] of pages){
  if(SITE&&dir==='about')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'ProfilePage',url,mainEntity:who}));
  if(SITE&&dir==='projects')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'CollectionPage',name:'Projects',url,author:who,mainEntity:{'@type':'ItemList',itemListElement:data.PROJECTS.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.t,url:SITE+'/projects/'+x.id+'/'}))}}));
  if(SITE&&dir==='tools')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'CollectionPage',name:'Free design tools',url,author:who,mainEntity:{'@type':'ItemList',itemListElement:data.FREE.map((x,i)=>({'@type':'ListItem',position:i+1,name:x[1],url:SITE+'/tools/'+x[0]+'/'}))}}));
- if(SITE&&dir==='work-with-me')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'Service',name:'Freelance brand and web design',url,provider:who,areaServed:'Worldwide',serviceType:data.SERVICES.map(x=>x.t),description:desc}));
+ if(SITE&&dir==='work-with-me')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'Service',name:'Freelance brand, web and Webflow design for agencies',url,provider:who,areaServed:'Worldwide',serviceType:data.SERVICES.map(x=>x.t),audience:{'@type':'BusinessAudience',audienceType:'Design and marketing agencies'},description:desc}));
+ if(SITE&&dir==='work-with-me'&&data.FAQ)html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'FAQPage',mainEntity:data.FAQ.map(x=>({'@type':'Question',name:x[0],acceptedAnswer:{'@type':'Answer',text:x[1]}}))}));
  html=rel(html,'../'.repeat(dir.split('/').length));
  fs.mkdirSync(path.join(root,dir),{recursive:true});
  if(UNLISTED.has(dir))html=html.replace('</title>','</title>\n<meta name="robots" content="noindex">');
@@ -120,7 +121,7 @@ Aakarsh B is a brand designer based in Bengaluru, India, with 5+ years of brand,
 ## Pages
 - [Work](${SITE}/projects/): case studies
 - [Experience](${SITE}/experience/): roles and results
-- [Work with me](${SITE}/work-with-me/): freelance services and how a project runs
+- [Work with me](${SITE}/work-with-me/): freelance brand, web and Webflow design for agencies: services, how a project runs, FAQ
 - [About](${SITE}/about/): background and certificates
 - [Free tools](${SITE}/tools/): browser tools for designers and marketers
 - [Writing](${SITE}/writing/): articles

@@ -133,21 +133,24 @@ const TOOLS = [
 ['WordPress','wordpress','#21759b','Elementor sites'],
 ['Zapier','zapier','#1e1e1e','Workflow automation']];
 
-// Services. Starting prices in INR, benchmarked to Bengaluru/Mumbai rates for a senior (5–7 yr) independent designer.
+// Work with me: written for agencies hiring a freelance brand, web and Webflow designer.
+// Prices are not shown (SHOW_PRICES=false): every project gets a fixed quote.
 const SERVICES = [
-{t:'Brand identity',p:'₹1,20,000',w:'3–4 weeks',i:['Logo and wordmark','Colour, type and visual language','Brand guidelines (PDF)','Core templates: social, deck, stationery']},
-{t:'Website design + Webflow build',p:'₹1,50,000',w:'4–6 weeks',i:['Up to 6 pages, desktop and mobile','Built and launched in Webflow','CMS set up for blog or case studies','Handover so your team can edit']},
-{t:'Landing page',p:'₹45,000',w:'1–2 weeks',i:['One conversion-focused page','Copy structure and visual design','Webflow or Framer build','Variant for A/B testing']},
-{t:'Pitch or sales deck',p:'₹40,000',w:'1–2 weeks',i:['Up to 15 slides','Story structure with you','Editable Figma, Google Slides or Keynote file']},
-{t:'Campaign and social creative',p:'₹75,000',u:'/ month',w:'Monthly retainer',i:['Ads, social posts and launch assets','Consistent with your brand system','Up to 2 campaigns a month']},
-{t:'Design audit',p:'₹15,000',w:'3 days',i:['Review of your brand and website','Recorded walkthrough','Prioritised list of fixes']}];
-const INVITE = {t:'Fractional design lead',p:'₹4,50,000',u:'/ month',w:'3-month minimum',s:'I join your team as a part-time head of design across brand, web and campaigns: setting direction, running the design system and working directly with founders. One team at a time, by invitation or referral only.'};
+{t:'Brand identity',w:'3–4 weeks',i:['Logo, colour, type and visual language','Brand guidelines your client can use','Core templates: social, deck, stationery','Delivered under your agency\'s name']},
+{t:'Website design in Figma',w:'2–4 weeks',i:['Desktop and mobile pages','Components and styles, ready to build','Prototype for your client review','Your Figma, your team\'s file structure']},
+{t:'Webflow build',w:'1–4 weeks',i:['Built from your Figma or mine','CMS, interactions and responsive layouts','Launched on your client\'s Webflow account','Handover so the client can edit']},
+{t:'Landing pages',w:'1–2 weeks',i:['Campaign and product pages','Copy structure and visual design','Webflow or Framer build','Variants for A/B tests']},
+{t:'Ads and campaign creative',w:'Per campaign or monthly',i:['Static ads, social posts and launch assets','Sized for every placement you run','Kept consistent with the client\'s brand']},
+{t:'Webflow speed fixes',w:'2–5 days',i:['Images, fonts and scripts cleaned up','Before and after PageSpeed scores','A short report you can send your client']}];
+const INVITE = {t:'Free Webflow speed check',s:'Send me one of your clients\' Webflow sites. I\'ll run it through my speed check and send back what\'s slowing it down and how to fix it. It costs you nothing, and you see how I work before you hire me.',w:'Reply within two working days'};
 
 // Work with me page. Proof numbers come from the resume: keep them to things you can back up.
-const SHOW_PRICES = false; // true shows the "from ₹…" starting prices on the service cards
+const SHOW_PRICES = false; // true shows prices on the service cards (add p:'…' to each service first)
 const PROOF = [['+60%','ad click-through rate','BiteSpeed'],['−48%','cost per demo','BiteSpeed'],['47 → 85','PageSpeed score','BiteSpeed'],['5+ yrs','brand, web, growth','SaaS teams']];
-const FIT = ['SaaS, AI and e-commerce startups that have outgrown their first brand','Marketing teams that need landing pages and ads that convert, not just look good','Founders who need a pitch or sales deck that explains the product fast'];
-const STEPS = [['Intro call','30 minutes on what you\'re building, who it\'s for and what a good result looks like.'],['Fixed quote','A short proposal with scope, timeline and price, within two working days.'],['Design in rounds','Work in progress every week, so feedback lands early and nothing is a surprise.'],['Handover','Final files, a site your team can edit, and a walkthrough.']];
+const CAL_URL = 'https://cal.com/aakarsh-b/30min';
+const FIT = ['<b>White-label.</b> Your agency\'s name on the work. I stay behind the scenes, and an NDA is fine.','<b>In your tools.</b> I work in your Figma and your client\'s Webflow, and talk on your Slack or by email.','<b>Remote, from India.</b> IST overlaps with 8–11 am US Eastern and late afternoon in Sydney, so you get updates when you start your day.','<b>Honest hours.</b> I freelance alongside my role at BiteSpeed: weekday mornings and evenings IST, and more at weekends.'];
+const STEPS = [['Brief','Send the brief, or book a 30-minute call to talk it through.'],['Fixed quote','Scope, timeline and price within two working days.'],['Design in rounds','Progress you can share with your client, so feedback lands early.'],['Handover','Files in your Figma, the site on your client\'s Webflow, and a walkthrough.']];
+const FAQ = [['Do you work white-label?','Yes. The work goes out under your agency\'s name. I don\'t contact your clients unless you ask me to, and I\'m happy to sign an NDA.'],['Can you build our designs in Webflow?','Yes. I can build from your Figma file, design and build the whole site, or fix and speed up a site that\'s already live.'],['How does pricing work?','A fixed price per project, agreed before I start. Send the brief and I\'ll quote within two working days.'],['How do time zones work?','I\'m in India (IST). That overlaps with US Eastern mornings and the Australian afternoon, and work moves forward while you\'re offline.'],['What do you need to start?','The brief, the client\'s brand assets if they have them, and access to the Figma file or Webflow project.']];
 
 // Freebies: Figma Community files (figma.com/@aakarsh). Uses = times duplicated, as reported by Figma when added.
 const COMMUNITY_URL = 'https://www.figma.com/@aakarsh';

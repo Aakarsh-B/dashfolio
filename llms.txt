@@ -7,7 +7,7 @@ Aakarsh B is a brand designer based in Bengaluru, India, with 5+ years of brand,
 ## Pages
 - [Work](https://aakarsh.design/projects/): case studies
 - [Experience](https://aakarsh.design/experience/): roles and results
-- [Work with me](https://aakarsh.design/work-with-me/): freelance services and how a project runs
+- [Work with me](https://aakarsh.design/work-with-me/): freelance brand, web and Webflow design for agencies: services, how a project runs, FAQ
 - [About](https://aakarsh.design/about/): background and certificates
 - [Free tools](https://aakarsh.design/tools/): browser tools for designers and marketers
 - [Writing](https://aakarsh.design/writing/): articles
@@ -15,11 +15,11 @@ Aakarsh B is a brand designer based in Bengaluru, India, with 5+ years of brand,
 
 ## Freelance services
 - Brand identity
-- Website design + Webflow build
-- Landing page
-- Pitch or sales deck
-- Campaign and social creative
-- Design audit
+- Website design in Figma
+- Webflow build
+- Landing pages
+- Ads and campaign creative
+- Webflow speed fixes
 
 ## Projects
 - [Brand revamp for BiteSpeed](https://aakarsh.design/projects/bitespeed/): A modern, AI-native brand direction for BiteSpeed, an AI marketing and support platform for Shopify and e-commerce brands.
