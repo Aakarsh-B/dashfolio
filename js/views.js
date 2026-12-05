@@ -85,6 +85,12 @@ const yr=d=>d.replace(/\b[A-Z][a-z]{2} /g,'').replace(' – ','–');
 // One row per company, titled with the role I joined as; early freelance and teaching stay on the Experience page.
 const ROLES=EXPERIENCE.filter(c=>c.logo).map(c=>{const f=c.roles[c.roles.length-1],l=c.roles[0];return {t:l.t.split(',')[0],co:c.co.replace(/ \(.*\)/,''),d:yr(f.d.split(' – ')[0]+' – '+l.d.split(' – ')[1]),logo:c.logo}});
 const journey=()=>`<ul class="jt">${ROLES.map(r=>`<li class="rv"><b>${r.t}</b><span class="jt-co">${r.logo?`<img src="${r.logo}" alt="" width="18" height="18">`:''}${r.co}</span><span class="jt-d">${r.d}</span></li>`).join('')}</ul>`;
+// "Claudemaxxxing" card: four numbers and one bar per day from the usage ledger.
+const claude=()=>{const mx=Math.max(...CLAUDE.days.map(d=>d[1]));const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+return `<div class="cm rv"><div class="cm-h"><span class="l-eye">Claudemaxxxing, in numbers</span><span class="cm-d">${CLAUDE.from} – ${CLAUDE.to}</span></div>
+<dl class="cm-s"><div><dt>tokens through Claude</dt><dd>${CLAUDE.tokens}</dd></div><div><dt>replies from Claude Code</dt><dd>${CLAUDE.replies}</dd></div><div><dt>days in a row</dt><dd>${CLAUDE.streak}</dd></div><div><dt>replies on the busiest day</dt><dd>${CLAUDE.peak}</dd></div></dl>
+<div class="cm-b" role="img" aria-label="Daily Claude Code tokens, ${CLAUDE.from} to ${CLAUDE.to}">${CLAUDE.days.map((d,i)=>`<i style="--h:${d[1]?Math.max(3,d[1]/mx*100):0}%;--i:${i}" title="${fmt(d[0])}: ${d[1]}M tokens, ${d[2]} replies"></i>`).join('')}</div>
+<p class="cm-f">One bar per day, tokens from my Claude Code logs. Most of it is Opus.</p></div>`};
 const HOME_TOOLS=['style-guide','webflow-speed','palette-generator','contrast-checker'];
 const ME=WORLD.find(w=>w.src.endsWith('me.jpg'));
 const home=()=>`<section class="l-hero"><div class="wrap">
@@ -100,7 +106,7 @@ ${glow('h1','I make SaaS brands look credible, and make their pages and ads pull
 <a class="l-more" href="projects">See all ${PROJECTS.length} projects →</a></div></section>
 <section class="l-sec" id="tools"><div class="wrap"><h2 class="l-h">Tools, <em>free forever</em></h2><p class="l-sub">Small things I built for designers and marketers. They run in your browser: no sign-up, no uploads, no catch.</p><div class="ttools lt l-tools">${FREE.filter(t=>HOME_TOOLS.includes(t[0])).map(toolTile).join('')}</div><a class="l-more" href="tools">All tools →</a></div></section>
 <section class="l-sec" id="words"><div class="wrap"><h2 class="l-h">Kind words, <em>unedited</em></h2><div class="stack" id="stack" aria-roledescription="carousel">${QUOTES.map(qcard).join('')}</div><p class="stack-hint">Flick the card to read the next one</p></div></section>
-<section class="l-sec l-tint" id="life"><div class="wrap"><p class="l-eye">About me</p><h2 class="l-h">Designer at work. Curious human otherwise.</h2><p class="l-sub">I care less about the tool and more about what we're trying to achieve with it. I like getting involved beyond the design file: understanding the audience, thinking about conversion and improving the website.</p><p class="l-sub">Usually planning a ride, playing chess, travelling, or being managed by my cat.</p>${board()}</div></section>
+<section class="l-sec l-tint" id="life"><div class="wrap"><p class="l-eye">About me</p><h2 class="l-h">Designer at work. Curious human otherwise.</h2><p class="l-sub">I care less about the tool and more about what we're trying to achieve with it. I like getting involved beyond the design file: understanding the audience, thinking about conversion and improving the website.</p><p class="l-sub">Usually planning a ride, playing chess, travelling, or being managed by my cat.</p>${board()}${claude()}</div></section>
 <section class="l-sec l-tint l-last" id="story"><div class="wrap"><h2 class="l-h">Journey</h2>${journey()}<a class="l-more" href="experience">Full experience →</a></div></section>`;
 
 /* ---------- Inner pages ---------- */

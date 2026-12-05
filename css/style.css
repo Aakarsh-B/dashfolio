@@ -1286,3 +1286,20 @@ h2.h3{font:600 28px/1.2 var(--disp);letter-spacing:-.025em}
 .soc a[aria-label="Behance"] svg{width:22px;height:22px}
 /* v3.5: the colour copy reaches past the line box so descenders (p, g, y) get colour too; padding keeps the text aligned */
 .gl-c{inset:-.15em -.1em -.35em;padding:.15em .1em 0}
+/* Claudemaxxxing card */
+.cm{margin-top:56px;background:var(--ink);color:#f4f4f3;border-radius:22px;padding:26px 28px 22px}
+.cm-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cm .l-eye{color:rgba(244,244,243,.6);margin:0}
+.cm-d{font-size:13px;color:rgba(244,244,243,.45);white-space:nowrap}
+.cm-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0 26px}
+.cm-s div{display:flex;flex-direction:column-reverse;gap:4px}
+.cm-s dd{margin:0;font:600 clamp(28px,4vw,38px)/1 var(--disp);letter-spacing:-.03em}
+.cm-s dt{font-size:13.5px;color:rgba(244,244,243,.6)}
+.cm-b{display:flex;align-items:flex-end;gap:2px;height:84px}
+.cm-b i{flex:1;height:var(--h);min-height:0;border-radius:2px 2px 0 0;background:linear-gradient(#6d8bff,#2f56f5);transform-origin:bottom;transform:scaleY(0);transition:transform .7s var(--ease) calc(var(--i)*12ms),background-color .2s}
+.cm.in .cm-b i{transform:scaleY(1)}
+.cm-b i:hover{background:#40c8ff}
+.cm-f{margin:12px 0 0;font-size:12.5px;color:rgba(244,244,243,.45)}
+@media(prefers-reduced-motion:reduce){.cm-b i{transform:none;transition:none}}
+@media(max-width:640px){.cm{padding:22px 20px 18px}.cm-s{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.cm-h{flex-direction:column;gap:2px}}
+.cm-s div{flex-direction:column;justify-content:flex-start}.cm-s dd{order:-1}
