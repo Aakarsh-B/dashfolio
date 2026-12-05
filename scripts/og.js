@@ -13,13 +13,14 @@ const crypto=require('crypto');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 // [file name, tag, headline, image, image caption]. Pages share the portrait; projects show their cover.
-const ME=['images/board/me.jpg',"hi, I'm Aakarsh"];
+// Look matches the Dec 2026 site: white, Funnel Display, charcoal text with a cobalt glow, tilted portrait card.
+const ME=['images/board/me.jpg',"hi, that's me"];
 const cards=[
- ['home','ex-CloudEagle.ai · Hexnode','Brand identities, websites and campaign creative',...ME],
- ['projects',`${PROJECTS.length} projects`,'Selected work: brand, web and marketing design',...ME],
+ ['home','Brand & Creative Lead at BiteSpeed','I make SaaS brands look credible, and make their pages and ads pull their weight.',...ME],
+ ['projects',`${PROJECTS.length} projects`,'Brand, web and marketing design for SaaS teams',...ME],
  ['experience','BiteSpeed · CloudEagle.ai · Hexnode','5+ years of brand, web and growth design',...ME],
- ['work-with-me','freelance','Brand, web and campaign design that gets results',...ME],
- ['tools','free forever','Free tools for designers: compress, colour, contrast',...ME],
+ ['work-with-me','for agencies','Freelance brand, web and Webflow design for your clients',...ME],
+ ['tools','free forever','Free tools for designers and marketers',...ME],
  ['style-guide','free tool','Any website\'s colours and fonts, on one sheet',...ME],
  ['link-preview','free tool','See how your link looks before anyone shares it',...ME],
  ['webflow-speed','free tool','A Lighthouse-style audit made for Webflow sites',...ME],
@@ -34,19 +35,22 @@ const cards=[
  ['contact','say hi','Hiring, or working on a brand, website or campaign?',...ME],
  ...PROJECTS.map(p=>[p.id,p.ty,p.t,`images/projects/${p.id}/cover.jpg`,''])];
 
-const page=([,tag,title,img,cap])=>`<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="css/fonts.css"><style>
+const page=([,tag,title,img,cap])=>{const fs_=title.length>70?54:title.length>44?62:title.length>28?70:78;return `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="css/fonts.css"><style>
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;overflow:hidden;background:#000;color:#fff;font-family:'Instrument Sans';display:grid;grid-template-columns:1fr auto;align-items:center;gap:48px;padding:64px 72px;position:relative}
-body::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#000 0%,#000 40%,#040b26 60%,#0f2a9e 78%,#2f56f5 91%,#7cc9ff 100%);z-index:-1}
-.who{display:flex;align-items:center;gap:12px;font-size:22px;color:rgba(255,255,255,.72)}
+body{width:1200px;height:630px;overflow:hidden;background:#fff;color:#2b2c2e;font-family:'Funnel Sans';display:grid;grid-template-columns:1fr auto;align-items:center;gap:56px;padding:64px 72px;position:relative}
+body::before{content:'';position:absolute;inset:0;background:radial-gradient(520px 360px at 18% 70%,rgba(47,86,245,.10),transparent 70%),radial-gradient(420px 320px at 85% 15%,rgba(64,200,255,.10),transparent 70%);z-index:-1}
+.who{display:flex;align-items:center;gap:12px;font-size:22px;color:#6d7075}.who b{color:#2b2c2e;font-weight:600}
 .dot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b7c6ff,#3a5cff 55%,#1a2fc2)}
-.tag{margin:52px 0 14px;font-size:22px;font-weight:600;color:#8fb0ff}
-h1{font-weight:700;font-stretch:85%;font-size:${title.length>40?62:title.length>28?70:78}px;line-height:1;letter-spacing:-.02em;max-width:${cap?640:560}px;text-wrap:balance}
-.url{margin-top:34px;font-size:22px;font-weight:600}
-img{display:block;width:${cap?330:470}px;aspect-ratio:${cap?'4/5':'4/3'};object-fit:cover;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 60px -20px rgba(0,0,0,.9)}
-</style></head><body><div><div class="who"><i class="dot"></i>Aakarsh B · Brand designer</div>
+.tag{margin:44px 0 16px;font-size:21px;font-weight:600;color:#2f56f5;letter-spacing:.01em}
+h1{font-family:'Funnel Display';font-weight:600;font-size:${fs_}px;line-height:1.04;letter-spacing:-.04em;max-width:${cap?660:600}px;text-wrap:balance;
+ background:linear-gradient(100deg,#2b2c2e 0%,#2b2c2e 52%,#2f56f5 78%,#40c8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.url{margin-top:36px;font-size:21px;font-weight:600;color:#2b2c2e}
+.pic{padding:${cap?10:12}px;background:#fff;border-radius:${cap?26:22}px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 30px 60px -24px rgba(0,0,0,.35);transform:rotate(${cap?3:2}deg)}
+img{display:block;width:${cap?300:460}px;aspect-ratio:${cap?'4/5':'4/3'};object-fit:cover;object-position:50% 25%;border-radius:${cap?18:14}px}
+.cap{font:500 13px/1 'Geist Mono';letter-spacing:.06em;text-transform:uppercase;color:#6d7075;text-align:center;padding:12px 0 4px}
+</style></head><body><div><div class="who"><i class="dot"></i><b>Aakarsh B</b>· Brand designer</div>
 <p class="tag">${esc(tag)}</p><h1>${esc(title)}</h1><div class="url">aakarsh.design</div></div>
-<img src="${img}" alt=""></body></html>`;
+<div class="pic"><img src="${img}" alt="">${cap?`<div class="cap">${esc(cap)}</div>`:''}</div></body></html>`};
 
 (async()=>{
  fs.mkdirSync(path.join(root,'images/og'),{recursive:true});
