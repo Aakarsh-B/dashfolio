@@ -1,6 +1,6 @@
 # Aakarsh B
 
-> Aakarsh B is a brand designer in Bengaluru and Brand & Creative Lead at BiteSpeed: brand identities, websites, Webflow builds and ads for SaaS teams.
+> Aakarsh B is Brand & Creative Lead at BiteSpeed in Bengaluru: brand, web and growth design, plus the team and tooling behind 300+ AI video ads.
 
 Aakarsh B is a brand designer based in Bengaluru, India, with 6+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, leading the AI ads vertical; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
 
@@ -22,6 +22,7 @@ Aakarsh B is a brand designer based in Bengaluru, India, with 6+ years of brand,
 - Webflow speed fixes
 
 ## Projects
+- [Creative Studio · Scaling AI video ads](https://aakarsh.design/projects/creative-studio/): Turning BiteSpeed's new AI video tool into a production line: 300+ video ads for 100+ D2C brands, going from 1–2 a day to 20+ in about ten weeks.
 - [Brand revamp for BiteSpeed](https://aakarsh.design/projects/bitespeed/): A modern, AI-native brand direction for BiteSpeed, an AI marketing and support platform for Shopify and e-commerce brands.
 - [CloudEagle.ai · Running design and the website](https://aakarsh.design/projects/cloudeagle/): Two years leading design at CloudEagle.ai, a SaaS management and governance platform: rebuilding an outdated website, setting up a system a small team could ship fast with, and keeping up with 3–4 blogs a day.
 - [Bose Professional · Audio systems dashboard](https://aakarsh.design/projects/bose/): A dashboard concept for Bose Professional's audio systems integrators: real-time monitoring, quick control and detailed device management.
