@@ -32,7 +32,7 @@ const fill=(html,route)=>{const p=data.page(route);return html
 const SITE=(process.env.SITE_URL||'').replace(/\/$/,'');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const base='Aakarsh B · Brand Designer';
-const HOME=['Aakarsh B · Brand & AI Creative Lead in Bengaluru','Aakarsh B is Brand & Creative Lead at BiteSpeed in Bengaluru: brand, web and growth design, plus the team and tooling behind 300+ AI video ads.'];
+const HOME=['Aakarsh B · Brand & AI Creative Lead in Bengaluru','Aakarsh B is Brand & Creative Lead at BiteSpeed in Bengaluru: brand, web and growth design, plus the team and tooling behind 1,000+ AI video ads.'];
 // Search results cut titles near 60 characters and descriptions near 160: shorten the suffix, then trim at a word.
 const fitT=t=>t.length>60?t.replace(' · '+base,' · Aakarsh B'):t;
 const fitD=d=>{if(d.length<=158)return d;const c=d.slice(0,155);return c.slice(0,c.lastIndexOf(' ')).replace(/[,:;.\s]+$/,'')+'…'};
