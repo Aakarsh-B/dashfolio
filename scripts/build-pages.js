@@ -38,7 +38,7 @@ const fitT=t=>t.length>60?t.replace(' · '+base,' · Aakarsh B'):t;
 const fitD=d=>{if(d.length<=158)return d;const c=d.slice(0,155);return c.slice(0,c.lastIndexOf(' ')).replace(/[,:;.\s]+$/,'')+'…'};
 const pages=[
  ['projects','Projects · '+base,'Brand identity, website and marketing design by Aakarsh B, including BiteSpeed, Bose Professional, Mavion and Creativate.'],
- ['experience','Experience · '+base,'5+ years of brand, web and growth design across SaaS and marketing teams: BiteSpeed, CloudEagle.ai, Hexnode.'],
+ ['experience','Experience · '+base,'6+ years of brand, web and growth design across SaaS and marketing teams: BiteSpeed, CloudEagle.ai, Hexnode.'],
  ['work-with-me','Work with me · '+base,'Freelance brand, web and Webflow designer for agencies: white-label brand identities, Figma website design, Webflow builds, landing pages and ads.'],
  ['tools','Free design tools · '+base,'Free browser tools for designers and marketers by Aakarsh B: style guide from any site, link preview checker, Webflow speed check and more. No sign-up.'],
  ['tools/text-match-cut','Free text match cut video maker · '+base,'Make a text match cut video for free: your phrase stays highlighted while newspapers and web pages flash past. MP4, no watermark, no sign-up.'],
@@ -116,7 +116,7 @@ if(SITE)fs.writeFileSync(path.join(root,'llms.txt'),`# Aakarsh B
 
 > ${HOME[1]}
 
-Aakarsh B is a brand designer based in Bengaluru, India, with 5+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, leading the AI ads vertical; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
+Aakarsh B is a brand designer based in Bengaluru, India, with 6+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, leading the AI ads vertical; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
 
 ## Pages
 - [Work](${SITE}/projects/): case studies

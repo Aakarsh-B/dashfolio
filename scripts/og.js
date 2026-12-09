@@ -18,7 +18,7 @@ const ME=['images/board/me.jpg',"hi, that's me"];
 const cards=[
  ['home','Brand & Creative Lead at BiteSpeed','I make SaaS brands look credible, and make their pages and ads pull their weight.',...ME],
  ['projects',`${PROJECTS.length} projects`,'Brand, web and marketing design for SaaS teams',...ME],
- ['experience','BiteSpeed · CloudEagle.ai · Hexnode','5+ years of brand, web and growth design',...ME],
+ ['experience','BiteSpeed · CloudEagle.ai · Hexnode','6+ years of brand, web and growth design',...ME],
  ['work-with-me','for agencies','Freelance brand, web and Webflow design for your clients',...ME],
  ['tools','free forever','Free tools for designers and marketers',...ME],
  ['style-guide','free tool','Any website\'s colours and fonts, on one sheet',...ME],
