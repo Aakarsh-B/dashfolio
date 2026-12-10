@@ -25,6 +25,7 @@ images/certs/     certificate previews
 images/tools/     tool icons (Simple Icons 9.0.0)
 resume.html       printable resume, built from js/data.js (linked from Experience and the footer)
 HANDOVER.md       brief, facts, rules and open items
+_unused/          images no page uses, moved here instead of deleted (see its README)
 ```
 
 ## Add a photo to the board (home page, "Off the clock")
@@ -46,7 +47,7 @@ Visitors can drag photos around (mouse, touch, or keyboard arrows). Each visitor
 ## Add a project
 
 1. Make a folder `images/projects/<id>/` with `cover.jpg` (4:3, about 1200 × 900) and gallery images `1.jpg`, `2.jpg`… (up to 1600px wide).
-2. Run `python3 scripts/thumbs.py` to make the small card cover (`cover-sm.jpg`).
+2. Run `python3 scripts/thumbs.py` to make the smaller card covers (`cover-sm.jpg` 600px, `cover-md.jpg` 900px) and a `.webp` copy of every image. Pages load the WebP copies (about a third of the size); your JPGs are never changed and stay as the fallback. The GitHub robot runs this for you after every push, too.
 3. Add an entry to `PROJECTS` in `js/data.js` with the same `id`, and set `n` to the number of gallery images. The first four projects show on Explore.
 
 Each project page uses one case-study template. Every field is optional except `id`, `t`, `ty`, `s` and `src`; sections without data are skipped.
@@ -98,7 +99,7 @@ The Work with me page (`/work-with-me`, the old `/services` link goes there too)
 
 ## Share images (link previews)
 
-`scripts/og.js` makes a 1200×630 preview card for every page in `images/og/` (name, role, page title and the project cover or portrait, in the site's style). X, LinkedIn and WhatsApp show these when someone shares a link. Re-run it after adding a project or changing a title: `node scripts/og.js` (needs Playwright), then `node scripts/build-pages.js`. Pages without a card fall back to their cover or the portrait.
+`scripts/og.js` makes a 1200×630 preview card for every page in `images/og/` (name, role, page title and the project cover or portrait, in the site's style). X, LinkedIn and WhatsApp show these when someone shares a link. Re-run it after adding a project or changing a title: `node scripts/og.js`, then `node scripts/build-pages.js`. It needs Playwright: run `npm run setup` once in this folder (installs it from `package.json`, plus its Chromium). Pages without a card fall back to their cover or the portrait.
 
 ## Automatic updates from Medium and Figma
 

@@ -36,7 +36,8 @@ function renderNow(){
  main.removeAttribute('data-pre');
  $('nav').innerHTML=nav;menu(false);
  if($('brands')&&!$('brands').children.length)$('brands').innerHTML=brands();
- document.title=key==='/'&&!proj?'Aakarsh B · AI Creative Technologist in Bengaluru':(proj?proj.t:TITLES[key]||'Aakarsh B')+' · Aakarsh B · AI Creative Technologist';
+ // Same titles as the built pages (scripts/build-pages.js): long ones drop the role to stay under ~60 characters.
+ {const t=(proj?proj.t:TITLES[key]||'Aakarsh B')+' · Aakarsh B · AI Creative Technologist';document.title=key==='/'&&!proj?'Aakarsh B · AI Creative Technologist in Bengaluru':t.length>60?t.replace(' · AI Creative Technologist',''):t}
  motion(main,firstRender);firstRender=false;
  main.querySelectorAll('video[data-loop]').forEach(v=>{v.oncontextmenu=e=>e.preventDefault();if(matchMedia('(prefers-reduced-motion: reduce)').matches)v.pause()});
  if($('stack'))initStack($('stack'));

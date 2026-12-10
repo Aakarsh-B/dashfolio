@@ -1,0 +1,17 @@
+{
+  "name": "dashfolio",
+  "private": true,
+  "description": "Aakarsh B's portfolio (aakarsh.design). Static site, no build step for visitors; these scripts rebuild pages and assets.",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "thumbs": "python3 scripts/thumbs.py",
+    "og": "node scripts/og.js",
+    "resume": "node scripts/resume-pdf.js",
+    "build": "SITE_URL=https://aakarsh.design node scripts/build-pages.js",
+    "assets": "bash scripts/assets.sh",
+    "check": "node scripts/healthcheck.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}

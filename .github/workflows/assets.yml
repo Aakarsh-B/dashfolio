@@ -5,7 +5,7 @@ name: Rebuild assets
 on:
   push:
     branches: [main]
-    paths: ['js/**', 'css/**', 'resume.html', 'index.html', 'images/projects/**', 'images/board/me.jpg', 'scripts/**']
+    paths: ['js/**', 'css/**', 'resume.html', 'index.html', 'images/**', '!images/og/**', '!images/derived.json', 'scripts/**', 'package.json']
   workflow_dispatch:
 
 permissions:

@@ -1,11 +1,13 @@
 /* Makes the 1200×630 share images (images/og/<page>.jpg) that X, LinkedIn and WhatsApp show for each page.
    Run after changing a project title, type or cover:  node scripts/og.js   then  node scripts/build-pages.js
-   Needs Playwright (npm i -D playwright, then npx playwright install chromium). The build falls back to the cover
+   Needs Playwright: run  npm run setup  once (installs it from package.json, plus its Chromium). The build falls back to the cover
    or portrait for any page without one, so skipping this never breaks the site.
    Cards whose text, image and template haven't changed are skipped (images/og/manifest.json), so re-running is cheap
    and doesn't create a new commit every time. */
 const fs=require('fs'),path=require('path');
-const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
+let chromium;
+try{({chromium}=require(process.env.PLAYWRIGHT||'playwright'))}catch(e){
+ console.error('scripts/og.js needs Playwright. In this folder run:  npm run setup   (once), then  node scripts/og.js');process.exit(1)}
 const root=path.join(__dirname,'..');
 const src=f=>fs.readFileSync(path.join(root,f),'utf8');
 const {PROJECTS,COMMUNITY}=new Function(src('js/data.js')+';return {PROJECTS,COMMUNITY}')();

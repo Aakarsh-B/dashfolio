@@ -13,11 +13,15 @@ const ver=crypto.createHash('sha1').update(['css/style.css','js/data.js','js/vie
 const stamp=html=>html.replace(/((?:href|src)="(?:css\/style\.css|js\/(?:data|views|app)\.js))(\?v=\w+)?"/g,`$1?v=${ver}"`);
 // Drop tags and content a previous build added, so re-running never duplicates them.
 const tpl=stamp(fs.readFileSync(path.join(root,'index.html'),'utf8'))
+ .replace(/<style id="fonts">[\s\S]*?<\/style>/,'<link rel="stylesheet" href="css/fonts.css">')
  .replace(/\n<link rel="canonical"[^>]*>|\n<meta property="og:(?:url|image|image:alt|image:width|image:height|site_name|locale)"[^>]*>|\n<meta name="twitter:image"[^>]*>|\n<base [^>]*>|\n<script type="application\/ld\+json">[^<]*<\/script>/g,'')
  .replace(/(<nav aria-label="Main" id="nav">)[\s\S]*?(<\/nav>)/,'$1$2')
  .replace(/<main id="main"[^>]*>[\s\S]*?<\/main>/,'<main id="main" tabindex="-1"></main>')
  .replace(/(<nav class="tabbar" id="tabs" aria-label="Main \(mobile\)">)[\s\S]*?(<\/nav>)/,'$1$2')
  .replace(/<ul id="brands">[\s\S]*?<\/ul>/,'<ul id="brands"></ul>');
+// The @font-face rules go inline in every page (3 KB), so text doesn't wait on a second stylesheet before it paints.
+const fontsCSS=fs.readFileSync(path.join(root,'css/fonts.css'),'utf8').replace(/\/\*[\s\S]*?\*\//g,'').replace(/url\(\.\.\/fonts\//g,'url(fonts/').trim();
+const inlineFonts=html=>html.replace('<link rel="stylesheet" href="css/fonts.css">',()=>`<style id="fonts">${fontsCSS}</style>`);
 // A copy in a sub-folder (or 404.html, at any depth) resolves every relative link from the site root.
 const rel=(html,pre)=>html.replace('<meta charset="utf-8">',`<meta charset="utf-8">\n<base href="${pre}">`);
 const src=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -32,7 +36,9 @@ const fill=(html,route)=>{const p=data.page(route);return html
 const SITE=(process.env.SITE_URL||'').replace(/\/$/,'');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const base='Aakarsh B · AI Creative Technologist';
-const HOME=['Aakarsh B · AI Creative Technologist in Bengaluru','Aakarsh B is an AI creative technologist in Bengaluru: the team and tooling behind 1,000+ AI video ads at BiteSpeed, plus 6+ years of brand, web and growth design.'];
+// Positioning, used everywhere (titles, descriptions, share cards, JSON-LD, llms.txt): an AI creative technologist,
+// i.e. a brand and visual designer who leads an AI creative team and builds with code. Keep scripts/og.js and resume.html in step.
+const HOME=['Aakarsh B · AI Creative Technologist in Bengaluru',"Aakarsh B, AI creative technologist in Bengaluru: a brand and visual designer who leads BiteSpeed's AI creative team (1,000+ video ads) and builds with code."];
 // Search results cut titles near 60 characters and descriptions near 160: shorten the suffix, then trim at a word.
 const fitT=t=>t.length>60?t.replace(' · '+base,' · Aakarsh B'):t;
 const fitD=d=>{if(d.length<=158)return d;const c=d.slice(0,155);return c.slice(0,c.lastIndexOf(' ')).replace(/[,:;.\s]+$/,'')+'…'};
@@ -51,7 +57,7 @@ const pages=[
  ['tools/webflow-speed','Webflow speed check · '+base,'Free Lighthouse-style audit for Webflow sites: speed score, SEO and accessibility checks, broken links and fixes in Webflow\'s own words. No login.'],
  ['writing','Writing · '+base,'Articles by Aakarsh B on design, process and lessons learned the hard way.'],
  ['freebies','Freebies · '+base,'Free Figma Community files by Aakarsh B: hotel booking app UI, Dynamic Island prototype, auto layout cards and more.'],
- ['about','About · '+base,'Aakarsh B, AI creative technologist and designer in Bengaluru: how I work, the road here, and certificates from Google and CalArts.'],
+ ['about','About · '+base,'Aakarsh B, AI creative technologist in Bengaluru: a brand and visual designer who leads an AI creative team and builds with code. How I work, and why.'],
  ['contact','Contact · '+base,'Hiring, or working on a brand, website or campaign? Get in touch with Aakarsh B.'],
  ...data.PROJECTS.map(p=>['projects/'+p.id,p.t+' · '+base,p.s,`images/projects/${p.id}/cover.jpg`])];
 // Share-preview extras every page gets: page URL, image alt text, site name, locale, large card on X.
@@ -71,7 +77,7 @@ let home=fill(tpl,'/').replace(/<title>[^<]*<\/title>/,`<title>${esc(HOME[0])}</
  .replace(/(<meta property="og:description" content=")[^"]*/,'$1'+esc(HOME[1]));
 // Who this site is about, for search engines: name, role and the profiles that belong to the same person.
 const person={'@context':'https://schema.org','@type':'Person',name:'Aakarsh B',jobTitle:'Brand & Creative Lead',worksFor:{'@type':'Organization',name:'BiteSpeed',url:'https://www.bitespeed.co'},
- description:'AI creative technologist and designer in Bengaluru. Brand & Creative Lead at BiteSpeed; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode.',
+ description:'AI creative technologist in Bengaluru: a brand and visual designer who leads the AI creative team at BiteSpeed and builds with code. Brand & Creative Lead at BiteSpeed; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode.',
  alumniOf:{'@type':'CollegeOrUniversity',name:'Government Engineering College, Idukki'},
  knowsAbout:['AI video production','Creative technology','Generative AI','Brand identity','Visual design','Web design','Webflow','UI/UX design','Campaign creative'],
  address:{'@type':'PostalAddress',addressLocality:'Bengaluru',addressCountry:'IN'},
@@ -80,7 +86,7 @@ if(SITE){person['@id']=SITE+'/#me';person.url=SITE+'/';person.image=SITE+'/image
 const site=SITE?{'@type':'WebSite','@id':SITE+'/#site',name:'Aakarsh B',url:SITE+'/',inLanguage:'en',author:{'@id':SITE+'/#me'},publisher:{'@id':SITE+'/#me'}}:null;
 const {['@context']:_c,...me}=person;
 home=home.replace('</head>',()=>ld({'@context':'https://schema.org','@graph':[me,...(site?[site]:[])]}));
-fs.writeFileSync(path.join(root,'index.html'),home);
+fs.writeFileSync(path.join(root,'index.html'),inlineFonts(home));
 for(let [dir,title,desc,img] of pages){
  title=fitT(title);desc=fitD(desc);
  const url=SITE+'/'+dir+'/',p=PROJ[dir];
@@ -108,15 +114,20 @@ for(let [dir,title,desc,img] of pages){
  html=rel(html,'../'.repeat(dir.split('/').length));
  fs.mkdirSync(path.join(root,dir),{recursive:true});
  if(UNLISTED.has(dir))html=html.replace('</title>','</title>\n<meta name="robots" content="noindex">');
- fs.writeFileSync(path.join(root,dir,'index.html'),html);if(!UNLISTED.has(dir))urls.push(dir+'/');
+ fs.writeFileSync(path.join(root,dir,'index.html'),inlineFonts(html));if(!UNLISTED.has(dir))urls.push(dir+'/');
 }
-fs.writeFileSync(path.join(root,'404.html'),rel(tpl,process.env.BASE_PATH||'/').replace(/<title>[^<]*<\/title>/,'<title>Page not found · Aakarsh B</title>\n<meta name="robots" content="noindex">'));
+fs.writeFileSync(path.join(root,'404.html'),inlineFonts(rel(tpl,process.env.BASE_PATH||'/').replace(/<title>[^<]*<\/title>/,'<title>Page not found · Aakarsh B</title>\n<meta name="robots" content="noindex">')));
+// Old links that moved: a tiny page that forwards at once (search engines follow the canonical link).
+for(const [from,to] of [['services','work-with-me'],['community','freebies']]){
+ const u=(SITE||'')+'/'+to+'/';fs.mkdirSync(path.join(root,from),{recursive:true});
+ fs.writeFileSync(path.join(root,from,'index.html'),`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved · Aakarsh B</title><link rel="canonical" href="${u}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../${to}/"><script>location.replace('../${to}/'+location.search+location.hash)</script></head><body><p><a href="../${to}/">This page moved here</a>.</p></body></html>\n`);
+}
 // llms.txt: a plain summary for AI answer engines (who, what, where to look), built from the same data as the pages.
 if(SITE)fs.writeFileSync(path.join(root,'llms.txt'),`# Aakarsh B
 
 > ${HOME[1]}
 
-Aakarsh B is an AI creative technologist and designer based in Bengaluru, India, with 6+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, where he built and leads the AI ads team behind 1,000+ AI video ads; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
+Aakarsh B is an AI creative technologist based in Bengaluru, India: a brand and visual designer who leads an AI creative team and builds with code, with 6+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, where he built and leads the AI ads team behind 1,000+ AI video ads; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
 
 ## Pages
 - [Work](${SITE}/projects/): case studies
