@@ -21,8 +21,10 @@ const BRAND={
  Medium:'<path fill="currentColor" stroke="none" d="M7 6a6 6 0 1 1 0 12A6 6 0 0 1 7 6zm9.5.5c1.6 0 3 2.5 3 5.5s-1.4 5.5-3 5.5-3-2.5-3-5.5 1.4-5.5 3-5.5zM22 7c.6 0 1 2.2 1 5s-.4 5-1 5-1-2.2-1-5 .4-5 1-5z"/>'};
 const soc=(names,cls='soc')=>`<span class="${cls}">${SOCIAL.filter(s=>names.includes(s[0])).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener" aria-label="${s[0]}">${SVG(BRAND[s[0]],17)}</a>`).join('')}</span>`;
 
-const cover=p=>`images/projects/${p.id}/cover.jpg`;
-const coverSm=p=>`images/projects/${p.id}/cover-sm.jpg`;
+// Bump CV whenever a cover image changes, so browsers fetch the new one.
+const CV='2';
+const cover=p=>`images/projects/${p.id}/cover.jpg?v=${CV}`;
+const coverSm=p=>`images/projects/${p.id}/cover-sm.jpg?v=${CV}`;
 const kfmt=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':String(n);
 const USES=COMMUNITY.reduce((a,c)=>a+c.uses,0);
 const sec=(id,cls,inner)=>`<section class="band ${cls}"${id?` id="${id}"`:''}><div class="wrap">${inner}</div></section>`;
@@ -63,7 +65,7 @@ const brands=()=>BRANDS.map(b=>{const m=SHOW_LOGOS&&b.logo?`<img src="images/bra
 /* ---------- Home ---------- */
 // Three checkpoints: the work, the road here, and life off the clock. One line of circles ties them together.
 const ROUTE=[['Where I help','AI creative · Brand · Web','./#work',['creative-studio','bitespeed','garmin-streaks']],['How I got here','2020 → now','./#story','images/board/travel.jpg'],['Off the clock','Rides, runs and Tinki','./#life','images/board/bike.jpg']];
-const heroCards=()=>`<div class="route">${ROUTE.map(r=>`<a class="cp${Array.isArray(r[3])?' fan':''}" href="${r[2]}">${Array.isArray(r[3])?`<span class="fanw">${r[3].map(id=>`<img src="images/projects/${id}/cover-sm.jpg" alt="" width="600" height="450">`).join('')}</span>`:`<img src="${r[3]}" alt="" width="600" height="750">`}<span class="cpl"><b>${r[0]}</b><small>${r[1]}</small></span></a>`).join('')}</div><div class="rline" aria-hidden="true"><i></i><i></i><i></i></div>`;
+const heroCards=()=>`<div class="route">${ROUTE.map(r=>`<a class="cp${Array.isArray(r[3])?' fan':''}" href="${r[2]}">${Array.isArray(r[3])?`<span class="fanw">${r[3].map(id=>`<img src="images/projects/${id}/cover-sm.jpg?v=${CV}" alt="" width="600" height="450">`).join('')}</span>`:`<img src="${r[3]}" alt="" width="600" height="750">`}<span class="cpl"><b>${r[0]}</b><small>${r[1]}</small></span></a>`).join('')}</div><div class="rline" aria-hidden="true"><i></i><i></i><i></i></div>`;
 
 const STATS=[['figma',`6+ years in design`,'Brand, web and growth design at BiteSpeed, CloudEagle.ai and Hexnode.'],['chart','+60% ad click-through','From creative testing on BiteSpeed\'s paid campaigns.'],['bolt',`${(Math.floor(USES/100)*100).toLocaleString('en-IN')}+ Figma duplicates`,'Free community files other designers actually use.']];
 

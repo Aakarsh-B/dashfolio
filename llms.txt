@@ -25,14 +25,14 @@ Aakarsh B is an AI creative technologist and designer based in Bengaluru, India,
 - [Creative Studio · Scaling AI video ads](https://aakarsh.design/projects/creative-studio/): Turning BiteSpeed's new AI video tool into a production line: 1,000+ video ads for 100+ D2C brands, going from 1–2 a day to 20+ in about ten weeks.
 - [BiteSpeed website · Repositioned as AI-native](https://aakarsh.design/projects/bitespeed/): BiteSpeed's homepage, rebuilt to say what the product had become: an AI-native platform with agents that run marketing, sales and support for e-commerce brands.
 - [Streaks · Garmin data, gamified](https://aakarsh.design/projects/garmin-streaks/): A personal training app I designed and built: Garmin data redrawn as a calm, gamified dashboard with streaks, levels and badges, synced in the cloud and installed on my phone.
-- [Mavion](https://aakarsh.design/projects/mavion/): Brand identity and website for Mavion IT Solutions, a software and hardware sales company, set up from the ground up.
 - [Creative Studio launch film · Directed in code](https://aakarsh.design/projects/launch-film/): A 64-second launch film for Creative Studio, built as a code project instead of edited on a timeline: 23 versions in two weeks.
 - [aakarsh.design · 8 free browser tools](https://aakarsh.design/projects/design-tools/): I rebuilt my portfolio from scratch as a small product: fast pre-rendered pages, automated publishing, and 8 free tools for designers and marketers that run in the browser.
 - [Bose Professional · Audio systems dashboard](https://aakarsh.design/projects/bose/): A dashboard concept for Bose Professional's audio systems integrators: real-time monitoring, quick control and detailed device management.
 - [Creativate](https://aakarsh.design/projects/creativate/): A clean, conversion-focused website for Creativate, a creative agency covering branding, UI/UX, web development and social media.
+- [Performance ad creatives](https://aakarsh.design/projects/ads/): Performance-focused ad creatives for e-commerce and education brands, built to stop the scroll and get the click.
+- [Mavion](https://aakarsh.design/projects/mavion/): Brand identity and website for Mavion IT Solutions, a software and hardware sales company, set up from the ground up.
 - [CloudEagle.ai · Running design and the website](https://aakarsh.design/projects/cloudeagle/): Two years leading design at CloudEagle.ai, a SaaS management and governance platform: rebuilding an outdated website, setting up a system a small team could ship fast with, and keeping up with 3–4 blogs a day.
 - [Travel Memories](https://aakarsh.design/projects/travel/): Logo mark, colour and applications for a travel brand: a map pin with a plane cut through it.
-- [Performance ad creatives](https://aakarsh.design/projects/ads/): Performance-focused ad creatives for e-commerce and education brands, built to stop the scroll and get the click.
 - [Let's Spin](https://aakarsh.design/projects/spin/): A spin-the-wheel micro-interaction for a landing page, built in Figma and shared as a free community file.
 - [The principle of Balance](https://aakarsh.design/projects/balance/): A slide presentation on balance in design: visual weight and the five types of balance.
 
