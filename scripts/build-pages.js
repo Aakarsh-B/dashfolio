@@ -97,7 +97,7 @@ for(let [dir,title,desc,img] of pages){
   .replace(/(<meta property="og:title" content=")[^"]*/,'$1'+esc(title))
   .replace(/(<meta property="og:description" content=")[^"]*/,'$1'+esc(desc));
  if(SITE)html=html.replace('</title>',()=>`</title>${ogTags(og(p?p.id:dir.split('/').pop(),img||'images/board/me.jpg'))}`);
- if(SITE)html=html.replace('</title>',`</title>\n<link rel="canonical" href="${url}">${social(url,p?p.t+', cover':'Aakarsh B, smiling')}`);
+ if(SITE)html=html.replace('</title>',`</title>\n<link rel="canonical" href="${url}">${social(url,p?p.t+', cover':og(dir.split('/').pop())[1]?title.split(' · ')[0]+', share card':'Aakarsh B, smiling')}`);
  // Project pages: say what the work is and who made it, plus a Projects › title breadcrumb.
  if(SITE&&p)html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@graph':[
   {'@type':'CreativeWork',name:p.t,description:p.s,genre:p.ty,image:SITE+'/'+img,url,author:{'@type':'Person','@id':SITE+'/#me',name:'Aakarsh B',url:SITE+'/'}},
