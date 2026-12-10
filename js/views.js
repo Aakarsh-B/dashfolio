@@ -309,13 +309,13 @@ const V={
  <div><h3>Keep it light</h3><p>Save share images as JPG or WebP under 300 KB. Heavy images load slowly and some apps skip them.</p></div>
  <div><h3>One per page</h3><p>In Webflow, every static page has its own Open Graph image, and CMS templates can bind one to an image field, so each blog post shares with its own cover.</p></div>
 </div></section>`,
-'/tools/streaks':()=>`${head('Streaks','Training streaks, XP and badges from your Garmin watch. Gym, runs, sleep and recovery, turned into a game you keep coming back to. Free.','<div class="btns"><a class="btn p" href="files/streaks.apk" download>Download for Android (APK, 1.9 MB)</a><a class="btn" href="https://streaks.aakarsh.design" target="_blank" rel="noopener">Open in your browser ↗</a></div>')}
+'/tools/streaks':()=>`${head('Streaks','Training streaks, XP and badges from your Garmin watch. Gym, runs, sleep and recovery, turned into a game you keep coming back to. Free.','<div class="btns"><a class="btn p" href="files/streaks.apk" download>Download for Android (APK, 1.9 MB)</a><a class="btn" href="https://streaks.aakarsh.design/demo" target="_blank" rel="noopener">Try the demo ↗</a></div>')}
 <div class="fs-show">
  <figure class="fs-vid"><img src="images/tools/streaks/today.jpg" alt="Streaks Today screen: weekly progress ring, today's gym, run, sleep and weigh-in tiles, and a week calendar" width="540" height="1169"><figcaption>The Today screen: what's done this week, what's left, and which streaks are safe.</figcaption></figure>
  <div class="fs-side">
   <dl class="facts"><div><dt>Works with</dt><dd>The Garmin Connect™ app</dd></div><div><dt>Tracks</dt><dd>Gym, runs, sleep, recovery</dd></div><div><dt>Runs on</dt><dd>Android app, or any browser</dd></div><div><dt>Price</dt><dd>Free</dd></div></dl>
   <div class="fs-styles st-2">${[['badges','Badges screen: level, XP and the next badge tiers to unlock'],['trends','Trends screen: sessions per week and run distance charts']].map(s=>`<img src="images/tools/streaks/${s[0]}.jpg" alt="${s[1]}" width="540" height="1169" loading="lazy">`).join('')}</div>
-  <p class="fs-note">I built Streaks for my own training, then opened it up. It reads only what you choose to share from Garmin Connect, and every screen says which watch the data came from.</p>
+  <p class="fs-note">No Garmin handy? <a href="https://streaks.aakarsh.design/demo" target="_blank" rel="noopener">Try the demo</a> with sample data first. I built Streaks for my own training, then opened it up. It reads only what you choose to share from Garmin Connect, and every screen says which watch the data came from.</p>
  </div>
 </div>
 <section class="fs-sec"><h2 class="h3">How it works</h2><ol class="steps">
