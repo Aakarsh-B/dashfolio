@@ -1339,3 +1339,9 @@ main,#app{overflow-x:clip}
 .fs-sec .h3{margin-bottom:18px}
 .fs-sec code,.tips code{font:500 .9em var(--mono,'Geist Mono',monospace);background:var(--panel);padding:1px 5px;border-radius:6px}
 @media (max-width:760px){.fs-show{grid-template-columns:1fr}.fs-vid{max-width:320px}}
+
+/* Streaks app page: reuses the Faceless Shorts layout with a screenshot in place of the video. */
+.fs-vid img{width:100%;height:auto;aspect-ratio:540/1169;border-radius:18px;box-shadow:var(--ring);display:block}
+.fs-styles.st-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fs-styles.st-2 img{aspect-ratio:540/1169}
+.st-tm{font-size:13px;margin-top:8px}
