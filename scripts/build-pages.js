@@ -47,6 +47,7 @@ const pages=[
  ['experience','Experience · '+base,'6+ years of brand, web and growth design, now leading AI creative at BiteSpeed. Previously CloudEagle.ai and Hexnode.'],
  ['work-with-me','Work with me · '+base,'Freelance brand, web and Webflow designer for agencies: white-label brand identities, Figma website design, Webflow builds, landing pages and ads.'],
  ['tools','Free design tools · '+base,'Free browser tools for designers and marketers by Aakarsh B: style guide from any site, link preview checker, Webflow speed check and more. No sign-up.'],
+ ['tools/faceless-shorts','Free faceless YouTube Shorts pipeline · '+base,'A free Claude Code kit that runs a YouTube Shorts channel as a production line: slate, scripts, cloned voices, render, QA and scheduled uploads.'],
  ['tools/text-match-cut','Free text match cut video maker · '+base,'Make a text match cut video for free: your phrase stays highlighted while newspapers and web pages flash past. MP4, no watermark, no sign-up.'],
  ['tools/image-compressor','Free image compressor and WebP converter · '+base,'Compress JPG, PNG and WebP images and convert them to WebP for free, right in your browser. No uploads, no sign-up.'],
  ['tools/palette-generator','Free colour palette generator · '+base,'Lock the colours you love and generate the rest, up to five, then export full 50–950 scales as CSS, Tailwind, JSON or PNG. Free, in your browser.'],
@@ -104,7 +105,7 @@ for(let [dir,title,desc,img] of pages){
  // Free tools: what each one is, that it's free and runs in the browser, plus a Tools › name breadcrumb.
  const tool=SITE&&dir.startsWith('tools/')&&data.FREE.find(t=>'tools/'+t[0]===dir);
  if(tool)html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@graph':[
-  {'@type':'WebApplication',name:tool[1],description:desc,url,applicationCategory:'DesignApplication',operatingSystem:'Any (runs in the browser)',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'INR'},author:who},
+  {'@type':tool[3]==='kit'?'SoftwareApplication':'WebApplication',name:tool[1],description:desc,url,applicationCategory:tool[3]==='kit'?'MultimediaApplication':'DesignApplication',operatingSystem:tool[3]==='kit'?'macOS (Apple Silicon)':'Any (runs in the browser)',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'INR'},author:who},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Tools',item:SITE+'/tools/'},{'@type':'ListItem',position:2,name:tool[1],item:url}]}]}));
  if(SITE&&dir==='about')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'ProfilePage',url,mainEntity:who}));
  if(SITE&&dir==='projects')html=html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'CollectionPage',name:'Projects',url,author:who,mainEntity:{'@type':'ItemList',itemListElement:data.PROJECTS.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.t,url:SITE+'/projects/'+x.id+'/'}))}}));
