@@ -62,7 +62,7 @@ const brands=()=>BRANDS.map(b=>{const m=SHOW_LOGOS&&b.logo?`<img src="images/bra
 
 /* ---------- Home ---------- */
 // Three checkpoints: the work, the road here, and life off the clock. One line of circles ties them together.
-const ROUTE=[['Where I help','AI creative · Brand · Web','./#work',['creative-studio','design-tools','cloudeagle']],['How I got here','2020 → now','./#story','images/board/travel.jpg'],['Off the clock','Rides, runs and Tinki','./#life','images/board/bike.jpg']];
+const ROUTE=[['Where I help','AI creative · Brand · Web','./#work',['creative-studio','bitespeed','garmin-streaks']],['How I got here','2020 → now','./#story','images/board/travel.jpg'],['Off the clock','Rides, runs and Tinki','./#life','images/board/bike.jpg']];
 const heroCards=()=>`<div class="route">${ROUTE.map(r=>`<a class="cp${Array.isArray(r[3])?' fan':''}" href="${r[2]}">${Array.isArray(r[3])?`<span class="fanw">${r[3].map(id=>`<img src="images/projects/${id}/cover-sm.jpg" alt="" width="600" height="450">`).join('')}</span>`:`<img src="${r[3]}" alt="" width="600" height="750">`}<span class="cpl"><b>${r[0]}</b><small>${r[1]}</small></span></a>`).join('')}</div><div class="rline" aria-hidden="true"><i></i><i></i><i></i></div>`;
 
 const STATS=[['figma',`6+ years in design`,'Brand, web and growth design at BiteSpeed, CloudEagle.ai and Hexnode.'],['chart','+60% ad click-through','From creative testing on BiteSpeed\'s paid campaigns.'],['bolt',`${(Math.floor(USES/100)*100).toLocaleString('en-IN')}+ Figma duplicates`,'Free community files other designers actually use.']];
@@ -95,7 +95,7 @@ const HOME_TOOLS=['style-guide','webflow-speed','palette-generator','contrast-ch
 const ME=WORLD.find(w=>w.src.endsWith('me.jpg'));
 const home=()=>`<section class="l-hero"><div class="wrap">
 <img class="l-me" src="${ME.src}" alt="${ME.alt}" width="600" height="750">
-<p class="l-hi"><b>Aakarsh B</b><span>AI Creative Technologist · Bengaluru</span><span class="l-open"><i class="live" aria-hidden="true"></i>Open to freelance</span></p>
+<p class="l-hi"><b>Aakarsh B</b><span>AI Creative Technologist · Bengaluru</span></p>
 ${glow('h1','I build the brands, and the AI creative systems, that make SaaS and D2C ads pull their weight.')}
 <p class="l-lead">Brand & Creative Lead at <a href="experience">BiteSpeed</a>, where I built the team and tooling behind <a href="projects/creative-studio">1,000+ AI video ads for 100+ brands</a>. 6+ years of brand, web and growth design. The craft matters, and so do the numbers it moves.</p>
 <div class="btns"><a class="btn p" href="work-with-me">Work with me</a><a class="btn" href="resume.html" target="_blank" rel="noopener">Resume ↗</a></div>
