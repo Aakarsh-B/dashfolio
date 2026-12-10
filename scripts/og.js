@@ -16,9 +16,9 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 // Look matches the Dec 2026 site: white, Funnel Display, charcoal text with a cobalt glow, tilted portrait card.
 const ME=['images/board/me.jpg',"hi, that's me"];
 const cards=[
- ['home','Brand & Creative Lead at BiteSpeed','I make SaaS brands look credible, and make their pages and ads pull their weight.',...ME],
- ['projects',`${PROJECTS.length} projects`,'Brand, web and marketing design for SaaS teams',...ME],
- ['experience','BiteSpeed · CloudEagle.ai · Hexnode','6+ years of brand, web and growth design',...ME],
+ ['home','Brand & Creative Lead at BiteSpeed','I build the brands, and the AI creative systems, that make ads pull their weight.',...ME],
+ ['projects',`${PROJECTS.length} projects`,'AI creative systems, tools, brand and web design',...ME],
+ ['experience','BiteSpeed · CloudEagle.ai · Hexnode','From brand design to 1,000+ AI video ads',...ME],
  ['work-with-me','for agencies','Freelance brand, web and Webflow design for your clients',...ME],
  ['tools','free forever','Free tools for designers and marketers',...ME],
  ['style-guide','free tool','Any website\'s colours and fonts, on one sheet',...ME],
@@ -31,7 +31,7 @@ const cards=[
  ['contrast-checker','free tool','Is your text readable? Check it against WCAG',...ME],
  ['writing','on Medium','Longer thoughts on design and the occasional expensive mistake',...ME],
  ['freebies',`${COMMUNITY.length} free Figma files`,'Free files to duplicate, take apart and reuse',...ME],
- ['about','about','Designer at work. Curious human otherwise.',...ME],
+ ['about','about','I build the systems behind the work.',...ME],
  ['contact','say hi','Hiring, or working on a brand, website or campaign?',...ME],
  ...PROJECTS.map(p=>[p.id,p.ty,p.t,`images/projects/${p.id}/cover.jpg`,''])];
 
@@ -48,7 +48,7 @@ h1{font-family:'Funnel Display';font-weight:600;font-size:${fs_}px;line-height:1
 .pic{padding:${cap?10:12}px;background:#fff;border-radius:${cap?26:22}px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 30px 60px -24px rgba(0,0,0,.35);transform:rotate(${cap?3:2}deg)}
 img{display:block;width:${cap?300:460}px;aspect-ratio:${cap?'4/5':'4/3'};object-fit:cover;object-position:50% 25%;border-radius:${cap?18:14}px}
 .cap{font:500 13px/1 'Geist Mono';letter-spacing:.06em;text-transform:uppercase;color:#6d7075;text-align:center;padding:12px 0 4px}
-</style></head><body><div><div class="who"><i class="dot"></i><b>Aakarsh B</b>· Brand designer</div>
+</style></head><body><div><div class="who"><i class="dot"></i><b>Aakarsh B</b>· AI creative technologist</div>
 <p class="tag">${esc(tag)}</p><h1>${esc(title)}</h1><div class="url">aakarsh.design</div></div>
 <div class="pic"><img src="${img}" alt="">${cap?`<div class="cap">${esc(cap)}</div>`:''}</div></body></html>`};
 

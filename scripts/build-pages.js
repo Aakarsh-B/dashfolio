@@ -31,14 +31,14 @@ const fill=(html,route)=>{const p=data.page(route);return html
  .replace('<nav class="tabbar" id="tabs" aria-label="Main (mobile)"></nav>',()=>`<nav class="tabbar" id="tabs" aria-label="Main (mobile)">${p.tabs}</nav>`)};
 const SITE=(process.env.SITE_URL||'').replace(/\/$/,'');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const base='Aakarsh B · Brand Designer';
-const HOME=['Aakarsh B · Brand & AI Creative Lead in Bengaluru','Aakarsh B is Brand & Creative Lead at BiteSpeed in Bengaluru: brand, web and growth design, plus the team and tooling behind 1,000+ AI video ads.'];
+const base='Aakarsh B · AI Creative Technologist';
+const HOME=['Aakarsh B · AI Creative Technologist in Bengaluru','Aakarsh B is an AI creative technologist in Bengaluru: the team and tooling behind 1,000+ AI video ads at BiteSpeed, plus 6+ years of brand, web and growth design.'];
 // Search results cut titles near 60 characters and descriptions near 160: shorten the suffix, then trim at a word.
 const fitT=t=>t.length>60?t.replace(' · '+base,' · Aakarsh B'):t;
 const fitD=d=>{if(d.length<=158)return d;const c=d.slice(0,155);return c.slice(0,c.lastIndexOf(' ')).replace(/[,:;.\s]+$/,'')+'…'};
 const pages=[
- ['projects','Projects · '+base,'Brand identity, website and marketing design by Aakarsh B, including BiteSpeed, Bose Professional, Mavion and Creativate.'],
- ['experience','Experience · '+base,'6+ years of brand, web and growth design across SaaS and marketing teams: BiteSpeed, CloudEagle.ai, Hexnode.'],
+ ['projects','Projects · '+base,'Case studies by Aakarsh B: AI video ads at scale, a launch film made in code, free browser tools, and brand and web design for SaaS teams.'],
+ ['experience','Experience · '+base,'6+ years of brand, web and growth design, now leading AI creative at BiteSpeed. Previously CloudEagle.ai and Hexnode.'],
  ['work-with-me','Work with me · '+base,'Freelance brand, web and Webflow designer for agencies: white-label brand identities, Figma website design, Webflow builds, landing pages and ads.'],
  ['tools','Free design tools · '+base,'Free browser tools for designers and marketers by Aakarsh B: style guide from any site, link preview checker, Webflow speed check and more. No sign-up.'],
  ['tools/text-match-cut','Free text match cut video maker · '+base,'Make a text match cut video for free: your phrase stays highlighted while newspapers and web pages flash past. MP4, no watermark, no sign-up.'],
@@ -51,7 +51,7 @@ const pages=[
  ['tools/webflow-speed','Webflow speed check · '+base,'Free Lighthouse-style audit for Webflow sites: speed score, SEO and accessibility checks, broken links and fixes in Webflow\'s own words. No login.'],
  ['writing','Writing · '+base,'Articles by Aakarsh B on design, process and lessons learned the hard way.'],
  ['freebies','Freebies · '+base,'Free Figma Community files by Aakarsh B: hotel booking app UI, Dynamic Island prototype, auto layout cards and more.'],
- ['about','About · '+base,'Aakarsh B, brand and visual designer in Bengaluru: how I work, and certificates from Google and CalArts.'],
+ ['about','About · '+base,'Aakarsh B, AI creative technologist and designer in Bengaluru: how I work, the road here, and certificates from Google and CalArts.'],
  ['contact','Contact · '+base,'Hiring, or working on a brand, website or campaign? Get in touch with Aakarsh B.'],
  ...data.PROJECTS.map(p=>['projects/'+p.id,p.t+' · '+base,p.s,`images/projects/${p.id}/cover.jpg`])];
 // Share-preview extras every page gets: page URL, image alt text, site name, locale, large card on X.
@@ -71,12 +71,12 @@ let home=fill(tpl,'/').replace(/<title>[^<]*<\/title>/,`<title>${esc(HOME[0])}</
  .replace(/(<meta property="og:description" content=")[^"]*/,'$1'+esc(HOME[1]));
 // Who this site is about, for search engines: name, role and the profiles that belong to the same person.
 const person={'@context':'https://schema.org','@type':'Person',name:'Aakarsh B',jobTitle:'Brand & Creative Lead',worksFor:{'@type':'Organization',name:'BiteSpeed',url:'https://www.bitespeed.co'},
- description:'Brand designer in Bengaluru. Brand & Creative Lead at BiteSpeed; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode.',
+ description:'AI creative technologist and designer in Bengaluru. Brand & Creative Lead at BiteSpeed; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode.',
  alumniOf:{'@type':'CollegeOrUniversity',name:'Government Engineering College, Idukki'},
- knowsAbout:['Brand identity','Visual design','Web design','Webflow','UI/UX design','Campaign creative'],
+ knowsAbout:['AI video production','Creative technology','Generative AI','Brand identity','Visual design','Web design','Webflow','UI/UX design','Campaign creative'],
  address:{'@type':'PostalAddress',addressLocality:'Bengaluru',addressCountry:'IN'},
  sameAs:['https://www.linkedin.com/in/aakarshb/','https://www.behance.net/aakarshb','https://dribbble.com/aakarshb','https://aakarshbiju.medium.com/','https://www.figma.com/@aakarsh','https://x.com/Aakarsh_B']};
-if(SITE){person['@id']=SITE+'/#me';person.url=SITE+'/';person.image=SITE+'/images/board/me.jpg';home=home.replace('</title>',`</title>\n<link rel="canonical" href="${SITE}/">${social(SITE+'/','Aakarsh B, brand designer: brand identities, websites and campaign creative')}${ogTags(og('home','images/board/me.jpg'))}`)}
+if(SITE){person['@id']=SITE+'/#me';person.url=SITE+'/';person.image=SITE+'/images/board/me.jpg';home=home.replace('</title>',`</title>\n<link rel="canonical" href="${SITE}/">${social(SITE+'/','Aakarsh B, AI creative technologist: AI video ads, creative tools, brand and web design')}${ogTags(og('home','images/board/me.jpg'))}`)}
 const site=SITE?{'@type':'WebSite','@id':SITE+'/#site',name:'Aakarsh B',url:SITE+'/',inLanguage:'en',author:{'@id':SITE+'/#me'},publisher:{'@id':SITE+'/#me'}}:null;
 const {['@context']:_c,...me}=person;
 home=home.replace('</head>',()=>ld({'@context':'https://schema.org','@graph':[me,...(site?[site]:[])]}));
@@ -116,7 +116,7 @@ if(SITE)fs.writeFileSync(path.join(root,'llms.txt'),`# Aakarsh B
 
 > ${HOME[1]}
 
-Aakarsh B is a brand designer based in Bengaluru, India, with 6+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, leading the AI ads vertical; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
+Aakarsh B is an AI creative technologist and designer based in Bengaluru, India, with 6+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, where he built and leads the AI ads team behind 1,000+ AI video ads; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
 
 ## Pages
 - [Work](${SITE}/projects/): case studies

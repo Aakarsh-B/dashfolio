@@ -52,14 +52,15 @@ h2{font:600 13px 'Funnel Sans';letter-spacing:.14em;text-transform:uppercase;col
 <script>
 document.getElementById('cv').innerHTML=`
 <h1>Aakarsh B</h1>
-<p class="role">Brand &amp; Creative Lead · Bengaluru</p>
+<p class="role">AI Creative Technologist · Brand &amp; Creative Lead at BiteSpeed · Bengaluru</p>
 <div class="contact"><a href="tel:+919995529772">+91 99955 29772</a><a href="mailto:aakarshbiju@gmail.com">aakarshbiju@gmail.com</a><a href="https://aakarsh.design">aakarsh.design</a><a href="https://www.linkedin.com/in/aakarshb/">linkedin.com/in/aakarshb</a><a href="https://www.behance.net/aakarshb">behance.net/aakarshb</a><a href="https://dribbble.com/aakarshb">dribbble.com/aakarshb</a></div>
 <h2>Summary</h2>
-<p class="sum">Brand designer with 6+ years of experience across brand, web and performance design for SaaS and marketing teams. Now Brand &amp; Creative Lead at BiteSpeed, leading the AI ads vertical with a team of 11. Raised ad click-through rates by 60%, cut cost per demo by 48% and lifted landing page PageSpeed from 47 to 85. Previously Senior Visual Designer at CloudEagle.ai, leading a team of three and reporting to the CEO. Works across Figma, Adobe, Webflow and Framer.</p>
+<p class="sum">Creative lead who builds the systems behind the work: AI video pipelines, internal tools and production processes, on top of 6+ years of brand, web and performance design for SaaS teams. At BiteSpeed I built and lead the AI ads vertical: a team of 11 that has shipped 1,000+ AI video ads for 100+ D2C brands, going from 1–2 videos a day to 20+, with reviews down from next day to 15–20 minutes. I also directed BiteSpeed's Creative Studio launch film in code, and build my own tools with Claude Code: 8 free browser tools and a gamified Garmin training app. Earlier, raised ad click-through rates by 60%, cut cost per demo by 48% and lifted landing page PageSpeed from 47 to 85.</p>
 <h2>Experience</h2>
 ${EXPERIENCE.map(c=>`<div class="job"><div class="d">${c.roles.length>1?c.roles[c.roles.length-1].d.split(' – ')[0]+' – '+c.roles[0].d.split(' – ')[1]:c.roles[0].d}</div><div><h3>${c.co}${c.where?` <span>· ${c.where}</span>`:''}</h3>${c.roles.map(r=>`<p class="r">${r.t}${c.roles.length>1?` <span>${r.d}</span>`:''}</p>${r.p.length?`<ul>${r.p.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`).join('')}</div></div>`).join('')}
 <h2>Certificates</h2><ul class="list certs">${CERTS.map(c=>`<li><b>${c.t}</b><span>${c.by} · ${c.d}</span></li>`).join('')}</ul>
-<h2>Tools</h2><ul class="chips">${TOOLS.map(t=>`<li><i style="background:${t[2]}"><img src="images/tools/${t[1]}.svg" alt=""></i>${t[0]}</li>`).join('')}</ul>
+<h2>AI and code</h2><p class="sum">Claude Code, Higgsfield, Seedance, FAL, Gemini and Nano Banana, ComfyUI · HTML, CSS, JavaScript, Python · GitHub Actions, Cloudflare · Jira automation, Slack bots</p>
+<h2>Design tools</h2><ul class="chips">${TOOLS.map(t=>`<li><i style="background:${t[2]}"><img src="images/tools/${t[1]}.svg" alt=""></i>${t[0]}</li>`).join('')}</ul>
 <h2>Education</h2>
 <ul class="list"><li><b>B.Tech, Computer Science and Engineering</b><span>Government Engineering College, Idukki · 2017 – 2021</span></li></ul>`;
 </script>
