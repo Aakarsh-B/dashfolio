@@ -24,7 +24,6 @@ const cards=[
  ['work-with-me','for agencies','Freelance brand, web and Webflow design for your clients',...ME],
  ['tools','free forever','Free tools for designers and marketers',...ME],
  ['streaks','free app · Android and browser','Training streaks, XP and badges from your Garmin','images/tools/streaks/card.jpg',''],
- ['faceless-shorts','free kit for Claude Code','Run a YouTube Shorts channel as a production line','images/tools/faceless-shorts/card.jpg',''],
  ['style-guide','free tool','Any website\'s colours and fonts, on one sheet',...ME],
  ['link-preview','free tool','See how your link looks before anyone shares it',...ME],
  ['webflow-speed','free tool','A Lighthouse-style audit made for Webflow sites',...ME],

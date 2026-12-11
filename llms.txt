@@ -38,7 +38,6 @@ Aakarsh B is an AI creative technologist based in Bengaluru, India: a brand and 
 
 ## Free tools
 - [Streaks](https://aakarsh.design/tools/streaks/): Training streaks, XP and badges from your Garmin watch
-- [Faceless Shorts pipeline](https://aakarsh.design/tools/faceless-shorts/): Run a YouTube Shorts channel as a production line with Claude Code
 - [Style guide from any website](https://aakarsh.design/tools/style-guide/): Colours, fonts and type sizes, on one sheet for Figma
 - [Link preview checker](https://aakarsh.design/tools/link-preview/): See how your link looks on LinkedIn, X, Slack and WhatsApp
 - [Webflow speed check](https://aakarsh.design/tools/webflow-speed/): A Lighthouse-style audit for Webflow: speed, SEO and accessibility

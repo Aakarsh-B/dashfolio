@@ -39,7 +39,7 @@ const fade=dir=>`<div class="fade ${dir}" aria-hidden="true"></div>`;
 const tile=(p,i=9)=>`<a class="tile rv" href="projects/${p.id}"><div class="th"><b>${p.t.split(' · ')[0]}</b></div><div class="tb full"><img src="${coverSm(p)}" srcset="${coverSet(p)}" sizes="(max-width:760px) 92vw, 440px" width="1200" height="900" alt="${p.t} cover" ${i<2?'':'loading="lazy"'}></div><div class="tf">${p.ty}</div></a>`;
 const nextTile=()=>`<a class="tile rv next-up" href="work-with-me"><div class="th"><b>What's next?</b></div><div class="tb"><span class="sticker" aria-hidden="true">open<br>for work</span></div><div class="tf">Freelance brand, web and Webflow design</div></a>`;
 // Free tools: each runs in the browser, so they cost nothing to host however many people use them.
-const FREE=[['streaks','Streaks','Training streaks, XP and badges from your Garmin watch','app'],['faceless-shorts','Faceless Shorts pipeline','Run a YouTube Shorts channel as a production line with Claude Code','kit'],['style-guide','Style guide from any website','Colours, fonts and type sizes, on one sheet for Figma'],['link-preview','Link preview checker','See how your link looks on LinkedIn, X, Slack and WhatsApp'],['webflow-speed','Webflow speed check','A Lighthouse-style audit for Webflow: speed, SEO and accessibility'],['text-match-cut','Text match cut','Your phrase, highlighted on page after page, as a video'],['image-compressor','Image compressor','Shrink JPG, PNG and WebP, or convert to WebP'],['palette-generator','Palette generator','Lock the colours you love, generate the rest'],['image-palette','Palette from image','Pull the main colours out of any photo'],['contrast-checker','Contrast checker','Check text against WCAG, get the nearest fix']];
+const FREE=[['streaks','Streaks','Training streaks, XP and badges from your Garmin watch','app'],['style-guide','Style guide from any website','Colours, fonts and type sizes, on one sheet for Figma'],['link-preview','Link preview checker','See how your link looks on LinkedIn, X, Slack and WhatsApp'],['webflow-speed','Webflow speed check','A Lighthouse-style audit for Webflow: speed, SEO and accessibility'],['text-match-cut','Text match cut','Your phrase, highlighted on page after page, as a video'],['image-compressor','Image compressor','Shrink JPG, PNG and WebP, or convert to WebP'],['palette-generator','Palette generator','Lock the colours you love, generate the rest'],['image-palette','Palette from image','Pull the main colours out of any photo'],['contrast-checker','Contrast checker','Check text against WCAG, get the nearest fix']];
 // Each tool card shows what the tool makes, drawn in HTML so it stays sharp and readable at any size.
 const ART={
  'style-guide':`<div class="art-g"><div class="sga"><b>Aa</b><span><i style="background:#2f56f5"></i><i style="background:#40d4ff"></i><i style="background:#ff7a59"></i><i style="background:#0b0b0c"></i><i style="background:#f2f2f4"></i></span><small>Funnel Sans · 400 · 600 · 700</small></div></div>`,
@@ -50,7 +50,6 @@ const ART={
  'palette-generator':`<div class="art-p">${['#1b2a6b','#2f56f5','#7fd8ee','#f2efe6','#f2a33a'].map((c,i)=>`<span style="--c:${c};--t:${i>1&&i<5?'#0b0b0c':'#fff'}"><i>${i===1?'🔒':''}</i><b>${c.slice(1).toUpperCase()}</b></span>`).join('')}</div>`,
  'image-palette':`<div class="art-i"><img src="images/board/coffee.jpg" alt="" width="400" height="400" loading="lazy"><span class="art-dots">${['#21211f','#5e3b20','#93693d','#a58a67','#adada5'].map(c=>`<i style="--c:${c}"></i>`).join('')}</span></div>`,
  'streaks':`<div class="art-s">${['today','badges','trends'].map((s,i)=>`<img src="images/tools/streaks/${s}.jpg" alt="" width="540" height="1169" loading="lazy" style="--i:${i}">`).join('')}<span class="art-badge">Android</span></div>`,
- 'faceless-shorts':`<div class="art-s">${['toy3d','crayon','sticker'].map((s,i)=>`<img src="images/tools/faceless-shorts/${s}.jpg" alt="" width="540" height="960" loading="lazy" style="--i:${i}">`).join('')}<span class="art-badge">200 Shorts</span></div>`,
  'contrast-checker':`<div class="art-k"><span class="art-aa">Aa</span><span class="art-r">8.59<small>:1</small></span><span class="art-ok"><i>✓</i> AA <i>✓</i> AAA</span></div>`};
 const toolTile=t=>`<a class="ttool rv" href="tools/${t[0]}"><div class="tt-art" aria-hidden="true">${ART[t[0]]}</div><div class="tt-b"><b>${t[1]}</b><span>${t[2]}</span><em>${t[3]==='kit'?'Get the kit':t[3]==='app'?'Get the app':'Open tool'} →</em></div></a>`;
 const projectGrid=()=>PROJECTS.map(tile).join('');
@@ -337,35 +336,6 @@ const V={
  <div><h3>Early days</h3><p>It's free and I'm adding to it. Found a bug or want a badge? <a href="contact?s=${encodeURIComponent('Streaks')}">Tell me</a>.</p></div>
 </div></section>
 <p class="fs-note st-tm">Garmin, Garmin Connect and Forerunner are trademarks of Garmin Ltd. or its subsidiaries. Streaks is an independent app and isn't made, sponsored or endorsed by Garmin.</p>`,
-'/tools/faceless-shorts':()=>`${head('Faceless Shorts pipeline','Run a YouTube Shorts channel as a production line, not one video at a time. A free kit for Claude Code: slate, scripts, cloned voices, render, QA and scheduled uploads.','<div class="btns"><a class="btn p" href="files/faceless-shorts-pipeline.zip" download>Download the kit (ZIP, 3 MB)</a><a class="btn" href="tools/faceless-shorts#setup">How to set it up</a></div>')}
-<div class="fs-show">
- <figure class="fs-vid"><video src="images/tools/faceless-shorts/sample.mp4" poster="images/tools/faceless-shorts/poster.jpg" controls playsinline preload="none" width="540" height="960"></video><figcaption>Episode 1 of <i>Gerald Has 3 Days</i>, made by this pipeline. Script, voices, animation and music, start to finish.</figcaption></figure>
- <div class="fs-side">
-  <dl class="facts"><div><dt>Slate</dt><dd>20 shows × 10 episodes</dd></div><div><dt>Output</dt><dd>5 Shorts a day, under 30 s</dd></div><div><dt>Styles</dt><dd>Toy 3D, crayon, sticker</dd></div><div><dt>Cost to run</dt><dd>Free (local voices and render)</dd></div></dl>
-  <div class="fs-styles">${['toy3d','crayon','sticker'].map(s=>`<img src="images/tools/faceless-shorts/${s}.jpg" alt="Cover frame in the ${s} style" width="540" height="960" loading="lazy">`).join('')}</div>
-  <p class="fs-note">Most free faceless-Shorts tools make one video from one prompt. This one runs the whole channel, and it's split so you can hand each step to someone else.</p>
- </div>
-</div>
-<section class="fs-sec"><h2 class="h3">How it runs</h2><ol class="steps">
- <li><b>Slate</b><span>One file lists every show: posting lane, round, style, narrator, premise. The calendar is worked out from it, so a missing episode leaves a gap instead of shifting everything after it.</span></li>
- <li><b>Arc, then scripts</b><span>Each show gets a 10-episode arc. Claude Code writes every script with the included comedy skill: 6 to 9 lines, 60 to 75 words, then vets it against a checklist.</span></li>
- <li><b>Voice</b><span>Each line is voiced in its character's cloned voice, locally with Chatterbox. Lines are cached, so fixing one joke re-voices only that line.</span></li>
- <li><b>Render</b><span>Each episode is an HTML animation rendered to MP4, with music, loudness set to −14 LUFS, and kept under 30 seconds. About a minute per Short.</span></li>
- <li><b>QA contact sheet</b><span>Check stills from one episode per style, then every 10th render, on one sheet instead of watching 200 videos.</span></li>
- <li><b>Scheduled upload</b><span>Videos go to YouTube as private with a publish time, one playlist per show. Nothing goes public by hand.</span></li>
-</ol></section>
-<section class="fs-sec" id="setup"><h2 class="h3">Set it up</h2><div class="tip-grid">
- <div><h3>What you need</h3><p>A Mac with Apple Silicon, Python 3.12, Node 18+, ffmpeg and Claude Code. On other machines, swap the voice model in <code>tools/voice.py</code> for any local text-to-speech.</p></div>
- <div><h3>Install</h3><p>Unzip, then run <code>tools/setup.sh</code>. It sets up Python, the render CLI and the animation library. About 20 minutes.</p></div>
- <div><h3>Make it yours</h3><p>Fill in <code>channel.json</code> (name, handle, start date, time zone, posting times), add a 6 to 12 second voice clip per character, and swap the example shows for your own.</p></div>
- <div><h3>Uploads</h3><p>Bring your own Google Cloud OAuth client as <code>client_secret.json</code>. The first upload asks you to sign in. The README walks through every step.</p></div>
-</div></section>
-<section class="tips"><h2 class="h3">Good to know</h2><div class="tip-grid">
- <div><h3>Bring your own voices</h3><p>No voices ship with the kit. Record clips yourself or use voices you have the rights to clone.</p></div>
- <div><h3>The quota is the bottleneck</h3><p>YouTube's default API quota allows about 6 uploads a day. The uploader stops at the limit and carries on next run.</p></div>
- <div><h3>Keep every episode original</h3><p>Since July 2026 YouTube demonetises channels that look templated. Different stories and shots every episode, not swapped words.</p></div>
- <div><h3>Free, MIT licensed</h3><p>Use it, change it, run your own channel with it. Third-party parts and their licenses are listed in the kit.</p></div>
-</div></section>`,
 '/tools/contrast-checker':()=>`${head('Contrast checker','Check whether text is readable on its background, against the WCAG 2.2 standards. If it fails, get the nearest colour that passes.')}
 <div class="tk">
  <div class="opts cc-in">${cfield('fg','Text','#5b6170')}<button class="btn sm swap" type="button" id="swap" aria-label="Swap text and background">⇄ Swap</button>${cfield('bg','Background','#ffffff')}</div>
@@ -403,7 +373,7 @@ function caseStudy(p){
 
 // Unknown routes (old links, typos) get an honest page instead of quietly showing the home page.
 const notFound=()=>`${head('This page wandered off','The link might be old, or I moved things around. Here\'s some work to look at instead.','<div class="btns"><a class="btn p" href="./">Back home</a><a class="btn" href="contact">Say hi</a></div>')}<div class="tiles">${PROJECTS.slice(0,4).map(tile).join('')}</div>`;
-const TITLES={'/tools':'Free design tools','/tools/streaks':'Streaks: training streaks for Garmin','/tools/faceless-shorts':'Free faceless Shorts pipeline','/tools/style-guide':'Free style guide from any website','/tools/link-preview':'Free link preview checker','/tools/webflow-speed':'Free Webflow speed check','/tools/text-match-cut':'Free text match cut video maker','/tools/image-palette':'Free palette from image','/tools/palette-generator':'Free colour palette generator','/tools/contrast-checker':'Free colour contrast checker','/tools/image-compressor':'Free image compressor and WebP converter','/projects':'Projects','/experience':'Experience','/work-with-me':'Work with me','/writing':'Writing','/freebies':'Freebies','/about':'About','/contact':'Contact','/404':'Page not found'};
+const TITLES={'/tools':'Free design tools','/tools/streaks':'Streaks: training streaks for Garmin','/tools/style-guide':'Free style guide from any website','/tools/link-preview':'Free link preview checker','/tools/webflow-speed':'Free Webflow speed check','/tools/text-match-cut':'Free text match cut video maker','/tools/image-palette':'Free palette from image','/tools/palette-generator':'Free colour palette generator','/tools/contrast-checker':'Free colour contrast checker','/tools/image-compressor':'Free image compressor and WebP converter','/projects':'Projects','/experience':'Experience','/work-with-me':'Work with me','/writing':'Writing','/freebies':'Freebies','/about':'About','/contact':'Contact','/404':'Page not found'};
 // Resolve a route (e.g. /projects/bitespeed) to its key, project, page content and header links.
 function page(h){
  let html,key=h;

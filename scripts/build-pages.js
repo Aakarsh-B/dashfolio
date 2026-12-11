@@ -48,7 +48,6 @@ const pages=[
  ['work-with-me','Work with me · '+base,'Freelance brand, web and Webflow designer for agencies: white-label brand identities, Figma website design, Webflow builds, landing pages and ads.'],
  ['tools','Free design tools · '+base,'Free browser tools for designers and marketers by Aakarsh B: style guide from any site, link preview checker, Webflow speed check and more. No sign-up.'],
  ['tools/streaks','Streaks: training streaks for Garmin · '+base,'A free app that turns your Garmin watch data into weekly streaks, XP and badges for gym, runs, sleep and recovery. Android APK or any browser.'],
- ['tools/faceless-shorts','Free faceless YouTube Shorts pipeline · '+base,'A free Claude Code kit that runs a YouTube Shorts channel as a production line: slate, scripts, cloned voices, render, QA and scheduled uploads.'],
  ['tools/text-match-cut','Free text match cut video maker · '+base,'Make a text match cut video for free: your phrase stays highlighted while newspapers and web pages flash past. MP4, no watermark, no sign-up.'],
  ['tools/image-compressor','Free image compressor and WebP converter · '+base,'Compress JPG, PNG and WebP images and convert them to WebP for free, right in your browser. No uploads, no sign-up.'],
  ['tools/palette-generator','Free colour palette generator · '+base,'Lock the colours you love and generate the rest, up to five, then export full 50–950 scales as CSS, Tailwind, JSON or PNG. Free, in your browser.'],
