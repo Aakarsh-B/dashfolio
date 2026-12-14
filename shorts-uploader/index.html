@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts uploader · Aakarsh B</title>
+<link rel="canonical" href="https://aakarsh.design/shorts-uploader/">
+<meta name="description" content="A personal tool that uploads and schedules Aakarsh B's own YouTube Shorts to his own channel.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon-dot.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Funnel Display';font-weight:300 800;font-display:swap;src:url(/fonts/funnel-display.woff2) format('woff2')}
+@font-face{font-family:'Funnel Sans';font-weight:300 800;font-display:swap;src:url(/fonts/funnel-sans.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono.woff2) format('woff2')}
+body{margin:0;background:#fff;color:#111;font:17px/1.6 'Funnel Sans',system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:56px 22px 80px}
+h1{font:600 40px/1.1 'Funnel Display',sans-serif;letter-spacing:-.02em;margin:18px 0 14px}
+h2{font:600 21px/1.3 'Funnel Display',sans-serif;margin:34px 0 8px}
+.tag{font:12px 'Geist Mono',monospace;color:#666}
+.panel{background:#f3f3f5;border-radius:16px;padding:18px 22px;margin:22px 0}
+a{color:#2f56f5} p,li{color:#333} ul{padding-left:20px}
+footer{margin-top:48px;font:12px 'Geist Mono',monospace;color:#777}
+</style>
+</head>
+<body><main>
+<a class="tag" href="/">← aakarsh.design</a>
+<p class="tag">Personal tool · not a public service</p>
+<h1>Shorts uploader</h1>
+<p>A small script I run on my own computer. It uploads the short explainer videos I make about my projects to my own YouTube channel and schedules each one to go public at a set time, one a day.</p>
+<div class="panel">
+<p><b>Who uses it:</b> only me, on my own channel. There is no sign-up and no other users.</p>
+<p><b>What it does with YouTube:</b> uploads my videos with their title, description and publish time, and reads back each video's status so I can see whether it went public.</p>
+<p><b>What it does not do:</b> it does not read comments, analytics, subscribers or anyone else's data, and it does not post anywhere else.</p>
+</div>
+<h2>How it works</h2>
+<ul>
+<li>I sign in once with Google and allow access to my channel.</li>
+<li>The access token is saved only on my computer.</li>
+<li>The script reads a list of finished videos and uploads the next one, scheduled for 7:00 PM IST.</li>
+</ul>
+<p>It uses the YouTube API Services. Read the <a href="privacy/">privacy policy</a>, the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
+<footer>Aakarsh B · Bengaluru · <a href="mailto:aakarshbiju@gmail.com">aakarshbiju@gmail.com</a></footer>
+</main></body></html>
