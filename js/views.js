@@ -105,9 +105,9 @@ const HOME_WORK=['creative-studio','garmin-streaks','launch-film'];
 const ME=WORLD.find(w=>w.src.endsWith('me.jpg'));
 const home=()=>`<section class="l-hero"><div class="wrap">
 <img class="l-me" src="${ME.src}" alt="${ME.alt}" width="600" height="750" fetchpriority="high">
-<p class="l-hi"><b>Aakarsh B</b><span>AI Creative Technologist · Bengaluru</span></p>
+<p class="l-hi"><b>Aakarsh B</b><span>Brand & Creative Lead · Bengaluru</span></p>
 ${glow('h1','I build the brands, and the AI creative systems, that make SaaS and D2C ads pull their weight.')}
-<p class="l-lead">Brand & Creative Lead at <a href="experience">BiteSpeed</a>, where I built the team and tooling behind <a href="projects/creative-studio">1,000+ AI video ads for 100+ brands</a>. 6+ years of brand, web and growth design. The craft matters, and so do the numbers it moves.</p>
+<p class="l-lead">At <a href="experience">BiteSpeed</a> I built the team and tooling behind <a href="projects/creative-studio">1,000+ AI video ads for 100+ brands</a>. 6+ years of brand, web and growth design. The craft matters, and so do the numbers it moves.</p>
 <div class="btns"><a class="btn p" href="work-with-me">Work with me</a><a class="btn" href="resume.html" target="_blank" rel="noopener">Resume ↗</a></div>
 </div></section>
 <section class="l-sec" id="work"><div class="wrap"><h2 class="l-h">Work</h2>

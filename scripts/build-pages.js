@@ -35,10 +35,10 @@ const fill=(html,route)=>{const p=data.page(route);return html
  .replace('<nav class="tabbar" id="tabs" aria-label="Main (mobile)"></nav>',()=>`<nav class="tabbar" id="tabs" aria-label="Main (mobile)">${p.tabs}</nav>`)};
 const SITE=(process.env.SITE_URL||'').replace(/\/$/,'');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const base='Aakarsh B · AI Creative Technologist';
-// Positioning, used everywhere (titles, descriptions, share cards, JSON-LD, llms.txt): an AI creative technologist,
-// i.e. a brand and visual designer who leads an AI creative team and builds with code. Keep scripts/og.js and resume.html in step.
-const HOME=['Aakarsh B · AI Creative Technologist in Bengaluru',"Aakarsh B, AI creative technologist in Bengaluru: a brand and visual designer who leads BiteSpeed's AI creative team (1,000+ video ads) and builds with code."];
+const base='Aakarsh B · Brand & Creative Lead';
+// Positioning, used everywhere (titles, descriptions, share cards, JSON-LD, llms.txt): a brand and creative lead,
+// i.e. a brand designer who leads an AI creative team and builds with code. Keep scripts/og.js and resume.html in step.
+const HOME=['Aakarsh B · Brand & Creative Lead in Bengaluru',"Aakarsh B, brand and creative lead in Bengaluru: a brand designer who leads BiteSpeed's AI creative team (1,000+ video ads) and builds with code."];
 // Search results cut titles near 60 characters and descriptions near 160: shorten the suffix, then trim at a word.
 const fitT=t=>t.length>60?t.replace(' · '+base,' · Aakarsh B'):t;
 const fitD=d=>{if(d.length<=158)return d;const c=d.slice(0,155);return c.slice(0,c.lastIndexOf(' ')).replace(/[,:;.\s]+$/,'')+'…'};
@@ -58,7 +58,7 @@ const pages=[
  ['tools/webflow-speed','Webflow speed check · '+base,'Free Lighthouse-style audit for Webflow sites: speed score, SEO and accessibility checks, broken links and fixes in Webflow\'s own words. No login.'],
  ['writing','Writing · '+base,'Articles by Aakarsh B on design, process and lessons learned the hard way.'],
  ['freebies','Freebies · '+base,'Free Figma Community files by Aakarsh B: hotel booking app UI, Dynamic Island prototype, auto layout cards and more.'],
- ['about','About · '+base,'Aakarsh B, AI creative technologist in Bengaluru: a brand and visual designer who leads an AI creative team and builds with code. How I work, and why.'],
+ ['about','About · '+base,'Aakarsh B, brand and creative lead in Bengaluru: a brand designer who leads an AI creative team and builds with code. How I work, and why.'],
  ['contact','Contact · '+base,'Hiring, or working on a brand, website or campaign? Get in touch with Aakarsh B.'],
  ...data.PROJECTS.map(p=>['projects/'+p.id,p.t+' · '+base,p.s,`images/projects/${p.id}/cover.jpg`])];
 // Share-preview extras every page gets: page URL, image alt text, site name, locale, large card on X.
@@ -78,12 +78,12 @@ let home=fill(tpl,'/').replace(/<title>[^<]*<\/title>/,`<title>${esc(HOME[0])}</
  .replace(/(<meta property="og:description" content=")[^"]*/,'$1'+esc(HOME[1]));
 // Who this site is about, for search engines: name, role and the profiles that belong to the same person.
 const person={'@context':'https://schema.org','@type':'Person',name:'Aakarsh B',jobTitle:'Brand & Creative Lead',worksFor:{'@type':'Organization',name:'BiteSpeed',url:'https://www.bitespeed.co'},
- description:'AI creative technologist in Bengaluru: a brand and visual designer who leads the AI creative team at BiteSpeed and builds with code. Brand & Creative Lead at BiteSpeed; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode.',
+ description:'Brand & Creative Lead in Bengaluru: a brand designer who leads the AI creative team at BiteSpeed and builds with code. Previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode.',
  alumniOf:{'@type':'CollegeOrUniversity',name:'Government Engineering College, Idukki'},
  knowsAbout:['AI video production','Creative technology','Generative AI','Brand identity','Visual design','Web design','Webflow','UI/UX design','Campaign creative'],
  address:{'@type':'PostalAddress',addressLocality:'Bengaluru',addressCountry:'IN'},
  sameAs:['https://www.linkedin.com/in/aakarshb/','https://www.behance.net/aakarshb','https://dribbble.com/aakarshb','https://aakarshbiju.medium.com/','https://www.figma.com/@aakarsh','https://x.com/Aakarsh_B']};
-if(SITE){person['@id']=SITE+'/#me';person.url=SITE+'/';person.image=SITE+'/images/board/me.jpg';home=home.replace('</title>',`</title>\n<link rel="canonical" href="${SITE}/">${social(SITE+'/','Aakarsh B, AI creative technologist: AI video ads, creative tools, brand and web design')}${ogTags(og('home','images/board/me.jpg'))}`)}
+if(SITE){person['@id']=SITE+'/#me';person.url=SITE+'/';person.image=SITE+'/images/board/me.jpg';home=home.replace('</title>',`</title>\n<link rel="canonical" href="${SITE}/">${social(SITE+'/','Aakarsh B, brand and creative lead: brand and web design, AI video ads, creative tools')}${ogTags(og('home','images/board/me.jpg'))}`)}
 const site=SITE?{'@type':'WebSite','@id':SITE+'/#site',name:'Aakarsh B',url:SITE+'/',inLanguage:'en',author:{'@id':SITE+'/#me'},publisher:{'@id':SITE+'/#me'}}:null;
 const {['@context']:_c,...me}=person;
 home=home.replace('</head>',()=>ld({'@context':'https://schema.org','@graph':[me,...(site?[site]:[])]}));
@@ -128,7 +128,7 @@ if(SITE)fs.writeFileSync(path.join(root,'llms.txt'),`# Aakarsh B
 
 > ${HOME[1]}
 
-Aakarsh B is an AI creative technologist based in Bengaluru, India: a brand and visual designer who leads an AI creative team and builds with code, with 6+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, where he built and leads the AI ads team behind 1,000+ AI video ads; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
+Aakarsh B is a brand and creative lead based in Bengaluru, India: a brand designer who leads an AI creative team and builds with code, with 6+ years of brand, web and growth design for SaaS teams. Currently Brand & Creative Lead at BiteSpeed, where he built and leads the AI ads team behind 1,000+ AI video ads; previously Senior Visual Designer at CloudEagle.ai and UI/UX Designer at Hexnode. Open to remote freelance projects alongside the full-time role.
 
 ## Pages
 - [Work](${SITE}/projects/): case studies

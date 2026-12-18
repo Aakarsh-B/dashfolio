@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aakarsh B · Resume · AI Creative Technologist</title>
+<title>Aakarsh B · Resume · Brand &amp; Creative Lead</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Resume of Aakarsh B, AI creative technologist in Bengaluru: a brand and visual designer who leads an AI creative team and builds with code.">
+<meta name="description" content="Resume of Aakarsh B, brand and creative lead in Bengaluru: a brand designer who leads an AI creative team and builds with code.">
 <link rel="canonical" href="https://aakarsh.design/resume.html">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Aakarsh B · Resume · AI Creative Technologist">
-<meta property="og:description" content="Brand and visual designer who leads an AI creative team and builds with code. Brand &amp; Creative Lead at BiteSpeed, Bengaluru.">
+<meta property="og:title" content="Aakarsh B · Resume · Brand &amp; Creative Lead">
+<meta property="og:description" content="Brand designer who leads an AI creative team and builds with code. Brand &amp; Creative Lead at BiteSpeed, Bengaluru.">
 <meta property="og:url" content="https://aakarsh.design/resume.html">
 <meta property="og:image" content="https://aakarsh.design/images/og/home.jpg">
 <meta property="og:image:width" content="1200">
@@ -62,10 +62,10 @@ h2{font:600 13px 'Funnel Sans';letter-spacing:.14em;text-transform:uppercase;col
 <script>
 document.getElementById('cv').innerHTML=`
 <h1>Aakarsh B</h1>
-<p class="role">AI Creative Technologist · Brand &amp; Creative Lead at BiteSpeed · Bengaluru</p>
+<p class="role">Brand &amp; Creative Lead at BiteSpeed · Bengaluru</p>
 <div class="contact"><a href="tel:+919995529772">+91 99955 29772</a><a href="mailto:aakarshbiju@gmail.com">aakarshbiju@gmail.com</a><a href="https://aakarsh.design">aakarsh.design</a><a href="https://www.linkedin.com/in/aakarshb/">linkedin.com/in/aakarshb</a><a href="https://www.behance.net/aakarshb">behance.net/aakarshb</a><a href="https://dribbble.com/aakarshb">dribbble.com/aakarshb</a></div>
 <h2>Summary</h2>
-<p class="sum">Creative lead who builds the systems behind the work: AI video pipelines, internal tools and production processes, on top of 6+ years of brand, web and performance design for SaaS teams. At BiteSpeed I built and lead the AI ads vertical: a team of 11 that has shipped 1,000+ AI video ads for 100+ D2C brands, going from 1–2 videos a day to 20+, with reviews down from next day to 15–20 minutes. I also directed BiteSpeed's Creative Studio launch film in code, and build my own tools with Claude Code: 8 free browser tools and a gamified Garmin training app. Earlier, raised ad click-through rates by 60%, cut cost per demo by 48% and lifted landing page PageSpeed from 47 to 85.</p>
+<p class="sum">Brand designer and creative lead with 6+ years of brand, web and performance design for SaaS teams, who also builds the systems behind the work: AI video pipelines, internal tools and production processes. At BiteSpeed I built and lead the AI ads vertical: a team of 11 that has shipped 1,000+ AI video ads for 100+ D2C brands, going from 1–2 videos a day to 20+, with reviews down from next day to 15–20 minutes. I also directed BiteSpeed's Creative Studio launch film in code, and build my own tools with Claude Code: 8 free browser tools and a gamified Garmin training app. Earlier, raised ad click-through rates by 60%, cut cost per demo by 48% and lifted landing page PageSpeed from 47 to 85.</p>
 <h2>Experience</h2>
 ${EXPERIENCE.map(c=>`<div class="job"><div class="d">${c.roles.length>1?c.roles[c.roles.length-1].d.split(' – ')[0]+' – '+c.roles[0].d.split(' – ')[1]:c.roles[0].d}</div><div><h3>${c.co}${c.where?` <span>· ${c.where}</span>`:''}</h3>${c.roles.map(r=>`<p class="r">${r.t}${c.roles.length>1?` <span>${r.d}</span>`:''}</p>${r.p.length?`<ul>${r.p.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`).join('')}</div></div>`).join('')}
 <h2>Certificates</h2><ul class="list certs">${CERTS.map(c=>`<li><b>${c.t}</b><span>${c.by} · ${c.d}</span></li>`).join('')}</ul>
