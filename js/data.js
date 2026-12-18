@@ -205,6 +205,7 @@ const COMMUNITY = [
 // Covers live in images/writing/<slug>.jpg (16:10, about 800px wide), cropped from each article's header image.
 const WRITING_URL = 'https://aakarshbiju.medium.com/';
 const WRITING = [
+{slug:'you-launched-the-link-preview-didn-t',t:'You launched. The link preview didn’t.',d:'Dec 2026',s:'You spend weeks on a launch page. You share the link on LinkedIn. And the preview shows nothing. No image. Or a cropped image.',url:'https://aakarshbiju.medium.com/you-launched-the-link-preview-didnt-a15ff6b69b3e',auto:1},
 {slug:'2-4-mb-to-412-kb-the-boring-fix-behind-most-slow',t:'2.4 MB to 412 KB: the boring fix behind most slow websites',d:'Dec 2026',s:'If your website feels slow, I’d bet a coffee it’s the images.',url:'https://aakarshbiju.medium.com/2-4-mb-to-412-kb-the-boring-fix-behind-most-slow-websites-d3a44179beeb',auto:1},
 {slug:'i-asked-reddit-what-to-do-with-3-free-claude-res',t:'I asked Reddit what to do with 3 free Claude resets',d:'Dec 2026',s:'Last week I opened my Claude usage page and saw something I had never seen before: “Full reset · 3.',url:'https://aakarshbiju.medium.com/i-asked-reddit-what-to-do-with-3-free-claude-resets-27545b0c12a7',auto:1},
 {slug:'what-i-shipped-in-one-reset-week-with-claude',t:'What I shipped in one reset week with Claude',d:'Dec 2026',s:'In about two days, from 9 to 11 December, I shipped four things with Claude: a training app on my Garmin data, a series of 50 isometric rooms in…',url:'https://aakarshbiju.medium.com/what-i-shipped-in-one-reset-week-with-claude-acf3066b19f1',auto:1},
