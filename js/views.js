@@ -97,10 +97,11 @@ const journey=()=>`<ul class="jt">${ROLES.map(r=>`<li class="rv"><b>${r.t}</b><s
 // "Claudemaxxxing" card: four numbers and one bar per day from the usage ledger.
 const claude=()=>{const mx=Math.max(...CLAUDE.days.map(d=>d[1]));const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 return `<div class="cm rv"><div class="cm-h"><span class="l-eye">Claudemaxxxing, in numbers</span><span class="cm-d">${CLAUDE.from} – ${CLAUDE.to}</span></div>
-<dl class="cm-s"><div><dt>tokens through Claude</dt><dd>${CLAUDE.tokens}</dd></div><div><dt>replies from Claude Code</dt><dd>${CLAUDE.replies}</dd></div><div><dt>days in a row</dt><dd>${CLAUDE.streak}</dd></div><div><dt>replies on the busiest day</dt><dd>${CLAUDE.peak}</dd></div></dl>
+<dl class="cm-s"><div class="cm-big"><dt>tokens through Claude</dt><dd>${CLAUDE.tokens}</dd></div><div><dt>replies from Claude Code</dt><dd>${CLAUDE.replies}</dd></div><div><dt>days in a row</dt><dd>${CLAUDE.streak}</dd></div><div><dt>replies on the busiest day</dt><dd>${Number(CLAUDE.peak).toLocaleString('en-US')}</dd></div></dl>
 <div class="cm-b" role="img" aria-label="Daily Claude Code tokens, ${CLAUDE.from} to ${CLAUDE.to}">${CLAUDE.days.map((d,i)=>`<i style="--h:${d[1]?Math.max(3,d[1]/mx*100):0}%;--i:${i}" title="${fmt(d[0])}: ${d[1]}M tokens, ${d[2]} replies"></i>`).join('')}</div>
 <p class="cm-f">One bar per day, tokens from my Claude Code logs. Most of it is Opus.</p></div>`};
-const HOME_TOOLS=['style-guide','webflow-speed','palette-generator','contrast-checker'];
+const HOME_TOOLS=['webflow-speed','style-guide','palette-generator'];
+const HOME_WORK=['creative-studio','garmin-streaks','launch-film'];
 const ME=WORLD.find(w=>w.src.endsWith('me.jpg'));
 const home=()=>`<section class="l-hero"><div class="wrap">
 <img class="l-me" src="${ME.src}" alt="${ME.alt}" width="600" height="750" fetchpriority="high">
@@ -110,13 +111,12 @@ ${glow('h1','I build the brands, and the AI creative systems, that make SaaS and
 <div class="btns"><a class="btn p" href="work-with-me">Work with me</a><a class="btn" href="resume.html" target="_blank" rel="noopener">Resume ↗</a></div>
 </div></section>
 <section class="l-sec" id="work"><div class="wrap"><h2 class="l-h">Work</h2>
-<div class="wcards">${PROJECTS.slice(0,4).map(wcard).join('')}</div>
-<h2 class="l-h l-h2">More projects</h2><div class="mgrid">${PROJECTS.slice(4,8).map(mcard).join('')}</div>
-<a class="l-more" href="projects">See all ${PROJECTS.length} projects →</a></div></section>
-<section class="l-sec" id="tools"><div class="wrap"><h2 class="l-h">Tools, <em>free forever</em></h2><p class="l-sub">Small things I built for designers and marketers. They run in your browser: no sign-up, no uploads, no catch.</p><div class="ttools lt l-tools">${FREE.filter(t=>HOME_TOOLS.includes(t[0])).map(toolTile).join('')}</div><a class="l-more" href="tools">All tools →</a></div></section>
+<div class="wcards">${HOME_WORK.map(id=>PROJECTS.find(p=>p.id===id)).map(wcard).join('')}</div>
+<div class="l-all"><a class="btn p" href="projects">View all projects →</a></div></div></section>
+<section class="l-sec l-dark" id="tools"><div class="wrap"><h2 class="l-h">Tools, <em>free forever</em></h2><p class="l-sub">Small things I built for designers and marketers. They run in your browser: no sign-up, no uploads, no catch.</p><div class="ttools l-tools">${FREE.filter(t=>HOME_TOOLS.includes(t[0])).map(toolTile).join('')}</div><a class="l-more" href="tools">All tools →</a></div></section>
 <section class="l-sec" id="words"><div class="wrap"><h2 class="l-h">Kind words, <em>unedited</em></h2><div class="stack" id="stack" aria-roledescription="carousel">${QUOTES.map(qcard).join('')}</div><p class="stack-hint">Flick the card to read the next one</p></div></section>
-<section class="l-sec l-tint" id="life"><div class="wrap"><p class="l-eye">About me</p><h2 class="l-h">Designer at work. Curious human otherwise.</h2><p class="l-sub">I care less about the tool and more about what we're trying to achieve with it. I like getting involved beyond the design file: understanding the audience, thinking about conversion and improving the website.</p><p class="l-sub">Usually planning a ride, playing chess, travelling, or being managed by my cat.</p>${board()}${claude()}</div></section>
-<section class="l-sec l-tint l-last" id="story"><div class="wrap"><h2 class="l-h">Journey</h2>${journey()}<a class="l-more" href="experience">Full experience →</a></div></section>`;
+<section class="l-sec l-tint l-last" id="life"><div class="wrap"><p class="l-eye">About me</p><h2 class="l-h">Designer at work. Curious human otherwise.</h2><p class="l-sub">I care less about the tool and more about what we're trying to achieve with it. I like getting involved beyond the design file: understanding the audience, thinking about conversion and improving the website.</p><p class="l-sub">Usually planning a ride, playing chess, travelling, or being managed by my cat.</p>${board()}${claude()}</div></section>
+`;
 
 /* ---------- Inner pages ---------- */
 const head=(t,lead,extra='')=>`<header class="ph-head">${glow('h1',t)}${lead?`<p class="lead">${lead}</p>`:''}${extra}</header>`;

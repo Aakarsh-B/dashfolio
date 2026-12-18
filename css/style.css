@@ -1345,3 +1345,59 @@ main,#app{overflow-x:clip}
 .fs-styles.st-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fs-styles.st-2 img{aspect-ratio:540/1169}
 .st-tm{font-size:13px;margin-top:8px}
+
+/* v3.7 home pass: full-width lead, three works, dark tools band, dark pegboard, bigger Claude card */
+.l-lead{max-width:none;text-wrap:pretty}
+.l-all{display:flex;justify-content:center;margin-top:64px}
+.l-all .btn{padding:15px 28px;font-size:16px}
+.l-dark{background:#151412;color:#f4f4f3;margin-top:120px}
+.l-dark>.wrap{padding-top:104px;padding-bottom:104px}
+.l-dark .l-h{color:#fff}.l-dark .l-h em{color:rgba(255,255,255,.42)}
+.l-dark .l-sub{color:rgba(244,244,243,.62)}
+.l-dark .l-more{color:#fff;border-color:rgba(255,255,255,.25)}.l-dark .l-more:hover{border-color:#fff}
+.l-dark .l-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.l-dark .l-tools>.ttool:first-child:nth-last-child(odd){grid-column:auto}
+.l-dark .ttool{background:#1d1c1a;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
+.l-dark .tt-art{height:210px;background:radial-gradient(110% 85% at 50% 0%,rgba(47,86,245,.55),rgba(47,86,245,0) 72%),#0c0d12}
+.l-dark .tt-b{padding:16px 18px 18px}
+.l-dark .tt-b b{font-size:20px}
+.l-dark .tt-b span{font-size:14px;line-height:1.45}
+@media(hover:hover){.l-dark .ttool:hover{box-shadow:0 0 0 1px rgba(255,255,255,.22),0 40px 70px -30px #000}}
+/* narrow tiles: scale each tool picture down so nothing clips */
+.l-dark .art-g .sga{transform:scale(.8)}
+.l-dark .art-w{flex-direction:column;gap:10px;padding:0 14px}
+.l-dark .art-w .wf-ring{--s:84px}
+.l-dark .art-w li{padding:5px 9px;font-size:12px}
+.l-dark .art-w li:nth-child(n+3),.l-dark .art-w em{display:none}
+.l-dark .art-p span{padding:10px 6px}.l-dark .art-p b{font-size:9.5px}.l-dark .art-p i{top:10px;left:6px;font-size:13px}
+@media(max-width:760px){
+ .l-dark>.wrap{padding-top:80px;padding-bottom:80px}
+ .l-dark .l-tools{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;gap:14px;margin:36px -24px 0;padding:0 24px 6px;scrollbar-width:none}
+ .l-dark .l-tools::-webkit-scrollbar{display:none}
+ .l-dark .ttool{scroll-snap-align:start}
+ .l-dark .tt-art{height:200px}
+}
+/* About: pegboard goes near-black so it separates from the tinted section */
+.board{background:#151412 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='48'%3E%3Crect x='17' y='14' width='6' height='20' rx='3' fill='%23fff' fill-opacity='.07'/%3E%3Crect x='17' y='13' width='6' height='20' rx='3' fill='%23000' fill-opacity='.6'/%3E%3C/svg%3E") 6px 4px/40px 48px;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 30px 60px -36px rgba(0,0,0,.55)}
+.pin{box-shadow:0 0 0 1px rgba(0,0,0,.3),0 4px 8px rgba(0,0,0,.35),0 22px 34px -14px rgba(0,0,0,.7)}
+.pin::before{background:linear-gradient(#f4f4f2,#cfcfcb);border-color:rgba(0,0,0,.25);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+/* Claude card: the token total leads, the graph is taller and tighter */
+.cm{background:radial-gradient(90% 130% at 0% 0%,rgba(47,86,245,.38),rgba(47,86,245,0) 62%),#0d0e12;box-shadow:0 0 0 1px rgba(255,255,255,.08);padding:30px 32px 24px}
+.cm-s{grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:start;gap:18px 28px;margin:20px 0 34px}
+.cm-s .cm-big{grid-row:auto}
+.cm-s>div:not(.cm-big){padding-top:14px}
+.cm-s .cm-big dd{font-size:clamp(60px,9.4vw,92px);line-height:.92;white-space:nowrap;padding-right:.04em;letter-spacing:-.05em;background:linear-gradient(95deg,#fff 10%,#9db4ff 55%,#40c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cm-s .cm-big dt{font-size:15px;color:rgba(244,244,243,.8);margin-top:6px}
+.cm-s dd{font-size:clamp(24px,3.4vw,32px)}
+.cm-b{height:200px;gap:1px;border-bottom:1px solid rgba(255,255,255,.14)}
+.cm-b i{border-radius:1.5px 1.5px 0 0}
+@media(max-width:640px){
+ .cm{padding:22px 18px 18px}
+ .cm-s{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+ .cm-s .cm-big{grid-column:1/-1}
+ .cm-s dd{font-size:clamp(20px,6.4vw,26px)}.cm-s dt{font-size:12px}
+ .cm-b{height:140px}
+}
+.l-dark .ttool{height:100%}
+.l-dark .tt-b{flex:1;display:flex;flex-direction:column;gap:4px}
+.l-dark .tt-b em{margin-top:auto;padding-top:10px}
