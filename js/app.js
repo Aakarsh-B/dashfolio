@@ -41,6 +41,7 @@ function renderNow(){
  motion(main,firstRender);firstRender=false;
  main.querySelectorAll('video[data-loop]').forEach(v=>{v.oncontextmenu=e=>e.preventDefault();if(matchMedia('(prefers-reduced-motion: reduce)').matches)v.pause()});
  if($('stack'))initStack($('stack'));
+ if($('toolsRow'))initCar($('toolsRow'));
  if($('board'))initBoard();
  if(key==='/contact')initForm(query().get('s'));
  if(key==='/tools/image-compressor')initCompressor();
@@ -64,9 +65,12 @@ function initStack(el){
  let cards=[...el.querySelectorAll('.qc')];
  const fit=()=>{cards.forEach(c=>c.style.height='auto');const h=Math.max(...cards.map(c=>c.offsetHeight));el.style.height=h+'px';cards.forEach(c=>c.style.height=h+'px')};
  fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);
- const lay=()=>cards.forEach((c,i)=>{c.style.zIndex=cards.length-i;c.style.transform=`translate(${i*10}px,${-i*10}px) rotate(${i?2+i*1.5:-3}deg)`;c.style.opacity=i>2?0:1;c.setAttribute('aria-hidden',i?'true':'false')});
- const next=()=>{cards.push(cards.shift());lay()};
+ const N=cards.length,posEl=$('stPos'),dots=[...document.querySelectorAll('.sc-dots i')];
+ const upd=()=>{const c=cards[0],n=+c.dataset.n,who=c.querySelector('figcaption b');if(posEl)posEl.textContent=`${n} of ${N}${who?': '+who.textContent:''}`;dots.forEach((d,i)=>d.classList.toggle('on',i===n-1))};
+ const lay=()=>{cards.forEach((c,i)=>{c.style.zIndex=cards.length-i;c.style.transform=`translate(${i*10}px,${-i*10}px) rotate(${i?2+i*1.5:-3}deg)`;c.style.opacity=i>2?0:1;c.setAttribute('aria-hidden',i?'true':'false')});upd()};
+ const next=()=>{cards.push(cards.shift());lay()},prev=()=>{cards.unshift(cards.pop());lay()};
  lay();
+ if($('stNext'))$('stNext').onclick=next;if($('stPrev'))$('stPrev').onclick=prev;
  el.onpointerdown=e=>{
   const c=cards[0];if(!c.contains(e.target)||e.button>0)return;
   const sx=e.clientX,sy=e.clientY;let dx=0,dy=0;c.setPointerCapture(e.pointerId);c.classList.add('drag');
@@ -74,7 +78,23 @@ function initStack(el){
   const up=()=>{c.classList.remove('drag');c.removeEventListener('pointermove',move);c.removeEventListener('pointerup',up);c.removeEventListener('pointercancel',up);next()};
   c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  };
- el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}};
+ el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}};
+}
+
+/* ---------- Tools carousel (narrow screens) ----------
+   A scroll-snap row with previous/next buttons and a position count; arrow keys work when the row has focus. */
+function initCar(row){
+ const box=row.closest('[data-car]'),prev=box.querySelector('[data-d="-1"]'),next=box.querySelector('[data-d="1"]'),pos=box.querySelector('.car-pos'),items=[...row.children],N=items.length;
+ const mq=matchMedia('(max-width:760px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+ const left=i=>items[i].offsetLeft-items[0].offsetLeft;
+ const cur=()=>{if(row.scrollLeft+row.clientWidth>=row.scrollWidth-2)return N-1;let b=0,bd=1e9;items.forEach((_,i)=>{const d=Math.abs(left(i)-row.scrollLeft);if(d<bd){bd=d;b=i}});return b};
+ const upd=()=>{const i=cur();pos.textContent=`${i+1} of ${N}`;prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===N-1))};
+ const go=d=>{const t=Math.min(N-1,Math.max(0,cur()+d));row.scrollTo({left:left(t),behavior:rm.matches?'auto':'smooth'})};
+ prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+ let raf=0;row.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
+ const mode=()=>{if(mq.matches){row.tabIndex=0;row.setAttribute('role','region');row.setAttribute('aria-roledescription','carousel')}else{row.removeAttribute('tabindex');row.removeAttribute('role');row.removeAttribute('aria-roledescription')}upd()};
+ mq.addEventListener('change',mode);addEventListener('resize',upd);mode();
+ row.onkeydown=e=>{if(!mq.matches)return;if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}};
 }
 
 /* ---------- Photo board ----------
