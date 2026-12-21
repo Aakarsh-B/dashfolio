@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bhima Asset Desk – demo</title>
+<meta name="claude:search" content="A clickable demo of an IT asset management platform for a jewellery retail chain: asset register, issue and return, store transfers, gate passes, USB campaign tracking with DLP reconciliation, network discovery review, stock-take verification, depreciation and reports. Light enterprise layout with a left sidebar, dense tables, status chips and asset detail pages with timelines. Similar to Snipe-IT, Lansweeper or ManageEngine AssetExplorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Work+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15110e);--panel:light-dark(#f8f4f1,#1f1915);--panel2:light-dark(#f1eae5,#2a221c);
+--ink:light-dark(#221f20,#f1eae5);--mute:light-dark(#6a6a69,#a99d93);--line:light-dark(#ece4de,#30271f);
+--blue:light-dark(#8c5c34,#d8a878);--blue-bg:light-dark(#f4e9df,#3a2a1d);--gold:light-dark(#b8862f,#f0c75e);--gold-bg:light-dark(#fbf1d9,#382c12);--cyan:light-dark(#0a8fc4,#40c8ff);--cyan-bg:light-dark(#e2f6ff,#0f2a38);
+--green:light-dark(#0c8a5c,#46e6a8);--green-bg:light-dark(#e1f8ee,#0f2f24);--amber:light-dark(#a65f00,#f5b544);--amber-bg:light-dark(#fff1dc,#35260c);
+--red:light-dark(#c0283c,#ff7a8a);--red-bg:light-dark(#fde7ea,#3a1219);--grey-bg:light-dark(#eceef2,#262a33);
+--f:"Work Sans",system-ui,sans-serif;--fd:"Marcellus",Georgia,serif;--fm:"Geist Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,3vw,34px)}h2{font-size:19px}h3{font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none}
+.mono{font-family:var(--fm);font-size:.92em}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{background:var(--panel);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.brand{flex-direction:column;align-items:flex-start;gap:2px}
+.word{font:400 27px/1 var(--fd);letter-spacing:.2em;color:var(--blue)}
+.brand small{color:var(--mute);font-size:11.5px;letter-spacing:.04em;padding-top:6px;border-top:1px solid var(--gold);margin-top:6px}
+.me{display:flex;align-items:center;gap:10px}.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--blue));color:#fff;display:grid;place-items:center;font:600 14px var(--f);flex:none}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:10px;color:var(--ink);font-weight:500;min-height:40px}
+nav a:hover{background:var(--panel2)}nav a.on{background:var(--bg);color:var(--blue);box-shadow:0 1px 2px #0000000f}
+nav .grp{font-size:12px;color:var(--mute);padding:14px 10px 4px}
+.badge{font:600 11px var(--fm);background:var(--gold-bg);color:var(--gold);border-radius:20px;padding:1px 7px}
+.top{display:flex;gap:12px;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;height:42px;border-radius:12px;border:0;background:var(--panel);padding:0 14px;font-size:16px}
+.top select{height:42px;border-radius:12px;border:0;background-color:var(--panel)}
+select{appearance:none;-webkit-appearance:none;padding:0 42px 0 14px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238c5c34' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;cursor:pointer}
+main{padding:26px 28px 60px;max-width:1320px;width:100%}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head p{margin:6px 0 0;color:var(--mute)}
+.btn{height:40px;padding:0 16px;border-radius:11px;border:0;background:var(--panel);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--panel2)}.btn.p{background:var(--blue);color:light-dark(#fff,#15110e)}.btn.p:hover{filter:brightness(1.08)}
+.btn.s{height:32px;padding:0 11px;border-radius:9px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border-radius:16px;padding:16px 18px}
+.kpi span{color:var(--mute);font-size:13px}.kpi b{display:block;font:400 30px var(--fd);margin:4px 0 2px}
+.kpi small{font-size:12.5px;color:var(--mute)}.kpi small.bad{color:var(--red)}.kpi small.good{color:var(--green)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.card{background:var(--panel);border-radius:16px;padding:18px;margin-bottom:14px}
+.card>h2,.card>h3{margin-bottom:12px}
+.card .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:140px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13.5px}
+.bar i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--gold))}
+.bar .t{background:var(--bg);border-radius:6px}
+.bar em{font:500 12.5px var(--fm);text-align:right;font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl{background:var(--bg);border-radius:12px}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--panel2)}
+.num{text-align:right;font-family:var(--fm);font-size:13px;white-space:nowrap}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;background:var(--grey-bg);color:var(--mute)}
+.c-blue{background:var(--blue-bg);color:var(--blue)}.c-green{background:var(--green-bg);color:var(--green)}.c-cyan{background:var(--cyan-bg);color:var(--cyan)}
+.c-amber{background:var(--amber-bg);color:var(--amber)}.c-red{background:var(--red-bg);color:var(--red)}
+.sub{color:var(--mute);font-size:12.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters select,.filters input,.f input,.f select,.f textarea{height:40px;border-radius:10px;border:1px solid var(--line);background-color:var(--bg);padding:0 10px;font-size:16px}
+.list{display:grid;gap:2px}
+.li{color:var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;background:var(--bg);border-radius:10px}
+.li div{min-width:0}.li b{font-weight:600}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--blue);border-color:var(--blue)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 20px}
+.dl div{padding:9px 0;border-bottom:1px solid var(--line)}.dl span{display:block;color:var(--mute);font-size:12.5px}
+.ahead{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
+.tl{position:relative;padding-left:22px}
+.tl div{position:relative;padding:0 0 18px}
+.tl div::before{content:"";position:absolute;left:-17px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.tl div::after{content:"";position:absolute;left:-13px;top:17px;bottom:0;width:1px;background:var(--line)}
+.tl div:last-child::after{display:none}
+.modal{position:fixed;inset:0;background:#0a0c1499;display:none;place-items:center;z-index:20;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--bg);border-radius:18px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.f{display:grid;gap:12px;margin:16px 0}.f label{display:grid;gap:5px;font-size:13px;font-weight:500}
+.f textarea{height:70px;padding:8px 10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.note{font-size:12.5px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.note button{background:none;border:0;color:var(--blue);cursor:pointer;padding:0;font-weight:600}
+.prog{height:8px;border-radius:6px;background:var(--bg);overflow:hidden}.prog i{display:block;height:100%;background:var(--green)}
+.label{display:flex;gap:14px;align-items:center;border:1px dashed var(--line);border-radius:12px;padding:14px;background:#fff;color:#111}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:16px}
+.rc{background:var(--panel);border:0;border-radius:14px;padding:16px;text-align:left;cursor:pointer}
+.rc b{display:block;font:600 15px var(--f);margin-bottom:4px}.rc span{color:var(--mute);font-size:13px}
+.rc.on{outline:2px solid var(--blue)}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:10px}
+nav{display:flex;overflow-x:auto;gap:4px}nav .grp{display:none}nav a{flex:none}.brand{padding-bottom:8px}
+.top{padding:10px 16px;position:static}main{padding:18px 16px 50px}.bar{grid-template-columns:100px minmax(0,1fr) 40px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><span class="word" aria-label="Bhima">BHIMA</span><small>IT Asset Desk</small></div>
+ <nav id="nav"></nav>
+</aside>
+<div>
+ <div class="top">
+  <form class="search" id="gs"><input id="q" type="search" placeholder="Search asset ID, serial, hostname or person" aria-label="Search assets"></form>
+  <div class="me"><div class="av" id="av" aria-hidden="true">AM</div>
+  <select id="role" aria-label="View as role">
+   <option value="admin">Arun Menon · IT admin · all locations</option>
+   <option value="cust">Sneha Nair · Store custodian · Kochi</option>
+   <option value="fin">Priya Kurian · Finance</option>
+  </select></div>
+ </div>
+ <main id="main"><h1>Loading…</h1></main>
+</div>
+</div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const KEY='bhima-asset-demo-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const lakh=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(1)+'L':inr(n);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date();now.setHours(0,0,0,0);const T=iso(now);
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fmt=s=>s?pd(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'—';
+
+/* ---------- sample data ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const CATS={LAP:{n:'Laptop',life:3,m:[['Dell','Latitude 5440',62e3,78e3],['Lenovo','ThinkPad E14 Gen 5',58e3,72e3],['HP','ProBook 440 G10',60e3,74e3]]},
+DSK:{n:'Desktop',life:3,m:[['Dell','OptiPlex 7010',46e3,58e3],['HP','ProDesk 400 G9',44e3,55e3],['Lenovo','ThinkCentre M70s',45e3,56e3]]},
+SRV:{n:'Server',life:6,m:[['Dell','PowerEdge R650',38e4,62e4],['HPE','ProLiant DL380 Gen11',42e4,68e4]]},
+NET:{n:'Network',life:6,m:[['Fortinet','FortiGate 60F',62e3,78e3],['Cisco','CBS350-24P switch',38e3,52e3]]},
+PRN:{n:'Printer',life:3,m:[['Epson','EcoTank L3250',13e3,16e3],['HP','LaserJet M211dw',18e3,22e3]]},
+USB:{n:'USB drive',life:3,m:[['SanDisk','Ultra Flair 64GB',600,900],['Kingston','DataTraveler 128GB',1100,1500],['HP','x765w 32GB',450,650]]},
+HDD:{n:'External storage',life:3,m:[['Seagate','Expansion 2TB',5600,7200],['WD','My Passport 1TB',4800,6000]]}};
+const VENDORS=['Redington India','Ingram Micro India','Supertron Electronics','Rashi Peripherals','Local IT vendor'];
+function seed(){
+ const r=rng(11),pick=a=>a[Math.floor(r()*a.length)],btw=(a,b)=>a+r()*(b-a),ri=(a,b)=>Math.floor(btw(a,b+1));
+ const locs=[['HO','Head office','Kerala','IN','Office'],['WH','Central warehouse','Kerala','IN','Warehouse'],['ALP','Alappuzha','Kerala','IN','Store'],['KOC','Kochi MG Road','Kerala','IN','Store'],['TVM','Thiruvananthapuram','Kerala','IN','Store'],['KZD','Kozhikode','Kerala','IN','Store'],['BLR','Bengaluru Jayanagar','Karnataka','IN','Store'],['CHN','Chennai T Nagar','Tamil Nadu','IN','Store'],['HYD','Hyderabad Kukatpally','Telangana','IN','Store'],['DXB','Dubai Al Barsha','UAE','AE','Store']].map(([id,name,region,ent,type])=>({id,name,region,ent,type}));
+ const FN=['Anjali','Rahul','Meera','Arjun','Divya','Vishnu','Sneha','Nikhil','Lakshmi','Arun','Kavya','Sreejith','Neha','Abhishek','Gayathri','Rohan','Fathima','Joseph','Aparna','Karthik','Reshma','Manoj','Priya','Sanjay','Athira','Vivek','Nandana','Faisal','Deepa','Harish','Sruthi','Ajay','Mariam','Ganesh','Revathi','Tom'];
+ const LN=['Nair','Menon','Pillai','Varghese','Kurian','Krishnan','Iyer','Thomas','Rao','Reddy','Shenoy','Kumar','Joseph','Das','George','Hegde'];
+ const emps=[];let en=1001;
+ const mk=(loc,dept)=>{const e={id:'E'+(en++),name:pick(FN)+' '+pick(LN),loc,dept,active:true};emps.push(e);return e};
+ const hoDepts=['IT','IT','IT','Marketing','Marketing','Marketing','Finance','Finance','HR','Purchase','Design','Design','Operations','Audit','Legal','Management'];
+ hoDepts.forEach(d=>mk('HO',d));mk('WH','Logistics');mk('WH','Logistics');
+ locs.slice(2).forEach(l=>{mk(l.id,'Store manager');mk(l.id,'Billing')});
+ const assets=[],moves=[],seq={};let mv=1;
+ const nid=(ent,cat)=>{seq[ent+cat]=(seq[ent+cat]||0)+1;return`BHM-${ent}-${cat}-${String(seq[ent+cat]).padStart(5,'0')}`};
+ const move=(date,type,asset,from,to,note,by)=>moves.push({id:mv++,date,type,asset,from,to,note:note||'',by:by||'IT admin'});
+ const plan={HO:{LAP:14,DSK:8,SRV:4,NET:3,PRN:2,USB:14,HDD:4},WH:{LAP:2,DSK:3,NET:1,PRN:1,HDD:1}};
+ const store={LAP:2,DSK:4,PRN:1,NET:1,USB:2};
+ locs.forEach(l=>{const p=plan[l.id]||store;for(const cat in p)for(let i=0;i<p[cat];i++){
+  const C=CATS[cat],[make,model,lo,hi]=pick(C.m),pdate=add(T,-ri(cat==='USB'?40:90,cat==='SRV'?1500:1700));
+  const a={id:nid(l.ent,cat),cat,make,model,serial:(make.slice(0,2).toUpperCase())+Math.floor(r()*1e8).toString(36).toUpperCase().padStart(7,'0'),loc:l.id,emp:null,status:'In stock',cost:Math.round(btw(lo,hi)/10)*10,pdate,vendor:pick(VENDORS),inv:'INV/'+pdate.slice(2,4)+'/'+ri(1000,9999),warranty:add(pdate,cat==='USB'?365*2:365*3)};
+  if(['LAP','DSK','SRV'].includes(cat)){const n=String(assets.length+1).padStart(4,'0');a.host=(cat==='LAP'?'BHM-LT-':cat==='DSK'?'BHM-DT-':'BHM-SV-')+n;a.ip=(l.id==='HO'?'10.10.1.':'10.20.'+(locs.indexOf(l)+1)+'.')+ri(20,240);a.mac=Array.from({length:6},()=>ri(16,255).toString(16).toUpperCase()).join(':');a.os=cat==='SRV'?pick(['Windows Server 2022','Ubuntu 22.04 LTS']):pick(['Windows 11 Pro 23H2','Windows 11 Pro 24H2','Windows 10 Pro 22H2']);a.cpu=cat==='SRV'?'Xeon Silver 4314':pick(['Core i5-1335U','Core i5-12500','Ryzen 5 7530U','Core i7-1355U']);a.ram=cat==='SRV'?pick([64,128]):pick([8,16,16]);a.disk=cat==='SRV'?'4 × 1.92 TB SSD':pick(['512 GB SSD','256 GB SSD','1 TB SSD']);a.seen=ri(0,3);a.sw=ri(38,96)}
+  move(pdate,'Register',a.id,'',l.id,'Purchased · '+a.vendor+' · '+a.inv);
+  if(cat==='LAP'){const pool=emps.filter(e=>e.loc===l.id);const x=r();if(x<.82&&pool.length){const e=pick(pool);a.emp=e.id;a.status='Assigned';a.ack=true;move(add(pdate,ri(2,9)),'Issue',a.id,l.id,e.id,'Condition: new · charger, bag')}}
+  else if(['DSK','SRV','NET','PRN'].includes(cat)){a.status='In use';move(add(pdate,ri(1,6)),'Install',a.id,l.id,l.id,cat==='DSK'&&l.type==='Store'?'Billing counter':'Installed')}
+  assets.push(a)}});
+ const A=id=>assets.find(a=>a.id===id),byCat=(c,l)=>assets.filter(a=>a.cat===c&&(!l||a.loc===l));
+ // go-live import note
+ move(add(T,-62),'Import',null,'','', 'Opening register imported from Excel (Asset_Register_FY25.xlsx) · '+assets.length+' rows');
+ // scenarios
+ const hoLap=byCat('LAP','HO');
+ let x=hoLap.find(a=>a.status==='In stock')||hoLap[0];x.status='In transit';x.emp=null;x.to='KOC';move(add(T,-3),'Transfer',x.id,'HO','KOC','Replacement for Kochi store manager · via Blue Dart AWB 70921843');
+ const gp=[];
+ x=hoLap.find(a=>a.status==='Assigned');const g1={no:'GP-2026-0187',assets:[x.id],reason:'Repair (warranty)',party:'Dell service centre, Kochi',out:add(T,-12),due:add(T,-4),in:null,by:'IT admin',appr:'Head of IT'};x.prev={status:x.status,emp:x.emp};x.status='Out (gate pass)';x.gp=g1.no;x.emp=null;move(g1.out,'Gate OUT',x.id,'HO','Dell service centre','GP-2026-0187 · keyboard failure');gp.push(g1);
+ x=byCat('SRV','HO')[1];const g2={no:'GP-2026-0191',assets:[x.id],reason:'Disk RMA',party:'HPE / Redington',out:add(T,-5),due:add(T,9),in:null,by:'IT admin',appr:'Head of IT'};x.prev={status:'In use',emp:null};x.status='Out (gate pass)';x.gp=g2.no;move(g2.out,'Gate OUT',x.id,'HO','HPE / Redington','GP-2026-0191 · failed drive bay 3');gp.push(g2);
+ x=byCat('PRN','TVM')[0];gp.push({no:'GP-2026-0172',assets:[x.id],reason:'Repair',party:'Local vendor, Thiruvananthapuram',out:add(T,-30),due:add(T,-20),in:add(T,-22),by:'Store custodian',appr:'Regional IT'});move(add(T,-30),'Gate OUT',x.id,'TVM','Local vendor','GP-2026-0172');move(add(T,-22),'Gate IN',x.id,'Local vendor','TVM','GP-2026-0172 · roller replaced');
+ const lx=byCat('LAP','HO').filter(a=>a.status==='Assigned');gp.push({no:'GP-2026-0193',assets:[lx[2].id,lx[3].id],reason:'Event / off-site',party:'Bridal collection launch, Bolgatty',out:add(T,-1),due:add(T,2),in:null,by:'IT admin',appr:'Head of IT',carried:true});move(add(T,-1),'Gate OUT',lx[2].id,'HO','Off-site event','GP-2026-0193 · with holder');move(add(T,-1),'Gate OUT',lx[3].id,'HO','Off-site event','GP-2026-0193 · with holder');
+ x=hoLap.filter(a=>a.status==='Assigned')[5];x.status='Under repair';move(add(T,-6),'Return',x.id,x.emp,'HO','Condition: damaged · hinge cracked');x.emp=null;
+ x=byCat('LAP','BLR')[0];x.status='Pending verification';x.seen=64;move(add(T,-9),'Verification',x.id,'BLR','BLR','Not found in Q3 stock-take');
+ x=byCat('DSK','CHN')[1];x.seen=41;
+ const old=assets.filter(a=>a.cat==='DSK'&&diff(a.pdate,T)>1400).slice(0,2);old.forEach(a=>{a.status='Disposed';a.disposal={date:add(T,-40),value:2500,mode:'E-waste (certified recycler)',cert:'EW/26/0418'};move(add(T,-40),'Dispose',a.id,a.loc,'','E-waste · data wipe cert EW/26/0418 · sale value ₹2,500')});
+ x=byCat('LAP','KZD').find(a=>a.status==='Assigned');if(x){x.status='Lost';x.lost={date:add(T,-75),note:'Stolen from vehicle · FIR 214/2026'};move(add(T,-75),'Lost',x.id,x.emp,'','Reported stolen · FIR 214/2026 · approved by Head of IT');x.emp=null}
+ // pending acknowledgements: two recent issues
+ hoLap.filter(a=>a.status==='In stock').slice(0,2).forEach((a,i)=>{const e=emps.filter(e=>e.loc==='HO')[i+4];a.status='Assigned';a.emp=e.id;a.ack=false;move(add(T,-(i*3+2)),'Issue',a.id,'HO',e.id,'Condition: new · awaiting acknowledgement')});
+ // hardware change detected
+ const chg=[{asset:hoLap[0].id,date:add(T,-2),what:'RAM 8 GB → 16 GB'},{asset:byCat('DSK','HO')[0].id,date:add(T,-4),what:'Hostname BHM-DT-0018 → BHM-ACCTS-02'},{asset:hoLap[2].id,date:add(T,-7),what:'Logged-in user changed to a different employee'},{asset:byCat('SRV','HO')[0].id,date:add(T,-11),what:'New software: AnyDesk 8.1'}];
+ // USB campaigns
+ const usb=assets.filter(a=>a.cat==='USB'),hoE=emps.filter(e=>e.loc==='HO'),mkt=hoE.filter(e=>e.dept==='Marketing'||e.dept==='Design'),aud=hoE.filter(e=>e.dept==='Audit'||e.dept==='Finance');
+ const camps=[
+  {id:'CMP-031',name:'Akshaya Tritiya 2026 ad shoot',purpose:'Raw footage and stills transfer from the production house',owner:mkt[0].id,start:add(T,-245),end:add(T,-232),drives:usb.slice(0,4).map((u,i)=>({asset:u.id,emp:mkt[i%mkt.length].id,issued:add(T,-245),returned:add(T,-231),wiped:add(T,-230)}))},
+  {id:'CMP-038',name:'Onam 2026 showroom displays',purpose:'Display videos loaded on store screens',owner:mkt[1].id,start:add(T,-130),end:add(T,-96),drives:usb.slice(4,10).map((u,i)=>({asset:u.id,emp:(i<3?mkt[i%mkt.length]:emps.filter(e=>e.dept==='Store manager')[i]).id,issued:add(T,-130),returned:i===3||i===5?null:add(T,-95+i),wiped:i===3||i===5?null:(i===4?null:add(T,-94+i))}))},
+  {id:'CMP-044',name:'Q3 stock audit, Kerala stores',purpose:'Stock-count files from stores to head office audit',owner:aud[0].id,start:add(T,-10),end:add(T,15),drives:usb.slice(10,16).map((u,i)=>({asset:u.id,emp:aud[i%aud.length].id,issued:add(T,-10+i%3),returned:i===0?add(T,-2):null,wiped:null}))}];
+ camps.forEach(c=>c.drives.forEach(d=>{const a=A(d.asset);move(d.issued,'Issue',a.id,'HO',d.emp,c.id+' · '+c.name);if(d.returned)move(d.returned,'Return',a.id,d.emp,'HO',c.id+' returned');if(!d.returned){a.status='Assigned';a.emp=d.emp;a.ack=true}}));
+ const dlp=[{date:add(T,-3),serial:'SD7Q4XK21',user:hoE[3].name,host:'BHM-LT-0007',issue:'Used but not in register',sev:'red'},
+  {date:add(T,-6),serial:A(camps[2].drives[1].asset).serial,user:hoE[9].name,host:'BHM-DT-0019',issue:'Used by someone other than the holder',sev:'amber'},
+  {date:add(T,-60),serial:A(camps[1].drives[0].asset).serial,user:mkt[0].name,host:'BHM-LT-0003',issue:'Used after it was returned',sev:'amber'}];
+ // discovery unmatched
+ const disc=[{key:'D1',host:'DESKTOP-7KQ2M1',ip:'10.10.1.188',mac:'3C:52:82:1A:9F:04',os:'Windows 11 Pro 24H2',maker:'HP',model:'ProDesk 400 G9',serial:'HP8X2K41M',src:'Agent',first:add(T,-2),loc:'HO'},
+  {key:'D2',host:'BHM-LT-0231',ip:'10.20.4.57',mac:'F4:39:09:77:C2:10',os:'Windows 11 Pro 23H2',maker:'Lenovo',model:'ThinkPad E14 Gen 5',serial:'PF4R9ZQ1',src:'Agent',first:add(T,-5),loc:'KOC'},
+  {key:'D3',host:'—',ip:'10.10.1.240',mac:'00:1B:A9:44:12:7E',os:'Printer firmware',maker:'Brother',model:'HL-L2321D',serial:'E78263K1N',src:'Network scan (SNMP)',first:add(T,-9),loc:'HO'},
+  {key:'D4',host:'iPhone',ip:'10.20.7.33',mac:'7A:11:2C:9E:01:B5',os:'iOS',maker:'Apple',model:'iPhone',serial:'—',src:'Network scan (ARP)',first:add(T,-1),loc:'BLR'},
+  {key:'D5',host:'NVR-CHN-01',ip:'10.20.8.12',mac:'BC:AD:28:10:4F:99',os:'Embedded Linux',maker:'Hikvision',model:'DS-7608NI',serial:'K30219874',src:'Network scan (SNMP)',first:add(T,-14),loc:'CHN'},
+  {key:'D6',host:'BHM-SV-0005-VM2',ip:'10.10.1.22',mac:'00:50:56:A1:3C:7D',os:'Ubuntu 22.04 LTS',maker:'VMware',model:'Virtual machine',serial:'VMware-42 1c',src:'Agent',first:add(T,-20),loc:'HO'}];
+ return{v:1,locs,emps,assets,moves,gp,camps,dlp,disc,chg,ignored:[],gpSeq:194};
+}
+
+/* ---------- depreciation ---------- */
+const fyStart=s=>{const d=pd(s);return d.getMonth()>=3?d.getFullYear():d.getFullYear()-1};
+const fyLabel=y=>`FY ${y}-${String((y+1)%100).padStart(2,'0')}`;
+function book(a,upto=T){const C=CATS[a.cat],res=.05,base=a.cost*(1-res),perDay=base/(C.life*365);const end=a.disposal?a.disposal.date:a.lost?a.lost.date:upto;const rows=[];let acc=0;
+ for(let y=fyStart(a.pdate);y<=fyStart(end);y++){const s=a.pdate>`${y}-04-01`?a.pdate:`${y}-04-01`,e=end<`${y+1}-03-31`?end:`${y+1}-03-31`;const ch=Math.min(base-acc,perDay*Math.max(0,diff(s,e)+1));rows.push({fy:fyLabel(y),open:a.cost-acc,ch,close:a.cost-acc-ch});acc+=ch}
+ return{rows,acc,bv:a.cost-acc,life:C.life}}
+function tax(a){let w=a.cost;const rows=[],cur=fyStart(T);for(let y=fyStart(a.pdate);y<=cur;y++){const first=y===fyStart(a.pdate),used=first?diff(a.pdate,`${y+1}-03-31`)+1:365,rate=first&&used<180?.2:.4,ch=w*rate;rows.push({fy:fyLabel(y),open:w,rate,ch,close:w-ch,proj:y===cur});w-=ch}
+ const cr=rows[rows.length-1];return{rows,opening:cr?cr.open:a.cost}}
+
+/* ---------- state ---------- */
+let S,route='dashboard',ui={tab:'overview',f:{q:'',cat:'',loc:'',st:''},mt:'',rep:'inv',dep:'book'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const role=()=>$('#role').value;
+const can=()=>role()!=='fin';
+const inScope=loc=>role()!=='cust'||loc==='KOC';
+const L=id=>S.locs.find(l=>l.id===id);const E=id=>S.emps.find(e=>e.id===id);const A=id=>S.assets.find(a=>a.id===id);
+const ln=id=>L(id)?.name||id||'—';
+const who=x=>E(x)?.name||L(x)?.name||x||'—';
+const holder=a=>a.emp?E(a.emp)?.name:a.status==='In use'?'Shared · '+ln(a.loc):'—';
+const scoped=()=>S.assets.filter(a=>inScope(a.loc)||(a.to&&inScope(a.to)));
+const active=a=>!['Disposed','Lost'].includes(a.status);
+const ST={'Assigned':'c-blue','In use':'c-blue','In stock':'c-green','In transit':'c-cyan','Out (gate pass)':'c-amber','Under repair':'c-amber','Pending verification':'c-red','Lost':'c-red','Disposed':''};
+const chip=(t,c)=>`<span class="chip ${c??ST[t]??''}">${esc(t)}</span>`;
+const overdueGP=()=>S.gp.filter(g=>!g.in&&g.due<T&&g.assets.some(id=>inScope(A(id)?.loc)));
+const openGP=()=>S.gp.filter(g=>!g.in&&g.assets.some(id=>inScope(A(id)?.loc)));
+const unacked=()=>scoped().filter(a=>a.status==='Assigned'&&a.ack===false);
+const notSeen=()=>scoped().filter(a=>a.seen>=30&&active(a));
+const campOver=()=>S.camps.flatMap(c=>c.drives.filter(d=>!d.returned&&c.end<T).map(d=>({...d,c})));
+const unmatched=()=>S.disc.filter(d=>!S.ignored.includes(d.key)&&inScope(d.loc));
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)}
+
+/* ---------- nav ---------- */
+const NAV=[['','Overview'],['dashboard','Dashboard'],['assets','Assets'],['movements','Movements'],['gatepasses','Gate passes',()=>overdueGP().length],['','Tracking'],['campaigns','Media & campaigns',()=>campOver().length],['discovery','Discovery',()=>unmatched().length],['verification','Verification'],['','Finance'],['depreciation','Depreciation'],['reports','Reports']];
+function drawNav(){const base=route.split('-')[0];$('#nav').innerHTML=NAV.map(([id,t,b])=>{if(!id)return`<div class="grp">${t}</div>`;const n=b?b():0;const on=base===id||(base==='asset'&&id==='assets')||(base==='campaign'&&id==='campaigns');return`<a href="#${id}" class="${on?'on':''}">${t}${n?`<span class="badge">${n}</span>`:''}</a>`}).join('')}
+
+/* ---------- views ---------- */
+const V={};
+const head=(t,p,actions='')=>`<div class="head"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div><div class="row">${actions}</div></div>`;
+const bars=(rows,max)=>`<div class="bars">${rows.map(([k,v,lab])=>`<div class="bar"><span>${esc(k)}</span><div class="t"><i style="width:${Math.max(2,v/max*100)}%"></i></div><em>${lab??v}</em></div>`).join('')}</div>`;
+const noteLine=()=>`<p class="note" style="margin-top:28px">Demo with sample data, not Bhima's real records. Changes stay in this browser. <button data-act="reset">Reset demo data</button></p>`;
+
+V.dashboard=()=>{const as=scoped().filter(active),bvs=as.reduce((s,a)=>s+book(a).bv,0),cost=as.reduce((s,a)=>s+a.cost,0);
+ const assigned=as.filter(a=>['Assigned','In use'].includes(a.status)).length;
+ const cats=Object.keys(CATS).map(c=>[CATS[c].n,as.filter(a=>a.cat===c).length]).filter(x=>x[1]);
+ const locs=S.locs.filter(l=>inScope(l.id)).map(l=>[l.name,as.filter(a=>a.loc===l.id).length]).sort((a,b)=>b[1]-a[1]);
+ const sts=Object.keys(ST).filter(s=>s!=='Disposed').map(s=>[s,scoped().filter(a=>a.status===s).length]).filter(x=>x[1]);
+ const age=[['Under 1 year',0],['1–2 years',0],['2–3 years',0],['Over 3 years',0]];as.forEach(a=>{const y=diff(a.pdate,T)/365;age[y<1?0:y<2?1:y<3?2:3][1]++});
+ const warr=as.filter(a=>a.warranty>=T&&a.warranty<=add(T,60)).sort((a,b)=>a.warranty<b.warranty?-1:1);
+ const act=[...overdueGP().map(g=>[`Gate pass ${g.no} overdue`,`${g.party} · due ${fmt(g.due)}`,'#gatepasses','c-red','Overdue']),
+  ...campOver().map(d=>[`${A(d.asset).id} not returned`,`${d.c.name} · with ${who(d.emp)}`,'#campaign-'+d.c.id,'c-red','Campaign ended']),
+  ...scoped().filter(a=>a.status==='In transit').map(a=>[`${a.id} in transit`,`${ln(a.loc)} → ${ln(a.to)}`,'#asset-'+a.id,'c-cyan','Receive']),
+  ...unacked().map(a=>[`${a.id} not acknowledged`,`Issued to ${who(a.emp)}`,'#asset-'+a.id,'c-amber','Pending']),
+  ...notSeen().map(a=>[`${a.id} not seen for ${a.seen} days`,`${a.make} ${a.model} · ${ln(a.loc)}`,'#asset-'+a.id,'c-amber','Discovery']),
+  ...(role()!=='fin'&&unmatched().length?[[`${unmatched().length} unknown devices on the network`,'Waiting in the discovery review queue','#discovery','c-amber','Review']]:[])];
+ return head(role()==='cust'?'Kochi MG Road':role()==='fin'?'Asset value at a glance':'All locations',`${as.length} active assets across ${locs.filter(l=>l[1]).length} location${locs.filter(l=>l[1]).length===1?'':'s'} · as on ${fmt(T)}`,can()?`<button class="btn p" data-act="newmove">Record movement</button>`:'')+
+ `<div class="kpis">
+  <div class="kpi"><span>Active assets</span><b>${as.length}</b><small>${assigned} in use or assigned (${Math.round(assigned/Math.max(1,as.length)*100)}%)</small></div>
+  <div class="kpi"><span>Book value</span><b>${lakh(bvs)}</b><small>of ${lakh(cost)} purchase cost</small></div>
+  <div class="kpi"><span>Open gate passes</span><b>${openGP().length}</b><small class="${overdueGP().length?'bad':''}">${overdueGP().length} overdue</small></div>
+  <div class="kpi"><span>Needs attention</span><b>${act.length}</b><small class="${act.length?'bad':'good'}">${act.length?'see list below':'all clear'}</small></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><h2>Needs attention</h2><span class="sub">${act.length} items</span></div><div class="list">${act.length?act.slice(0,9).map(([t,s,h,c,l])=>`<a class="li" href="${h}"><div><b>${esc(t)}</b><div class="sub">${esc(s)}</div></div>${chip(l,c)}</a>`).join(''):'<p class="sub">Nothing needs attention.</p>'}</div></div>
+  <div class="card"><div class="ch"><h2>By status</h2></div>${bars(sts,Math.max(...sts.map(x=>x[1])))}
+   <h3 style="margin:20px 0 12px">By age</h3>${bars(age,Math.max(...age.map(x=>x[1]),1))}</div>
+  <div class="card"><div class="ch"><h2>By category</h2></div>${bars(cats,Math.max(...cats.map(x=>x[1])))}</div>
+  <div class="card"><div class="ch"><h2>By location</h2></div>${bars(locs,Math.max(...locs.map(x=>x[1]),1))}</div>
+ </div>
+ <div class="card"><div class="ch"><h2>Warranty ending in 60 days</h2><span class="sub">${warr.length} assets</span></div>${warr.length?`<div class="tbl scroll"><table class="stack"><thead><tr><th>Asset</th><th>Item</th><th>Location</th><th>Warranty ends</th></tr></thead><tbody>${warr.slice(0,8).map(a=>`<tr class="click" data-go="asset-${a.id}"><td class="mono">${a.id}</td><td>${esc(a.make+' '+a.model)}</td><td>${esc(ln(a.loc))}</td><td>${fmt(a.warranty)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sub">None.</p>'}</div>`+noteLine()};
+
+function assetRows(list){return`<div class="tbl scroll"><table class="stack"><thead><tr><th>Asset ID</th><th>Item</th><th>Serial</th><th>Held by</th><th>Location</th><th>Status</th><th class="num">Book value</th></tr></thead><tbody>${list.map(a=>`<tr class="click" data-go="asset-${a.id}"><td class="mono">${a.id}</td><td>${esc(a.make+' '+a.model)}<div class="sub">${CATS[a.cat].n}</div></td><td class="mono">${esc(a.serial)}</td><td>${esc(holder(a))}</td><td>${esc(ln(a.loc))}</td><td>${chip(a.status)}</td><td class="num">${inr(book(a).bv)}</td></tr>`).join('')||'<tr><td colspan="7" class="sub">No assets match.</td></tr>'}</tbody></table></div>`}
+const filtered=()=>{const f=ui.f,q=f.q.toLowerCase();return scoped().filter(a=>(!f.cat||a.cat===f.cat)&&(!f.loc||a.loc===f.loc)&&(!f.st||a.status===f.st)&&(!q||[a.id,a.serial,a.host,a.make,a.model,holder(a),a.ip].join(' ').toLowerCase().includes(q)))};
+V.assets=()=>{const f=ui.f,list=filtered();return head('Assets',`${list.length} of ${scoped().length} assets`,can()?`<button class="btn" data-act="import">Import Excel</button><button class="btn" data-act="labels">Print QR labels</button><button class="btn p" data-act="addasset">Add asset</button>`:'')+
+ `<div class="filters"><input id="fq" type="search" placeholder="Filter by ID, serial, person…" value="${esc(f.q)}" aria-label="Filter">
+ <select id="fcat" aria-label="Category"><option value="">All categories</option>${Object.keys(CATS).map(c=>`<option value="${c}" ${f.cat===c?'selected':''}>${CATS[c].n}</option>`).join('')}</select>
+ <select id="floc" aria-label="Location"><option value="">All locations</option>${S.locs.filter(l=>inScope(l.id)).map(l=>`<option value="${l.id}" ${f.loc===l.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select>
+ <select id="fst" aria-label="Status"><option value="">All statuses</option>${Object.keys(ST).map(s=>`<option ${f.st===s?'selected':''}>${s}</option>`).join('')}</select>
+ ${f.q||f.cat||f.loc||f.st?'<button class="btn" data-act="clearf">Clear</button>':''}</div><div id="alist">${assetRows(list)}</div>`+noteLine()};
+
+V.asset=id=>{const a=A(id);if(!a)return head('Asset not found','<a href="#assets">Back to assets</a>');
+ const b=book(a),tx=tax(a),mv=S.moves.filter(m=>m.asset===a.id).sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:y.id-x.id);
+ const t=ui.tab,act=can()&&active(a)?[
+  a.status==='In stock'?`<button class="btn p" data-act="issue" data-id="${a.id}">Issue</button>`:'',
+  a.status==='Assigned'?`<button class="btn p" data-act="return" data-id="${a.id}">Return</button>`:'',
+  a.status==='Assigned'&&a.ack===false?`<button class="btn" data-act="ack" data-id="${a.id}">Simulate acknowledgement</button>`:'',
+  a.status==='In transit'?`<button class="btn p" data-act="receive" data-id="${a.id}">Receive at ${esc(ln(a.to))}</button>`:'',
+  a.status==='Under repair'?`<button class="btn p" data-act="repaired" data-id="${a.id}">Mark repaired</button>`:'',
+  a.status==='Pending verification'?`<button class="btn p" data-act="found" data-id="${a.id}">Mark found</button><button class="btn" data-act="lost" data-id="${a.id}">Report lost</button>`:'',
+  ['In stock','In use'].includes(a.status)?`<button class="btn" data-act="transfer" data-id="${a.id}">Transfer</button>`:'',
+  ['In stock','In use','Assigned','Under repair'].includes(a.status)?`<button class="btn" data-act="gate" data-id="${a.id}">Gate pass</button>`:'',
+  `<button class="btn" data-act="label" data-id="${a.id}">QR label</button>`,
+  ['In stock','Under repair'].includes(a.status)?`<button class="btn" data-act="dispose" data-id="${a.id}">Dispose</button>`:''].join(''):`<button class="btn" data-act="label" data-id="${a.id}">QR label</button>`;
+ const tabs=[['overview','Overview'],['timeline','Timeline · '+mv.length],['fin','Financials'],['hw','Hardware & software'],['docs','Documents']];
+ let body='';
+ if(t==='overview')body=`<div class="dl">${[['Category',CATS[a.cat].n],['Make and model',a.make+' '+a.model],['Serial number',a.serial,1],['Held by',holder(a)],['Location',ln(a.loc)+(a.to?' → '+ln(a.to):'')],['Entity',L(a.loc).ent==='AE'?'Bhima UAE':'Bhima India'],['Purchased',fmt(a.pdate)],['Vendor',a.vendor],['Invoice',a.inv,1],['Warranty ends',fmt(a.warranty)+(a.warranty<T?' (expired)':'')],['Hostname',a.host||'—',1],['Last seen on network',a.seen==null?'Not tracked (no agent)':a.seen===0?'Today':a.seen+' days ago'],a.gp?['Gate pass',a.gp,1]:null,a.ack===false?['Acknowledgement','Pending from holder']:null,a.disposal?['Disposal',a.disposal.mode+' · '+fmt(a.disposal.date)]:null,a.lost?['Lost',a.lost.note]:null].filter(Boolean).map(([k,v,m])=>`<div><span>${k}</span><b class="${m?'mono':''}" style="font-weight:500">${esc(v)}</b></div>`).join('')}</div>`;
+ if(t==='timeline')body=`<div class="tl">${mv.map(m=>`<div><b>${esc(m.type)}</b> <span class="sub">· ${fmt(m.date)} · by ${esc(m.by)}</span><div>${esc([m.from&&who(m.from),m.to&&who(m.to)].filter(Boolean).join(' → '))}</div><div class="sub">${esc(m.note)}</div></div>`).join('')}</div>`;
+ if(t==='fin')body=`<div class="kpis"><div class="kpi"><span>Purchase cost</span><b>${inr(a.cost)}</b><small>excl. GST · ${esc(a.inv)}</small></div><div class="kpi"><span>Book value today</span><b>${inr(b.bv)}</b><small>SLM · ${b.life} yr life · 5% residual</small></div><div class="kpi"><span>Accumulated depreciation</span><b>${inr(b.acc)}</b><small>Companies Act, Sch. II</small></div><div class="kpi"><span>Tax WDV (opening ${fyLabel(fyStart(T))})</span><b>${inr(tx.opening)}</b><small>Income-Tax 40% block</small></div></div>
+ <div class="grid2"><div><h3 style="margin-bottom:8px">Book schedule (Companies Act)</h3><div class="tbl scroll"><table><thead><tr><th>Year</th><th class="num">Opening</th><th class="num">Depreciation</th><th class="num">Closing</th></tr></thead><tbody>${b.rows.map(r=>`<tr><td>${r.fy}</td><td class="num">${inr(r.open)}</td><td class="num">${inr(r.ch)}</td><td class="num">${inr(r.close)}</td></tr>`).join('')}</tbody></table></div></div>
+ <div><h3 style="margin-bottom:8px">Tax schedule (Income-Tax Act)</h3><div class="tbl scroll"><table><thead><tr><th>Year</th><th class="num">Rate</th><th class="num">Depreciation</th><th class="num">Closing WDV</th></tr></thead><tbody>${tx.rows.map(r=>`<tr><td>${r.fy}${r.proj?' <span class="sub">(projected)</span>':''}</td><td class="num">${r.rate*100}%</td><td class="num">${inr(r.ch)}</td><td class="num">${inr(r.close)}</td></tr>`).join('')}</tbody></table></div><p class="sub">20% in the first year when the asset was put to use for under 180 days.</p></div></div>`;
+ if(t==='hw')body=a.host?`<div class="dl">${[['Hostname',a.host],['IP address',a.ip],['MAC address',a.mac],['Operating system',a.os],['Processor',a.cpu],['Memory',a.ram+' GB'],['Storage',a.disk],['Installed software',a.sw+' applications'],['Source','GLPI Agent · last report '+(a.seen===0?'today':a.seen+' days ago')]].map(([k,v])=>`<div><span>${k}</span><b class="mono" style="font-weight:500">${esc(v)}</b></div>`).join('')}</div>${S.chg.filter(c=>c.asset===a.id).map(c=>`<p class="li" style="margin-top:12px"><span><b>Change detected:</b> ${esc(c.what)}</span><span class="sub">${fmt(c.date)}</span></p>`).join('')}`:`<p class="sub">${CATS[a.cat].n}s don't run the discovery agent. ${a.cat==='USB'?'Drive usage is checked against DLP logs in Media & campaigns.':'Network devices can be picked up by the SNMP scan.'}</p>`;
+ if(t==='docs')body=`<div class="list"><div class="li"><div><b>Invoice ${esc(a.inv)}.pdf</b><div class="sub">${esc(a.vendor)} · ${fmt(a.pdate)}</div></div>${chip('PDF','')}</div>${a.emp?`<div class="li"><div><b>Issue acknowledgement</b><div class="sub">${esc(who(a.emp))}</div></div>${a.ack===false?chip('Pending','c-amber'):chip('Signed','c-green')}</div>`:''}${a.disposal?`<div class="li"><div><b>Data-wipe certificate ${esc(a.disposal.cert)}</b><div class="sub">${fmt(a.disposal.date)}</div></div>${chip('PDF','')}</div>`:''}</div>`;
+ return`<p style="margin:0 0 10px"><a href="#assets">← Assets</a></p><div class="ahead"><div><div class="row"><h1 class="mono" style="font-family:var(--fm);font-size:clamp(20px,2.6vw,28px)">${a.id}</h1>${chip(a.status)}</div><p style="margin:6px 0 0;font-size:17px">${esc(a.make+' '+a.model)} <span class="sub">· ${esc(holder(a))} · ${esc(ln(a.loc))}</span></p></div><div class="row">${act}</div></div>
+ <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button class="${t===k?'on':''}" data-tab="${k}" role="tab">${n}</button>`).join('')}</div><div class="card">${body}</div>`};
+
+V.movements=()=>{const types=[...new Set(S.moves.map(m=>m.type))];const list=S.moves.filter(m=>(!ui.mt||m.type===ui.mt)&&(m.asset?inScope(A(m.asset)?.loc)||inScope(m.from)||inScope(m.to):role()!=='cust')).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.id-a.id);
+ return head('Movements','Every issue, return, transfer and gate movement, newest first',can()?`<button class="btn p" data-act="newmove">Record movement</button>`:'')+
+ `<div class="filters"><select id="mt" aria-label="Type"><option value="">All types</option>${types.map(t=>`<option ${ui.mt===t?'selected':''}>${t}</option>`).join('')}</select><span class="sub" style="align-self:center">${list.length} transactions</span></div>
+ <div class="tbl scroll"><table class="stack"><thead><tr><th>Date</th><th>Type</th><th>Asset</th><th>From</th><th>To</th><th>Note</th></tr></thead><tbody>${list.slice(0,150).map(m=>`<tr ${m.asset?`class="click" data-go="asset-${m.asset}"`:''}><td style="white-space:nowrap">${fmt(m.date)}</td><td>${esc(m.type)}</td><td class="mono">${m.asset||'—'}</td><td>${esc(m.from?who(m.from):'')}</td><td>${esc(m.to?who(m.to):'')}</td><td class="sub">${esc(m.note)}</td></tr>`).join('')}</tbody></table></div>${list.length>150?'<p class="sub">Showing the latest 150. Use Reports for the full register.</p>':''}`};
+
+V.gatepasses=()=>{const list=S.gp.filter(g=>g.assets.some(id=>inScope(A(id)?.loc))).sort((a,b)=>a.out<b.out?1:-1);
+ return head('Gate passes','Inward and outward register for assets leaving premises',can()?`<button class="btn p" data-act="newgate">New gate pass</button>`:'')+
+ `<div class="kpis"><div class="kpi"><span>Open</span><b>${openGP().length}</b></div><div class="kpi"><span>Overdue</span><b>${overdueGP().length}</b><small class="${overdueGP().length?'bad':''}">past expected return</small></div><div class="kpi"><span>Closed this month</span><b>${list.filter(g=>g.in&&g.in.slice(0,7)===T.slice(0,7)).length}</b></div></div>
+ <div class="tbl scroll"><table class="stack"><thead><tr><th>Pass</th><th>Assets</th><th>Reason</th><th>Going to</th><th>OUT</th><th>Due back</th><th>Status</th><th></th></tr></thead><tbody>${list.map(g=>{const st=g.in?chip('Closed','c-green'):g.due<T?chip('Overdue','c-red'):chip('Out','c-amber');return`<tr><td class="mono">${g.no}</td><td>${g.assets.map(id=>`<a class="mono" href="#asset-${id}">${id}</a>`).join('<br>')}</td><td>${esc(g.reason)}</td><td>${esc(g.party)}</td><td>${fmt(g.out)}</td><td>${g.in?'IN '+fmt(g.in):fmt(g.due)}</td><td>${st}</td><td>${!g.in&&can()?`<button class="btn s" data-act="gatein" data-id="${g.no}">Mark IN</button>`:''}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="sub" style="margin-top:12px">Security staff open a pass by scanning its QR on their phone and tap OUT or IN. Every pass needs an approver before it can go OUT.</p>`};
+
+V.campaigns=()=>{const usb=scoped().filter(a=>['USB','HDD'].includes(a.cat));const free=usb.filter(a=>a.status==='In stock').length;
+ return head('Media & campaigns','Which USB drive or external disk is with whom, for which campaign',can()?`<button class="btn" data-act="dlpimport">Import DLP log</button><button class="btn p" data-act="newcamp">New campaign</button>`:'')+
+ `<div class="kpis"><div class="kpi"><span>Media in register</span><b>${usb.length}</b><small>${free} free to issue</small></div><div class="kpi"><span>Out on campaigns</span><b>${S.camps.reduce((s,c)=>s+c.drives.filter(d=>!d.returned).length,0)}</b></div><div class="kpi"><span>Overdue after campaign end</span><b>${campOver().length}</b><small class="${campOver().length?'bad':''}">${campOver().length?'chase holders':'none'}</small></div><div class="kpi"><span>DLP mismatches</span><b>${S.dlp.length}</b><small class="${S.dlp.length?'bad':''}">from the last DLP import</small></div></div>
+ <div class="card"><h2>Campaigns</h2><div class="list">${S.camps.slice().reverse().map(c=>{const out=c.drives.filter(d=>!d.returned).length,unw=c.drives.filter(d=>d.returned&&!d.wiped).length,st=c.end>=T?chip('Active','c-blue'):out||unw?chip('Open items','c-red'):chip('Closed','c-green');return`<a class="li" href="#campaign-${c.id}"><div><b>${esc(c.name)}</b><div class="sub">${c.id} · ${fmt(c.start)} – ${fmt(c.end)} · ${c.drives.length} drives · ${out} not returned · ${unw} not wiped</div></div>${st}</a>`}).join('')}</div></div>
+ <div class="card"><div class="ch"><h2>DLP reconciliation</h2><span class="sub">Matched on drive serial against the register</span></div><div class="tbl scroll"><table class="stack"><thead><tr><th>Date</th><th>Drive serial</th><th>Used by</th><th>Machine</th><th>Finding</th></tr></thead><tbody>${S.dlp.map(d=>`<tr><td>${fmt(d.date)}</td><td class="mono">${esc(d.serial)}</td><td>${esc(d.user)}</td><td class="mono">${esc(d.host)}</td><td>${chip(d.issue,'c-'+d.sev)}</td></tr>`).join('')}</tbody></table></div><p class="sub">The DLP keeps blocking and monitoring ports. This only checks its USB log against who was issued which drive.</p></div>`};
+
+V.campaign=id=>{const c=S.camps.find(x=>x.id===id);if(!c)return head('Campaign not found');
+ return`<p style="margin:0 0 10px"><a href="#campaigns">← Media & campaigns</a></p>`+head(esc(c.name),`${c.id} · ${esc(c.purpose)} · owner ${esc(who(c.owner))} · ${fmt(c.start)} – ${fmt(c.end)}`,can()&&c.end>=T?`<button class="btn p" data-act="campissue" data-id="${c.id}">Issue a drive</button>`:'')+
+ `<div class="tbl scroll"><table class="stack"><thead><tr><th>Drive</th><th>Serial</th><th>Issued to</th><th>Issued</th><th>Returned</th><th>Wiped</th><th></th></tr></thead><tbody>${c.drives.map((d,i)=>{const a=A(d.asset);const late=!d.returned&&c.end<T;return`<tr><td><a class="mono" href="#asset-${a.id}">${a.id}</a><div class="sub">${esc(a.make+' '+a.model)}</div></td><td class="mono">${esc(a.serial)}</td><td>${esc(who(d.emp))}</td><td>${fmt(d.issued)}</td><td>${d.returned?fmt(d.returned):late?chip('Overdue','c-red'):chip('With holder','c-blue')}</td><td>${d.wiped?fmt(d.wiped):d.returned?chip('Not wiped','c-amber'):'—'}</td><td class="row">${can()&&!d.returned?`<button class="btn s" data-act="campret" data-id="${c.id}" data-i="${i}">Returned</button>`:''}${can()&&d.returned&&!d.wiped?`<button class="btn s" data-act="campwipe" data-id="${c.id}" data-i="${i}">Wiped</button>`:''}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="sub" style="margin-top:12px">A campaign closes only when every drive is back and wiped.</p>`};
+
+V.discovery=()=>{const un=unmatched(),ns=notSeen();const agents=scoped().filter(a=>a.host&&active(a));
+ return head('Discovery','Devices reported by the GLPI Agent and the network scan, matched to the register',can()?`<button class="btn" data-act="scan">Run network scan</button>`:'')+
+ `<div class="kpis"><div class="kpi"><span>Agents reporting</span><b>${agents.filter(a=>a.seen<7).length}</b><small>of ${agents.length} computers and servers</small></div><div class="kpi"><span>Unknown devices</span><b>${un.length}</b><small class="${un.length?'bad':''}">waiting for review</small></div><div class="kpi"><span>Not seen 30+ days</span><b>${ns.length}</b></div><div class="kpi"><span>Changes this week</span><b>${S.chg.filter(c=>diff(c.date,T)<=7).length}</b></div></div>
+ <div class="card"><div class="ch"><h2>Review queue</h2><span class="sub">Not matched by serial, MAC or hostname</span></div><div class="tbl scroll"><table class="stack"><thead><tr><th>Device</th><th>Serial</th><th>IP · MAC</th><th>Location</th><th>Found by</th><th></th></tr></thead><tbody>${un.map(d=>`<tr><td><b>${esc(d.maker+' '+d.model)}</b><div class="sub mono">${esc(d.host)} · ${esc(d.os)}</div></td><td class="mono">${esc(d.serial)}</td><td class="mono">${esc(d.ip)}<div class="sub">${esc(d.mac)}</div></td><td>${esc(ln(d.loc))}</td><td>${esc(d.src)}<div class="sub">first seen ${fmt(d.first)}</div></td><td class="row">${can()?`<button class="btn s" data-act="dadd" data-id="${d.key}">Add to register</button><button class="btn s" data-act="dlink" data-id="${d.key}">Link</button><button class="btn s" data-act="dign" data-id="${d.key}">Ignore</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="sub">Queue is empty.</td></tr>'}</tbody></table></div></div>
+ <div class="grid2"><div class="card"><h2>Changes detected</h2><div class="list">${S.chg.filter(c=>inScope(A(c.asset)?.loc)).map(c=>`<a class="li" href="#asset-${c.asset}"><div><b class="mono">${c.asset}</b><div class="sub">${esc(c.what)}</div></div><span class="sub">${fmt(c.date)}</span></a>`).join('')||'<p class="sub">None.</p>'}</div></div>
+ <div class="card"><h2>Not seen for 30+ days</h2><div class="list">${ns.map(a=>`<a class="li" href="#asset-${a.id}"><div><b class="mono">${a.id}</b><div class="sub">${esc(a.make+' '+a.model)} · ${esc(ln(a.loc))}</div></div>${chip(a.seen+' days','c-amber')}</a>`).join('')||'<p class="sub">None.</p>'}</div></div></div>`};
+
+V.verification=()=>{const rows=S.locs.filter(l=>inScope(l.id)).map(l=>{const exp=S.assets.filter(a=>a.loc===l.id&&active(a)&&!['In transit','Out (gate pass)'].includes(a.status)),miss=exp.filter(a=>a.status==='Pending verification'),done=l.id==='HYD'||l.id==='DXB'?0:l.id==='BLR'||l.id==='KOC'?exp.length:Math.round(exp.length*(.55+(l.id.charCodeAt(0)%4)/10));return{l,exp:exp.length,miss,done}});
+ return head('Verification',`Q3 stock-take · physical check of every asset by QR scan`,can()?`<button class="btn p" data-act="cycle">Start new cycle</button>`:'')+
+ `<div class="tbl scroll"><table class="stack"><thead><tr><th>Location</th><th>Expected</th><th>Scanned</th><th>Progress</th><th>Missing</th><th>Status</th></tr></thead><tbody>${rows.map(r=>{const p=r.exp?Math.round(r.done/r.exp*100):0;return`<tr><td>${esc(r.l.name)}</td><td class="num">${r.exp}</td><td class="num">${r.done}</td><td style="min-width:120px"><div class="prog"><i style="width:${p}%"></i></div></td><td>${r.miss.map(a=>`<a class="mono" href="#asset-${a.id}">${a.id}</a>`).join('<br>')||'—'}</td><td>${p===100?(r.miss.length?chip('Done · missing items','c-red'):chip('Done','c-green')):p?chip('In progress','c-blue'):chip('Not started','')}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="sub" style="margin-top:12px">Custodians open the scan page on a phone, scan each QR label, and the system marks found, missing and extra (unregistered) items. Missing items move to Pending verification until resolved.</p>`};
+
+V.depreciation=()=>{const as=S.assets.filter(a=>active(a)&&inScope(a.loc));const m=ui.dep;
+ const rows=Object.keys(CATS).map(c=>{const g=as.filter(a=>a.cat===c);const cost=g.reduce((s,a)=>s+a.cost,0),acc=g.reduce((s,a)=>s+book(a).acc,0),tw=g.reduce((s,a)=>s+tax(a).opening,0),cy=g.reduce((s,a)=>{const r=book(a).rows.at(-1);return s+(r&&r.fy===fyLabel(fyStart(T))?r.ch:0)},0);return{c,n:g.length,cost,acc,bv:cost-acc,tw,cy,life:CATS[c].life}}).filter(r=>r.n);
+ const tot=k=>rows.reduce((s,r)=>s+r[k],0);
+ return head('Depreciation',`As on ${fmt(T)} · ${fyLabel(fyStart(T))} · ${as.length} active assets`,`<button class="btn" data-act="copydep">Copy schedule (CSV)</button>${role()==='fin'?`<button class="btn p" data-act="closeperiod">Close ${now.toLocaleDateString('en-IN',{month:'long'})}</button>`:''}`)+
+ `<div class="kpis"><div class="kpi"><span>Gross block (cost)</span><b>${lakh(tot('cost'))}</b></div><div class="kpi"><span>Accumulated depreciation</span><b>${lakh(tot('acc'))}</b></div><div class="kpi"><span>Net book value</span><b>${lakh(tot('bv'))}</b><small>Companies Act, Schedule II</small></div><div class="kpi"><span>Tax WDV (opening)</span><b>${lakh(tot('tw'))}</b><small>Income-Tax Act block @ 40%</small></div></div>
+ <div class="tabs"><button class="${m==='book'?'on':''}" data-dep="book">Book (Companies Act)</button><button class="${m==='tax'?'on':''}" data-dep="tax">Tax (Income-Tax Act)</button><button class="${m==='rules'?'on':''}" data-dep="rules">Rules</button></div>
+ ${m==='rules'?`<div class="tbl scroll"><table class="stack"><thead><tr><th>Category</th><th>Book method</th><th>Useful life</th><th>Residual</th><th>Tax block</th></tr></thead><tbody>${Object.keys(CATS).map(c=>`<tr><td>${CATS[c].n}</td><td>Straight line, pro-rata by day</td><td>${CATS[c].life} years</td><td>5%</td><td>Computers & software · 40% WDV</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:12px">Defaults follow Schedule II (end-user devices 3 years, servers and networks 6 years). Finance can change them per category; changes apply from the next open period. Closed periods are locked. UAE entity rules (IFRS, AED) are set separately.</p>`:
+ m==='book'?`<div class="tbl scroll"><table class="stack"><thead><tr><th>Category</th><th class="num">Assets</th><th class="num">Life</th><th class="num">Cost</th><th class="num">This year to date</th><th class="num">Accumulated</th><th class="num">Book value</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${CATS[r.c].n}</td><td class="num">${r.n}</td><td class="num">${r.life} yr</td><td class="num">${inr(r.cost)}</td><td class="num">${inr(r.cy)}</td><td class="num">${inr(r.acc)}</td><td class="num">${inr(r.bv)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="num"><b>${tot('n')}</b></td><td></td><td class="num"><b>${inr(tot('cost'))}</b></td><td class="num"><b>${inr(tot('cy'))}</b></td><td class="num"><b>${inr(tot('acc'))}</b></td><td class="num"><b>${inr(tot('bv'))}</b></td></tr></tbody></table></div>`:
+ `<div class="tbl scroll"><table class="stack"><thead><tr><th>Category</th><th class="num">Assets</th><th class="num">Cost</th><th class="num">Opening WDV</th><th class="num">Depreciation @ 40% (projected)</th><th class="num">Closing WDV</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${CATS[r.c].n}</td><td class="num">${r.n}</td><td class="num">${inr(r.cost)}</td><td class="num">${inr(r.tw)}</td><td class="num">${inr(r.tw*.4)}</td><td class="num">${inr(r.tw*.6)}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:12px">Simplified for the demo: additions this year under 180 days take 20%. The full product keeps the block-of-assets view the tax team files with.</p>`}`};
+
+const REPORTS={inv:['Asset inventory','Every active asset with holder, location and status'],alloc:['Allocation by person','Who holds what, with issue dates'],move:['Movement register','All transactions in the period'],gate:['IN/OUT register','Gate passes with OUT and IN times'],media:['Media & campaigns','Drives issued, returned and wiped per campaign'],dep:['Depreciation & valuation','Cost, accumulated depreciation, book value, tax WDV'],ver:['Verification exceptions','Missing and unregistered items from stock-takes'],disc:['Discovery exceptions','Unknown devices and assets not seen for 30+ days']};
+function repData(k){const as=scoped();switch(k){
+ case'inv':return as.filter(active).map(a=>({'Asset ID':a.id,Category:CATS[a.cat].n,Item:a.make+' '+a.model,Serial:a.serial,'Held by':holder(a),Location:ln(a.loc),Status:a.status,Purchased:a.pdate,'Cost (INR)':a.cost}));
+ case'alloc':return as.filter(a=>a.emp).map(a=>({Person:who(a.emp),Department:E(a.emp)?.dept,'Asset ID':a.id,Item:a.make+' '+a.model,Location:ln(a.loc),Acknowledged:a.ack===false?'No':'Yes'})).sort((x,y)=>x.Person<y.Person?-1:1);
+ case'move':return S.moves.filter(m=>!m.asset||inScope(A(m.asset)?.loc)).sort((a,b)=>a.date<b.date?1:-1).map(m=>({Date:m.date,Type:m.type,'Asset ID':m.asset||'',From:m.from?who(m.from):'',To:m.to?who(m.to):'',Note:m.note}));
+ case'gate':return S.gp.map(g=>({Pass:g.no,Assets:g.assets.join(' '),Reason:g.reason,To:g.party,OUT:g.out,'Due back':g.due,IN:g.in||'',Approver:g.appr}));
+ case'media':return S.camps.flatMap(c=>c.drives.map(d=>({Campaign:c.name,'Asset ID':d.asset,Holder:who(d.emp),Issued:d.issued,Returned:d.returned||'',Wiped:d.wiped||''})));
+ case'dep':return as.filter(active).map(a=>{const b=book(a);return{'Asset ID':a.id,Category:CATS[a.cat].n,Purchased:a.pdate,'Cost (INR)':a.cost,'Accumulated (INR)':Math.round(b.acc),'Book value (INR)':Math.round(b.bv),'Tax WDV opening (INR)':Math.round(tax(a).opening)}});
+ case'ver':return as.filter(a=>a.status==='Pending verification').map(a=>({'Asset ID':a.id,Item:a.make+' '+a.model,Location:ln(a.loc),'Last holder':holder(a),Finding:'Not found in stock-take'}));
+ case'disc':return[...unmatched().map(d=>({Type:'Unknown device',Device:d.maker+' '+d.model,Serial:d.serial,IP:d.ip,Location:ln(d.loc)})),...notSeen().map(a=>({Type:'Not seen '+a.seen+' days',Device:a.id+' '+a.make+' '+a.model,Serial:a.serial,IP:a.ip||'',Location:ln(a.loc)}))]}}
+const csv=rows=>{if(!rows.length)return'';const k=Object.keys(rows[0]);return[k.join(','),...rows.map(r=>k.map(x=>{const v=String(r[x]??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(','))].join('\n')};
+V.reports=()=>{const k=ui.rep,rows=repData(k),cols=rows[0]?Object.keys(rows[0]):[];
+ return head('Reports','Pick a report to preview. Copy it as CSV to paste into Excel. Any report can be emailed on a schedule.',`<button class="btn" data-act="sched">Schedule email</button><button class="btn p" data-act="copyrep">Copy as CSV</button>`)+
+ `<div class="rcards">${Object.entries(REPORTS).map(([id,[t,d]])=>`<button class="rc ${k===id?'on':''}" data-rep="${id}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+ <div class="card"><div class="ch"><h2>${REPORTS[k][0]}</h2><span class="sub">${rows.length} rows${rows.length>60?' · showing 60':''}</span></div><div class="tbl scroll"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,60).map(r=>`<tr>${cols.map(c=>`<td class="${/INR/.test(c)?'num':''}">${/INR/.test(c)?inr(r[c]):esc(r[c])}</td>`).join('')}</tr>`).join('')||'<tr><td class="sub">No rows.</td></tr>'}</tbody></table></div></div>`};
+
+/* ---------- render ---------- */
+function render(){const [base,...rest]=route.split('-'),arg=rest.join('-');
+ const allowed=role()!=='fin'||['dashboard','assets','asset','depreciation','reports','gatepasses','campaigns','campaign'].includes(base);
+ $('#main').innerHTML=!allowed?head('Not available for this role','Finance sees the dashboard, assets, depreciation and reports.'):V[base]?V[base](arg):V.dashboard();
+ drawNav();
+ const fq=$('#fq');if(fq){fq.oninput=()=>{ui.f.q=fq.value;$('#alist').innerHTML=assetRows(filtered())};['cat','loc','st'].forEach(k=>{$('#f'+k).onchange=e=>{ui.f[k]=e.target.value;render()}})}
+ const mt=$('#mt');if(mt)mt.onchange=e=>{ui.mt=e.target.value;render()};
+}
+function go(h){if(location.hash==='#'+h)render();else location.hash=h}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'dashboard';if(h.split('-')[0]!==route.split('-')[0]||h!==route)ui.tab='overview';route=h;render();scrollTo(0,0)});
+
+/* ---------- modals and actions ---------- */
+function modal(title,fields,submit,ok='Save'){$('#mbox').innerHTML=`<h2>${title}</h2><form id="mf"><div class="f">${fields}</div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn p">${ok}</button></div></form>`;$('#modal').classList.add('on');
+ $('#mf').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(submit(d)!==false){closeM();save();render()}};setTimeout(()=>$('#mf').querySelector('input,select,textarea')?.focus(),30)}
+const closeM=()=>$('#modal').classList.remove('on');
+const sel=(n,opts,lab)=>`<label>${lab}<select name="${n}" required>${opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
+const inp=(n,lab,type='text',val='',req=true)=>`<label>${lab}<input name="${n}" type="${type}" value="${esc(val)}" ${req?'required':''}></label>`;
+const txt=(n,lab)=>`<label>${lab}<textarea name="${n}"></textarea></label>`;
+const empOpts=loc=>S.emps.filter(e=>e.active&&inScope(e.loc)&&(!loc||e.loc===loc||L(loc)?.type!=='Store')).map(e=>[e.id,`${e.name} · ${e.dept} · ${ln(e.loc)}`]);
+const by=()=>role()==='cust'?'Store custodian':'IT admin';
+const mv=(type,asset,from,to,note)=>S.moves.push({id:Math.max(0,...S.moves.map(m=>m.id))+1,date:T,type,asset,from,to,note,by:by()});
+const ACT={
+ reset(){try{localStorage.removeItem(KEY)}catch(e){}S=seed();save();ui.f={q:'',cat:'',loc:'',st:''};render();toast('Demo data reset')},
+ close:closeM,
+ clearf(){ui.f={q:'',cat:'',loc:'',st:''};render()},
+ issue(id){const a=A(id);modal(`Issue ${id}`,sel('emp',empOpts(a.loc),'Issue to')+sel('cond',[['New','New'],['Good','Good'],['Fair','Fair']],'Condition')+inp('acc','Accessories','text',a.cat==='LAP'?'Charger, bag':'',false)+inp('due','Expected return (optional)','date','',false)+txt('note','Notes'),d=>{a.status='Assigned';a.emp=d.emp;a.ack=false;mv('Issue',id,a.loc,d.emp,`Condition: ${d.cond}${d.acc?' · '+d.acc:''}${d.due?' · due '+fmt(d.due):''}${d.note?' · '+d.note:''}`);toast(`Issued to ${who(d.emp)}. Acknowledgement request sent.`)},'Issue')},
+ return(id){const a=A(id);modal(`Return ${id}`,`<p class="sub">From ${esc(holder(a))}</p>`+sel('cond',[['Good','Good · back to stock'],['Damaged','Damaged · send to repair']],'Condition')+txt('note','Notes'),d=>{const from=a.emp;a.emp=null;a.ack=undefined;a.status=d.cond==='Good'?'In stock':'Under repair';mv('Return',id,from,a.loc,`Condition: ${d.cond.toLowerCase()}${d.note?' · '+d.note:''}`);toast(`Returned · ${a.status}`)},'Return')},
+ ack(id){const a=A(id);a.ack=true;mv('Acknowledged',id,a.emp,'', 'Holder confirmed receipt in the employee portal');save();render();toast('Acknowledged by holder')},
+ transfer(id){const a=A(id);modal(`Transfer ${id}`,sel('to',S.locs.filter(l=>l.id!==a.loc).map(l=>[l.id,l.name]),'To location')+inp('via','Sent via','text','Courier · AWB ',false)+txt('note','Reason'),d=>{a.to=d.to;a.prevSt=a.status;a.status='In transit';mv('Transfer',id,a.loc,d.to,[d.via,d.note].filter(Boolean).join(' · '));toast(`In transit to ${ln(d.to)}. ${ln(d.to)} confirms on receipt.`)},'Send')},
+ receive(id){const a=A(id);const from=a.loc;a.loc=a.to;a.to=null;a.status='In stock';mv('Received',id,from,a.loc,'Scanned on arrival by store custodian');save();render();toast(`Received at ${ln(a.loc)}`)},
+ repaired(id){const a=A(id);a.status='In stock';mv('Repaired',id,a.loc,a.loc,'Back in stock after repair');save();render();toast('Back in stock')},
+ found(id){const a=A(id);a.status=a.emp?'Assigned':'In stock';a.seen=0;mv('Verification',id,a.loc,a.loc,'Found and scanned');save();render();toast('Marked found')},
+ lost(id){const a=A(id);modal(`Report ${id} lost`,txt('note','What happened (FIR number if stolen)')+sel('appr',[['Head of IT','Head of IT'],['CFO','CFO']],'Approver'),d=>{a.status='Lost';a.lost={date:T,note:d.note||'Reported lost'};mv('Lost',id,a.loc,'',`${d.note} · approval: ${d.appr}`);toast('Marked lost. Written off from today in depreciation.')},'Report lost')},
+ dispose(id){const a=A(id);modal(`Dispose ${id}`,sel('mode',[['E-waste (certified recycler)','E-waste (certified recycler)'],['Sold','Sold'],['Scrapped','Scrapped']],'Method')+inp('val','Sale or scrap value (₹)','number','0')+inp('cert','Data-wipe certificate no.','text','EW/26/')+`<p class="sub">Book value today ${inr(book(a).bv)}. Gain or loss is posted to depreciation.</p>`,d=>{a.status='Disposed';a.disposal={date:T,value:+d.val,mode:d.mode,cert:d.cert};mv('Dispose',id,a.loc,'',`${d.mode} · ${d.cert} · value ${inr(+d.val)}`);toast('Disposed')},'Dispose')},
+ gate(id){const a=A(id);modal(`Gate pass for ${id}`,sel('reason',[['Repair','Repair'],['Repair (warranty)','Repair (warranty)'],['Event / off-site','Event / off-site'],['Demo / audit','Demo / audit']],'Reason')+inp('party','Going to','text','')+inp('due','Expected back','date',add(T,7))+sel('appr',[['Head of IT','Head of IT'],['Regional IT','Regional IT']],'Approver'),d=>{const no='GP-2026-0'+(S.gpSeq++);S.gp.push({no,assets:[id],reason:d.reason,party:d.party,out:T,due:d.due,in:null,by:by(),appr:d.appr});a.prev={status:a.status,emp:a.emp};a.status='Out (gate pass)';a.gp=no;mv('Gate OUT',id,a.loc,d.party,`${no} · ${d.reason}`);toast(`${no} created and marked OUT`)},'Create and mark OUT')},
+ newgate(){const opts=scoped().filter(a=>['In stock','In use','Assigned','Under repair'].includes(a.status)).map(a=>[a.id,`${a.id} · ${a.make} ${a.model}`]);modal('New gate pass',sel('asset',opts,'Asset'),d=>{setTimeout(()=>ACT.gate(d.asset),0)},'Next')},
+ gatein(no){const g=S.gp.find(x=>x.no===no);g.in=T;g.assets.forEach(id=>{const a=A(id);if(a.status==='Out (gate pass)'){a.status=a.prev?.status||'In stock';a.emp=a.prev?.emp||null;delete a.gp}mv('Gate IN',id,g.party,a.loc,no)});save();render();toast(`${no} closed · marked IN`)},
+ newmove(){const opts=scoped().filter(active).map(a=>[a.id,`${a.id} · ${a.make} ${a.model} · ${a.status}`]);modal('Record movement',sel('asset',opts,'Asset')+sel('t',[['issue','Issue'],['return','Return'],['transfer','Transfer'],['gate','Gate pass']],'Movement'),d=>{const a=A(d.asset);const okk={issue:a.status==='In stock',return:a.status==='Assigned',transfer:['In stock','In use'].includes(a.status),gate:['In stock','In use','Assigned','Under repair'].includes(a.status)}[d.t];if(!okk){toast(`Can't ${d.t} an asset that is ${a.status.toLowerCase()}`);return false}setTimeout(()=>ACT[d.t](d.asset),0)},'Next')},
+ label(id){const a=A(id);let h=0;for(const c of a.id)h=(h*31+c.charCodeAt(0))>>>0;const r=rng(h),n=21,cells=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7);const on=f?((x%(n-7)===0||x%(n-7)===6||y%(n-7)===0||y%(n-7)===6)||((x%(n-7))>=2&&(x%(n-7))<=4&&(y%(n-7))>=2&&(y%(n-7))<=4)):r()>.5;if(on)cells.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`)}
+  $('#mbox').innerHTML=`<h2>QR label</h2><p class="sub">Preview only. The real label encodes a link to this asset.</p><div class="label" style="margin:16px 0"><svg viewBox="-1 -1 ${n+2} ${n+2}" width="96" height="96" fill="#111" shape-rendering="crispEdges" aria-label="QR code preview">${cells.join('')}</svg><div><div style="font:400 14px var(--fd);letter-spacing:.18em;color:#8c5c34">BHIMA · IT ASSET</div><div style="font:600 17px var(--fm)">${a.id}</div><div style="font:12px var(--fm)">S/N ${esc(a.serial)}</div><div style="font-size:12px">${esc(a.make+' '+a.model)}</div></div></div><div class="row" style="justify-content:flex-end"><button class="btn p" data-act="close">Done</button></div>`;$('#modal').classList.add('on')},
+ labels(){toast('Labels for the filtered list go to the label printer (50 × 25 mm)')},
+ import(){$('#mbox').innerHTML=`<h2>Import from Excel</h2><p class="sub">Step 2 of 4 · map your columns</p><div class="tbl scroll" style="margin:14px 0"><table><thead><tr><th>Your column</th><th>Maps to</th><th>Sample</th></tr></thead><tbody>${[['Asset Code','Asset ID','BHM/LAP/231'],['Sl No','Serial number','5CD3421XYZ'],['Brand','Make','Dell'],['Model','Model','Latitude 5440'],['User','Held by','Anjali Nair'],['Branch','Location','Kochi'],['Bill Date','Purchase date','14-06-2024'],['Amount','Cost','71,500']].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="mono">${r[2]}</td></tr>`).join('')}</tbody></table></div><div class="list"><div class="li"><span>Ready to import</span><b>412</b></div><div class="li"><span>Duplicate serial numbers</span>${chip('3 to review','c-red')}</div><div class="li"><span>Unknown locations</span>${chip('2 to map','c-amber')}</div><div class="li"><span>Missing purchase cost</span>${chip('17 to fill','c-amber')}</div></div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-act="close">Close</button><button class="btn p" data-act="close">Review issues</button></div>`;$('#modal').classList.add('on')},
+ addasset(){modal('Add asset',sel('cat',Object.keys(CATS).map(c=>[c,CATS[c].n]),'Category')+inp('make','Make')+inp('model','Model')+inp('serial','Serial number')+sel('loc',S.locs.filter(l=>inScope(l.id)).map(l=>[l.id,l.name]),'Location')+inp('cost','Purchase cost excl. GST (₹)','number')+inp('pdate','Purchase date','date',T)+inp('inv','Invoice number'),d=>{if(S.assets.some(a=>a.serial.toLowerCase()===d.serial.toLowerCase())){toast('That serial number is already registered');return false}const ent=L(d.loc).ent,n=S.assets.filter(a=>a.cat===d.cat&&L(a.loc).ent===ent).length+1;const id=`BHM-${ent}-${d.cat}-${String(n).padStart(5,'0')}`;S.assets.push({id,cat:d.cat,make:d.make,model:d.model,serial:d.serial,loc:d.loc,emp:null,status:'In stock',cost:+d.cost,pdate:d.pdate,vendor:'—',inv:d.inv,warranty:add(d.pdate,1095)});mv('Register',id,'',d.loc,'Added manually');setTimeout(()=>go('asset-'+id),0);toast(`${id} registered`)},'Register')},
+ dadd(k){const d=S.disc.find(x=>x.key===k);const cat=/printer/i.test(d.os)?'PRN':/Virtual/.test(d.model)?'SRV':'DSK';modal(`Add ${d.maker} ${d.model}`,sel('cat',Object.keys(CATS).map(c=>[c,CATS[c].n]).sort((a)=>a[0]===cat?-1:0),'Category')+inp('cost','Purchase cost excl. GST (₹)','number','',false)+inp('pdate','Purchase date','date',d.first)+`<p class="sub">Serial ${esc(d.serial)}, hostname, IP and specs are filled from discovery.</p>`,f=>{const ent=L(d.loc).ent,n=S.assets.filter(a=>a.cat===f.cat&&L(a.loc).ent===ent).length+1;const id=`BHM-${ent}-${f.cat}-${String(n).padStart(5,'0')}`;S.assets.push({id,cat:f.cat,make:d.maker,model:d.model,serial:d.serial,loc:d.loc,emp:null,status:'In use',cost:+f.cost||0,pdate:f.pdate,vendor:'—',inv:'—',warranty:add(f.pdate,1095),host:d.host,ip:d.ip,mac:d.mac,os:d.os,cpu:'—',ram:'—',disk:'—',seen:0,sw:0});S.ignored.push(k);mv('Register',id,'',d.loc,'Added from discovery · '+d.src);toast(`${id} added to the register`)},'Add')},
+ dlink(k){const d=S.disc.find(x=>x.key===k);const opts=S.assets.filter(a=>a.loc===d.loc&&active(a)&&['LAP','DSK','SRV','PRN','NET'].includes(a.cat)).map(a=>[a.id,`${a.id} · ${a.make} ${a.model} · ${a.serial}`]);modal(`Link ${d.host}`,`<p class="sub">Use this when a known asset was reimaged or renamed.</p>`+sel('asset',opts,'Existing asset'),f=>{const a=A(f.asset);Object.assign(a,{host:d.host,ip:d.ip,mac:d.mac,os:d.os,seen:0});S.ignored.push(k);S.chg.unshift({asset:a.id,date:T,what:`Linked to discovered device ${d.host} (was reimaged or renamed)`});toast(`Linked to ${a.id}`)},'Link')},
+ dign(k){const d=S.disc.find(x=>x.key===k);modal(`Ignore ${d.maker} ${d.model}`,sel('why',[['Personal device','Personal device'],['Virtual machine (not capitalised)','Virtual machine (not capitalised)'],['Not owned by Bhima','Not owned by Bhima'],['CCTV / facilities equipment','CCTV / facilities equipment']],'Reason'),f=>{S.ignored.push(k);toast('Ignored · '+f.why)},'Ignore')},
+ scan(){toast('Network scan queued for all sites · results in about 10 minutes')},
+ cycle(){toast('Q4 stock-take created for every store · custodians notified')},
+ campret(id,i){const c=S.camps.find(x=>x.id===id),d=c.drives[i],a=A(d.asset);d.returned=T;a.status='In stock';const from=a.emp;a.emp=null;mv('Return',a.id,from,'HO',id+' returned');save();render();toast('Drive returned · now wipe it')},
+ campwipe(id,i){const c=S.camps.find(x=>x.id===id);c.drives[i].wiped=T;mv('Wiped',c.drives[i].asset,'','',id+' · data wiped');save();render();toast('Marked wiped')},
+ campissue(id){const c=S.camps.find(x=>x.id===id);const free=S.assets.filter(a=>['USB','HDD'].includes(a.cat)&&a.status==='In stock');if(!free.length){toast('No free drives in stock');return}modal(`Issue a drive · ${esc(c.name)}`,sel('asset',free.map(a=>[a.id,`${a.id} · ${a.make} ${a.model}`]),'Drive')+sel('emp',empOpts(),'Issue to'),d=>{const a=A(d.asset);a.status='Assigned';a.emp=d.emp;a.ack=true;c.drives.push({asset:a.id,emp:d.emp,issued:T,returned:null,wiped:null});mv('Issue',a.id,'HO',d.emp,id+' · '+c.name);toast('Drive issued')},'Issue')},
+ newcamp(){modal('New campaign',inp('name','Campaign name')+inp('purpose','Purpose')+inp('start','Starts','date',T)+inp('end','Ends','date',add(T,14))+sel('owner',empOpts(),'Owner'),d=>{const id='CMP-0'+(45+S.camps.length-3);S.camps.push({id,name:d.name,purpose:d.purpose,owner:d.owner,start:d.start,end:d.end,drives:[]});setTimeout(()=>go('campaign-'+id),0);toast('Campaign created')},'Create')},
+ dlpimport(){toast('DLP USB log imported · 1,284 events checked · no new mismatches')},
+ async copyrep(){try{await navigator.clipboard.writeText(csv(repData(ui.rep)));toast('Copied · paste into Excel')}catch(e){toast('Copy was blocked by the browser')}},
+ async copydep(){try{await navigator.clipboard.writeText(csv(repData('dep')));toast('Schedule copied · paste into Excel')}catch(e){toast('Copy was blocked by the browser')}},
+ sched(){modal('Schedule this report',sel('freq',[['m','Monthly, 1st at 9:00 AM'],['w','Weekly, Monday 9:00 AM']],'When')+inp('to','Send to','email','',true),d=>{toast('Scheduled (demo only, nothing is sent)')},'Schedule')},
+ closeperiod(){toast('Period closed · entries before today are now locked')}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-go],[data-tab],[data-rep],[data-dep]');if(!t)return;
+ if(t.dataset.go){go(t.dataset.go);return}
+ if(t.dataset.tab){ui.tab=t.dataset.tab;render();return}
+ if(t.dataset.rep){ui.rep=t.dataset.rep;render();return}
+ if(t.dataset.dep){ui.dep=t.dataset.dep;render();return}
+ const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset.id,t.dataset.i!=null?+t.dataset.i:undefined)}});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+$('#gs').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();const hit=S.assets.find(a=>a.id.toLowerCase()===q.toLowerCase()||a.serial.toLowerCase()===q.toLowerCase());ui.f={q:hit?'':q,cat:'',loc:'',st:''};go(hit?'asset-'+hit.id:'assets')});
+$('#role').addEventListener('change',()=>{$('#av').textContent={admin:'AM',cust:'SN',fin:'PK'}[role()];ui.f.loc='';save();render();toast('Viewing as '+$('#role').selectedOptions[0].text)});
+addEventListener('claude:export',e=>e.detail?.setRows?.('#main',filtered().map(a=>({'Asset ID':a.id,Item:a.make+' '+a.model,Serial:a.serial,'Held by':holder(a),Location:ln(a.loc),Status:a.status}))));
+
+function start(data){let s=data?.S;if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){s=null}}S=s&&s.v===1?s:seed();save();route=location.hash.slice(1)||'dashboard';render()}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
