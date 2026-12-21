@@ -22,7 +22,7 @@ const BRAND={
 const soc=(names,cls='soc')=>`<span class="${cls}">${SOCIAL.filter(s=>names.includes(s[0])).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener" aria-label="${s[0]}">${SVG(BRAND[s[0]],17)}</a>`).join('')}</span>`;
 
 // Bump CV whenever a cover image changes, so browsers fetch the new one.
-const CV='6';
+const CV='7';
 const cover=p=>`images/projects/${p.id}/cover.jpg?v=${CV}`;
 const coverMd=p=>`images/projects/${p.id}/cover-md.jpg?v=${CV}`;
 const coverSm=p=>`images/projects/${p.id}/cover-sm.jpg?v=${CV}`;
@@ -79,7 +79,7 @@ const STATS=[['figma',`6+ years in design`,'Brand, web and growth design at Bite
 // The photo board: polaroids and sticky notes you can drag around (positions saved per visitor).
 const pin=(b,attrs='')=>webp(pin_(b,attrs));
 const pin_=(b,attrs='')=>{const t=attrs?'div':'figure',c=attrs?'div class="cap"':'figcaption';return `<${t} class="pin${b.note?' note':''}" style="--r:${b.r}deg;--c:${b.color}" ${attrs}>${b.note?'':`<img src="${b.src}" alt="${b.alt||b.caption}" draggable="false">`}<${c}>${b.caption}</${c.split(' ')[0]}></${t}>`};
-const board=()=>`<div class="board" id="board" role="region" aria-label="Photo board. Tab to a photo, arrow keys move it, Enter opens it."></div><div class="board-foot"><button class="btn sm" id="reset" type="button">Tidy up</button></div>`;
+const board=()=>`<div class="board" id="board" role="region" aria-label="Photo board. Tab to a photo, arrow keys move it, Enter opens it."></div><div class="wrap"><div class="board-foot"><button class="btn sm" id="reset" type="button">Tidy up</button></div></div>`;
 
 // v3 home: light and quiet, after Rakshit Keswani's portfolio (not copied): a small portrait, a one-line headline with a
 // cursor spotlight, big calm work panels, an about block with the photo pegboard, and the journey as a plain table.
@@ -97,28 +97,30 @@ const yr=d=>d.replace(/\b[A-Z][a-z]{2} /g,'').replace(' – ','–');
 const ROLES=EXPERIENCE.filter(c=>c.logo).map(c=>{const f=c.roles[c.roles.length-1],l=c.roles[0];return {t:l.t.split(',')[0],co:c.co.replace(/ \(.*\)/,''),d:yr(f.d.split(' – ')[0]+' – '+l.d.split(' – ')[1]),logo:c.logo}});
 const journey=()=>`<ul class="jt">${ROLES.map(r=>`<li class="rv"><b>${r.t}</b><span class="jt-co">${r.logo?`<img src="${r.logo}" alt="" width="18" height="18">`:''}${r.co}</span><span class="jt-d">${r.d}</span></li>`).join('')}</ul>`;
 // "Claudemaxxxing" card: four numbers and one bar per day from the usage ledger.
-const claude=()=>{const mx=Math.max(...CLAUDE.days.map(d=>d[1]));const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const claude=()=>{const wk=[];CLAUDE.days.forEach((d,i)=>{const w=Math.floor(i/7);(wk[w]=wk[w]||{t:0,r:0,n:0,a:d[0]});wk[w].t+=d[1];wk[w].r+=d[2];wk[w].n++;wk[w].b=d[0]});const mx=Math.max(...wk.map(w=>w.t));const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 return `<div class="cm rv"><div class="cm-h"><span class="l-eye">Claudemaxxxing, in numbers</span><span class="cm-d">${CLAUDE.from} – ${CLAUDE.to}</span></div>
 <dl class="cm-s"><div class="cm-big"><dt>tokens through Claude</dt><dd>${CLAUDE.tokens}</dd></div><div><dt>replies from Claude Code</dt><dd>${CLAUDE.replies}</dd></div><div><dt>days in a row</dt><dd>${CLAUDE.streak}</dd></div><div><dt>replies on the busiest day</dt><dd>${Number(CLAUDE.peak).toLocaleString('en-US')}</dd></div></dl>
-<div class="cm-b" role="img" aria-label="Daily Claude Code tokens, ${CLAUDE.from} to ${CLAUDE.to}">${CLAUDE.days.map((d,i)=>`<i style="--h:${d[1]?Math.max(3,d[1]/mx*100):0}%;--i:${i}" title="${fmt(d[0])}: ${d[1]}M tokens, ${d[2]} replies"></i>`).join('')}</div>
-<p class="cm-f">One bar per day, tokens from my Claude Code logs. Most of it is Opus.</p></div>`};
-const stackBlock=()=>`<div class="stack" id="stack" aria-roledescription="carousel" aria-label="Testimonials">${QUOTES.map(qcard).join('')}</div><div class="stack-ctl"><button type="button" class="sc-b" id="stPrev" aria-label="Previous testimonial">${SVGI(I_L)}</button><span class="sc-pos"><span id="stPos" role="status" aria-live="polite">1 of ${QUOTES.length}</span><span class="sc-dots" aria-hidden="true">${QUOTES.map(()=>'<i></i>').join('')}</span></span><button type="button" class="sc-b" id="stNext" aria-label="Next testimonial">${SVGI(I_R)}</button></div><p class="stack-hint">Drag or tap the card, use the arrows, or press ← → on the keyboard</p>`;
+<div class="cm-b" role="img" aria-label="Weekly Claude Code tokens, ${CLAUDE.from} to ${CLAUDE.to}">${wk.map((w,i)=>`<i class="${w.n<7?'part':''}" style="--h:${Math.max(4,w.t/mx*100)}%;--i:${i}" title="${fmt(w.a)} to ${fmt(w.b)}: ${Math.round(w.t)}M tokens, ${w.r} replies${w.n<7?' (part of a week)':''}"></i>`).join('')}</div>
+<p class="cm-f">Tokens per week, from my Claude Code logs.</p></div>`};
+const stackBlock=()=>`<div class="stack" id="stack" aria-roledescription="carousel" aria-label="Testimonials">${QUOTES.map(qcard).join('')}</div><div class="stack-ctl"><button type="button" class="sc-b" id="stPrev" aria-label="Previous testimonial">${SVGI(I_L)}</button><span class="sc-pos"><span id="stPos" class="vh" role="status" aria-live="polite">1 of ${QUOTES.length}</span><span class="sc-dots" aria-hidden="true">${QUOTES.map(()=>'<i></i>').join('')}</span></span><button type="button" class="sc-b" id="stNext" aria-label="Next testimonial">${SVGI(I_R)}</button></div>`;
 const HOME_TOOLS=['webflow-speed','style-guide','palette-generator'];
-const HOME_WORK=['creative-studio','garmin-streaks','launch-film'];
+const HOME_WORK=['creative-studio','bitespeed','cloudeagle','garmin-streaks'];
+const I_UR='M7 17L17 7M8 7h9v9';
+const hcard=p=>`<a class="hcard rv" href="projects/${p.id}"><div class="frame"><img src="${coverSm(p)}" srcset="${coverSet(p)}" sizes="(max-width:760px) 46vw, 390px" width="1200" height="900" alt="${p.t} cover" loading="lazy"><span class="go" aria-hidden="true">${SVGI(I_UR)}</span></div><h3>${p.t.split(' · ')[0]}</h3><p>${p.ty}</p></a>`;
 const ME=WORLD.find(w=>w.src.endsWith('me.jpg'));
 const home=()=>`<section class="l-hero"><div class="wrap">
 <img class="l-me" src="${ME.src}" alt="${ME.alt}" width="600" height="750" fetchpriority="high">
 <p class="l-hi"><b>Aakarsh B</b><span>Brand & Creative Lead · Bengaluru</span></p>
-${glow('h1','I build the brands, and the AI creative systems, that make SaaS and D2C ads pull their weight.')}
-<p class="l-lead">At <a href="experience">BiteSpeed</a> I built the team and tooling behind <a href="projects/creative-studio">1,000+ AI video ads for 100+ brands</a>. 6+ years of brand, web and growth design. The craft matters, and so do the numbers it moves.</p>
+${glow('h1','Brand design that moves the numbers.')}
+<p class="l-lead">At <a href="experience">BiteSpeed</a> I raised ad click-through rates by <b>60%</b>, cut cost per demo by <b>48%</b> and took a landing page from <b>47 to 85</b> on PageSpeed. 6+ years of brand, web and growth design for SaaS teams.</p>
 <div class="btns"><a class="btn p" href="work-with-me">Work with me</a><a class="btn" href="resume.html" target="_blank" rel="noopener">Resume ↗</a></div>
 </div></section>
 <section class="l-sec" id="work"><div class="wrap"><h2 class="l-h">Work</h2>
-<div class="wcards">${HOME_WORK.map(id=>PROJECTS.find(p=>p.id===id)).map(wcard).join('')}</div>
+<div class="wgrid">${HOME_WORK.map(id=>PROJECTS.find(p=>p.id===id)).map(hcard).join('')}</div>
 <div class="l-all"><a class="btn p" href="projects">View all projects →</a></div></div></section>
-<section class="l-sec l-dark" id="tools"><div class="wrap"><h2 class="l-h">Tools, <em>free forever</em></h2><p class="l-sub">Small things I built for designers and marketers. They run in your browser: no sign-up, no uploads, no catch.</p><div class="car" data-car><div class="ttools l-tools car-row" id="toolsRow" aria-label="Free tools">${FREE.filter(t=>HOME_TOOLS.includes(t[0])).map(toolTile).join('')}</div><div class="car-ctl"><span class="car-hint" aria-hidden="true">Swipe or use the arrows</span><span class="car-nav"><button type="button" class="car-b" data-d="-1" aria-label="Previous tool">${SVGI(I_L)}</button><span class="car-pos" role="status" aria-live="polite">1 of ${HOME_TOOLS.length}</span><button type="button" class="car-b" data-d="1" aria-label="Next tool">${SVGI(I_R)}</button></span></div></div><a class="l-more" href="tools">All tools →</a></div></section>
+<section class="l-sec l-dark" id="tools"><div class="wrap"><div class="l-head"><h2 class="l-h">Tools, <em>free forever</em></h2><a class="l-more" href="tools">All tools →</a></div><div class="car" data-car><div class="ttools l-tools car-row" id="toolsRow" aria-label="Free tools">${FREE.filter(t=>HOME_TOOLS.includes(t[0])).map(toolTile).join('')}</div><div class="car-ctl"><span class="car-nav"><button type="button" class="car-b" data-d="-1" aria-label="Previous tool">${SVGI(I_L)}</button><span class="car-pos" role="status" aria-live="polite">1 of ${HOME_TOOLS.length}</span><button type="button" class="car-b" data-d="1" aria-label="Next tool">${SVGI(I_R)}</button></span></div></div></div></section>
 <section class="l-sec" id="words"><div class="wrap"><h2 class="l-h">Kind words, <em>unedited</em></h2>${stackBlock()}</div></section>
-<section class="l-sec l-tint l-last" id="life"><div class="wrap"><p class="l-eye">About me</p><h2 class="l-h">Designer at work. Curious human otherwise.</h2><p class="l-sub">I care less about the tool and more about what we're trying to achieve with it. I like getting involved beyond the design file: understanding the audience, thinking about conversion and improving the website.</p><p class="l-sub">Usually planning a ride, playing chess, travelling, or being managed by my cat.</p>${board()}${claude()}</div></section>
+<section class="l-sec l-night l-last" id="life"><div class="wrap"><p class="l-eye">About me</p><h2 class="l-h">Designer at work. Curious human otherwise.</h2><p class="l-sub">I care less about the tool and more about what we're trying to achieve with it. I like getting involved beyond the design file: understanding the audience, thinking about conversion and improving the website. Usually planning a ride, playing chess, travelling, or being managed by my cat.</p></div>${board()}<div class="wrap">${claude()}</div></section>
 `;
 
 /* ---------- Inner pages ---------- */

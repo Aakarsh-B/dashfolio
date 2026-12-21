@@ -99,7 +99,9 @@ function initCar(row){
 
 /* ---------- Photo board ----------
    Positions are stored as % of the board so they survive resizes, and saved per visitor in localStorage. */
-const KEY='dashfolio-board-v3';
+const KEY='dashfolio-board-v4';
+// Wide screens: the board is the whole section width, so spread the pins out (percent of the board).
+const WIDE={hello:[5,6],bike:[24,3],cat:[45,9],travel:[66,3],coffee:[12,50],run:[37,54],tools:[62,52]};
 const loadPos=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
 const savePos=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 let pos={},topZ=0;
@@ -109,7 +111,7 @@ function initBoard(){
  pos={};topZ=BOARD.length;
  el.innerHTML=BOARD.map((b,i)=>{
   // Narrow screens get a loose two-column scatter instead of the desktop layout.
-  const d=narrow?{x:(i%2?50:4)+(i%3-1)*2,y:Math.floor(i/2)*24+2}:b,s=saved[b.id]||{};
+  const wide=el.clientWidth>=900,d=narrow?{x:(i%2?50:4)+(i%3-1)*2,y:Math.floor(i/2)*24+2}:wide&&WIDE[b.id]?{x:WIDE[b.id][0],y:WIDE[b.id][1]}:b,s=saved[b.id]||{};
   pos[b.id]={x:s.x??d.x,y:s.y??d.y,z:s.z||i+1};
   topZ=Math.max(topZ,pos[b.id].z);
   return pin(b,`data-id="${b.id}" tabindex="0" role="button" aria-label="${b.caption}. Drag or use arrow keys to move, Enter to open."`);

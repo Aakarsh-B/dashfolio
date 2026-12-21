@@ -1454,3 +1454,62 @@ main,#app{overflow-x:clip}
 .tile:hover .wc-cta svg{transform:translateX(3px)}
 .tile:active .wc-cta{transform:scale(.97)}
 .tile .tf{color:#55575c;font-size:12px}
+
+/* v3.9 home: de-clutter pass */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* hero: short headline, results-led lead at full width */
+.l-hero h1{font-size:clamp(38px,7.4vw,66px);line-height:1.04;letter-spacing:-.045em;max-width:none}
+.l-lead{max-width:none;text-wrap:wrap;font-size:18px}
+.l-lead b{color:var(--ink);font-weight:600}
+/* work: two by two, arrow pops in on hover */
+#work>.wrap{padding-top:88px}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.hcard{display:block;text-decoration:none;color:inherit}
+.hcard .frame{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.hcard .frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.hcard h3{font:600 18px/1.3 var(--disp);letter-spacing:-.015em;margin:14px 0 2px;transition:color .25s}
+.hcard p{margin:0;font-size:14px;color:#55575c}
+.hcard .go{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background:#fff;color:#0b0b0c;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transform:translate(8px,-8px) scale(.8);transition:opacity .3s,transform .45s var(--ease)}
+.hcard .go svg{width:22px;height:22px}
+.hcard:hover .go,.hcard:focus-visible .go{opacity:1;transform:none}
+.hcard:hover .frame img,.hcard:focus-visible .frame img{transform:scale(1.04)}
+.hcard:hover h3{color:var(--a1)}
+.hcard:active .go{transform:scale(.94)}
+@media(hover:none){.hcard .go{opacity:1;transform:none;width:30px;height:30px;right:8px;top:8px}.hcard .go svg{width:16px;height:16px}}
+@media(max-width:640px){.wgrid{gap:28px 14px}.hcard .frame{border-radius:14px}.hcard h3{font-size:16px;margin-top:10px}.hcard p{font-size:12.5px}}
+.l-all{margin-top:56px}
+/* tools: title and link share a row, no helper copy */
+.l-dark{margin-top:96px}
+.l-dark>.wrap{padding-top:76px;padding-bottom:76px}
+.l-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.l-head .l-h{margin:0}
+.l-head .l-more{margin:0;white-space:nowrap}
+.l-dark .l-tools{margin-top:28px}
+.car-ctl{justify-content:flex-end}
+/* kind words: quiet controls only */
+#words.l-sec>.wrap{padding-top:96px}
+.stack-ctl{margin-top:30px}
+.sc-pos{min-width:0}
+/* about: the whole section is the board */
+.l-night{background:#151412 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='48'%3E%3Crect x='17' y='14' width='6' height='20' rx='3' fill='%23fff' fill-opacity='.07'/%3E%3Crect x='17' y='13' width='6' height='20' rx='3' fill='%23000' fill-opacity='.6'/%3E%3C/svg%3E") 6px 4px/40px 48px;color:#fff;margin-top:96px;border-bottom:1px solid rgba(255,255,255,.08)}
+.l-night>.wrap{padding-top:0;padding-bottom:0}
+.l-night>.wrap:first-child{padding-top:96px}
+.l-night>.wrap:last-child{padding-bottom:120px}
+.l-night .l-eye{color:rgba(255,255,255,.62)}
+.l-night .l-h{color:#fff}
+.l-night .l-sub{color:rgba(255,255,255,.86);max-width:none;margin:-14px 0 0;text-wrap:wrap}
+.l-night .board{width:100%;margin:48px 0 0;height:clamp(660px,82vh,800px);background:none;box-shadow:none;border-radius:0}
+.l-night .pin{--w:clamp(150px,17vw,240px)}
+.l-night .board-foot{justify-content:center;margin:6px 0 0}
+.l-night .btn.sm{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.l-night .btn.sm:hover{background:rgba(255,255,255,.18)}
+.l-night .cm{margin-top:52px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+@media(max-width:760px){.l-night{margin-top:80px}.l-night>.wrap:first-child{padding-top:80px}.l-night .board{height:880px}.l-night .pin{--w:clamp(124px,42vw,176px)}}
+/* claude: weekly bars, rounded and spaced */
+.cm-b{height:190px;gap:12px;padding:0 2px;border-bottom:1px solid rgba(255,255,255,.14)}
+.cm-b i{border-radius:10px 10px 3px 3px;background:linear-gradient(#9db4ff,#2f56f5);transition:transform .8s var(--ease) calc(var(--i)*60ms),background-color .2s}
+.cm-b i.part{opacity:.5}
+.cm-b i:hover{background:#40c8ff;opacity:1}
+@media(max-width:640px){.cm-b{gap:7px;height:140px}}
+.hcard .frame{padding:0;display:block;background:var(--panel)}
+.hcard .frame img{border-radius:0;box-shadow:none}
