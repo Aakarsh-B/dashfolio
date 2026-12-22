@@ -22,7 +22,7 @@ const BRAND={
 const soc=(names,cls='soc')=>`<span class="${cls}">${SOCIAL.filter(s=>names.includes(s[0])).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener" aria-label="${s[0]}">${SVG(BRAND[s[0]],17)}</a>`).join('')}</span>`;
 
 // Bump CV whenever a cover image changes, so browsers fetch the new one.
-const CV='9';
+const CV='10';
 const cover=p=>`images/projects/${p.id}/cover.jpg?v=${CV}`;
 const coverMd=p=>`images/projects/${p.id}/cover-md.jpg?v=${CV}`;
 const coverSm=p=>`images/projects/${p.id}/cover-sm.jpg?v=${CV}`;
