@@ -192,7 +192,7 @@ const FAQ = [['Do you work white-label?','Yes. The work goes out under your agen
 // Freebies: Figma Community files (figma.com/@aakarsh). Uses = times duplicated, as reported by Figma when added.
 const COMMUNITY_URL = 'https://www.figma.com/@aakarsh';
 const COMMUNITY = [
-{slug:'hotel-booking-app-ui',t:'Hotel booking app UI',k:'App UI',s:'Booking screens that make finding the right stay easier, starting with a broader search bar that does more of the work.',url:'https://www.figma.com/community/file/1201551095501582522',uses:1806,likes:21},
+{slug:'hotel-booking-app-ui',t:'Hotel booking app UI',k:'App UI',s:'Booking screens that make finding the right stay easier, starting with a broader search bar that does more of the work.',url:'https://www.figma.com/community/file/1201551095501582522',uses:1807,likes:21},
 {slug:'dynamic-island-iphone-14-pro',t:'Dynamic Island, iPhone 14 Pro',k:'Prototype',s:'A prototype-ready Dynamic Island you can drop into your own iPhone mockups.',url:'https://www.figma.com/community/file/1149791797947908516',uses:602,likes:7},
 {slug:'product-page-cards-with-complete-auto-layout',t:'Product page cards',k:'Auto layout',s:'Task and product cards built entirely with auto layout, to test how far it can stretch.',url:'https://www.figma.com/community/file/1220566330787404658',uses:247,likes:3},
 {slug:'figbruary-day-1',t:'Figbruary, day 1',k:'Illustration',s:'A night-time campsite illustration, made for the Figbruary challenge.',url:'https://www.figma.com/community/file/1202610647143442884',uses:248,likes:5},
@@ -205,6 +205,7 @@ const COMMUNITY = [
 // Covers live in images/writing/<slug>.jpg (16:10, about 800px wide), cropped from each article's header image.
 const WRITING_URL = 'https://aakarshbiju.medium.com/';
 const WRITING = [
+{slug:'webflow-told-me-which-files-were-slowing-my-site',t:'Webflow told me which files were slowing my site. It wouldn’t tell me where they were.',d:'Dec 2026',s:'Here’s a fun way to spend an afternoon: know exactly which image is slowing down your website, and have no idea which page it’s on.',url:'https://aakarshbiju.medium.com/webflow-told-me-which-files-were-slowing-my-site-it-wouldnt-tell-me-where-they-were-cef0bfe27715',auto:1},
 {slug:'you-launched-the-link-preview-didn-t',t:'You launched. The link preview didn’t.',d:'Dec 2026',s:'You spend weeks on a launch page. You share the link on LinkedIn. And the preview shows nothing. No image. Or a cropped image.',url:'https://aakarshbiju.medium.com/you-launched-the-link-preview-didnt-a15ff6b69b3e',auto:1},
 {slug:'2-4-mb-to-412-kb-the-boring-fix-behind-most-slow',t:'2.4 MB to 412 KB: the boring fix behind most slow websites',d:'Dec 2026',s:'If your website feels slow, I’d bet a coffee it’s the images.',url:'https://aakarshbiju.medium.com/2-4-mb-to-412-kb-the-boring-fix-behind-most-slow-websites-d3a44179beeb',auto:1},
 {slug:'i-asked-reddit-what-to-do-with-3-free-claude-res',t:'I asked Reddit what to do with 3 free Claude resets',d:'Dec 2026',s:'Last week I opened my Claude usage page and saw something I had never seen before: “Full reset · 3.',url:'https://aakarshbiju.medium.com/i-asked-reddit-what-to-do-with-3-free-claude-resets-27545b0c12a7',auto:1},
