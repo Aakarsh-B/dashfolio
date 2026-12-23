@@ -33,6 +33,9 @@ const PROJECTS = [
  key:['<b>Today:</b> weekly progress ring, check-ins, week strip and streaks','<b>Trends:</b> sessions against target, run distance, six months of mornings as a heatmap','<b>Age:</b> Garmin\'s fitness age with what\'s adding and taking off years, HRV, sleep and VO₂ max','<b>Badges:</b> 12 tiered families with levels and a "Next up" queue','<b>Light, dark and black themes</b>, as an Android app or installed from the browser'],
  res:'Built and shipped in under five hours with Claude Code, syncing real Garmin data on a free stack. It started as a personal tool. I then joined the Garmin Connect Developer Program and opened it up: anyone with a Garmin can <a href="tools/streaks">download Streaks</a> and connect their own account.',
  cap:['All four tabs, dark theme','Today and Trends, light theme','Fitness age and badges, black and dark themes']},
+{id:'mind-my-finance',t:'Mind My Finance Tracker',ty:'Web app · Design and build',n:0,me:'Design and build',made:['Finance tracker','Planner'],
+ s:'A simple finance tracker, with a planner alongside it, designed and built for a friend.',
+ out:'Two small web apps, a finance tracker and a planner, designed and built end to end for a friend.'},
 {id:'launch-film',t:'Creative Studio launch film · Directed in code',ty:'AI video · Creative direction',n:4,small:[1,2,3,4],video:'teaser.mp4',ask:'Want the full launch film? Ask me',
  me:'Creative director and builder: script, storyboard, art direction and assembly',when:'Nov 2026 · 2 weeks',tools:'Claude Code, fal, Higgsfield, Seedance, Gemini Omni, ElevenLabs',made:['64-second launch film','Script and storyboard','23 rendered versions'],
  s:'A 64-second launch film for Creative Studio, built as a code project instead of edited on a timeline: 23 versions in two weeks.',
@@ -137,7 +140,7 @@ const EXPERIENCE = [
  {t:'Senior Visual Designer',d:'Nov 2023 – Oct 2025',p:['Led and mentored a team of three: one junior designer and two developers.','Owned the design, development and deployment of all web operations.','Guided creative direction across campaigns, go-to-market assets, landing pages and brand collateral.','Worked closely with marketing and leadership to align design with business goals, reporting directly to the CEO on design performance and web strategy.','Built scalable workflows and design systems to keep work efficient and consistent.']}]},
 {co:'Hexnode (Mitsogo Inc.)',logo:'images/logos/hexnode.png',where:'Kochi',roles:[
  {t:'UI/UX Designer',d:'Aug 2021 – Oct 2023',p:['Revamped the Hexnode marketing website for better UX and full device responsiveness.','Designed UI components and multiple pages for A/B testing experiments.','Built the full event website for HexCon22, including inner pages and its design system.','Created the brand video and marketing assets for MWC Barcelona 2023.','Produced ads, social creatives, decks and mockups in line with the brand guidelines.']}]},
-{co:'Casper Academy',where:'Remote',roles:[
+{co:'Casper Academy',logo:'images/logos/casper.png',where:'Remote',roles:[
  {t:'Graphic Designer',d:'Apr 2020 – Jul 2021',p:['Designed daily social media creatives in line with the brand voice and campaign goals.','Created print materials: brochures, business cards, wall hangers and posters.']}]},
 {co:'Teaching',roles:[
  {t:'UI/UX Design Tutor, wibe creative academy',d:'Jan 2022 – Sep 2023',p:[]},

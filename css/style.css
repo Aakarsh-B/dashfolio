@@ -1538,3 +1538,21 @@ main,#app{overflow-x:clip}
 .cm-s dd{order:-1;margin:0;font:600 clamp(32px,4.4vw,44px)/1 var(--disp);letter-spacing:-.03em;color:var(--ink)}
 .cm-s dt{font-size:15px;line-height:1.35;color:#4a4c51}
 @media(max-width:760px){.l-claude>.wrap{padding-top:80px;padding-bottom:80px}.cm-top{flex-direction:column;align-items:flex-start;gap:32px}.cm-sq{--s:calc((100vw - 48px - 45px)/10);gap:5px}.cm-s{gap:20px 16px;margin-top:40px}.cm-s dd{font-size:28px}.cm-s dt{font-size:13px}}
+
+/* v4.1: one card everywhere, full-width intros, quieter footer */
+.ph-head .lead,.lead{max-width:none}
+.art-lg{display:grid;gap:10px;place-content:center;padding:0 22px;height:100%}
+.art-lg span{background:rgba(255,255,255,.09);border-radius:10px;padding:10px 14px;font:600 13.5px var(--head);color:#fff}
+/* footer: links on one line, copyright below */
+.fbar{flex-direction:column-reverse;align-items:stretch;gap:16px;max-width:1080px;font-size:14px}
+.fbar nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+/* brands: a quiet line, not a headline */
+.brands{margin-top:88px;opacity:.55;font-size:12px}
+.brands ul{gap:8px 22px;margin-top:12px}
+.brands li,.l-dark .brands li{font:500 14px var(--disp);letter-spacing:0;color:rgba(255,255,255,.78)}
+/* claude: smaller number and squares, no clipped B */
+.cm-big b{font-size:clamp(48px,7.4vw,80px);padding-right:.12em}
+.cm-sq{--s:clamp(15px,1.9vw,22px);gap:4px}
+.cm-sq i{border-radius:4px}
+.cm-top{margin-top:36px;gap:32px}
+@media(max-width:760px){.cm-sq{--s:calc((100vw - 48px - 36px)/10);gap:4px}}
