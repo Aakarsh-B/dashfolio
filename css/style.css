@@ -1556,3 +1556,4 @@ main,#app{overflow-x:clip}
 .cm-sq i{border-radius:4px}
 .cm-top{margin-top:36px;gap:32px}
 @media(max-width:760px){.cm-sq{--s:calc((100vw - 48px - 36px)/10);gap:4px}}
+.hcard.wide .frame{aspect-ratio:16/10}
