@@ -30,6 +30,7 @@ let firstRender=true;
 function renderNow(){
  const {key,proj,html,nav}=page(path());
  const main=$('main');
+ if(SKIN[key])document.body.dataset.skin=SKIN[key];else delete document.body.dataset.skin;
  // The build already wrote this page's HTML (data-pre names its route). Keep it on first load instead of rebuilding it,
  // so images and text the browser has already started on stay put.
  if(!(firstRender&&main.dataset.pre===path()))main.innerHTML=html;
@@ -46,6 +47,7 @@ function renderNow(){
  if(key==='/contact')initForm(query().get('s'));
  if(key==='/tools/image-compressor')initCompressor();
  if(key==='/tools/palette-generator')initPalette();
+ main.querySelectorAll('form.sub').forEach(initSub);
  if(key==='/tools/contrast-checker')initContrast();
  if(key==='/tools/image-palette')initImagePalette();
  if(key==='/tools/text-match-cut')initMatchCut();
@@ -670,4 +672,19 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   blobs.push({el,x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(w*.85),c:[pick(pal),pick(pal),pick(pal),pick(pal)],t:performance.now()});
   if(blobs.length>MAX)blobs.shift();if(!raf)raf=requestAnimationFrame(paint);
  },{passive:true});
+}
+
+// Email box: posts to the Worker in SUBSCRIBE_URL. Nothing is sent until the visitor presses the button.
+function initSub(f){
+ const m=f.querySelector('.sub-m'),b=f.querySelector('button');
+ f.onsubmit=async e=>{e.preventDefault();
+  const email=f.email.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='That email doesn\'t look right.';f.email.focus();return}
+  b.disabled=true;m.textContent='Sending…';
+  try{
+   const r=await fetch(SUBSCRIBE_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,source:f.dataset.src,website:f.website.value})});
+   if(!r.ok)throw 0;
+   f.classList.add('done');m.textContent='You\'re in. Thank you.';f.email.value='';
+  }catch(_){m.textContent='Something went wrong. Try again in a moment.';b.disabled=false}
+ }
 }

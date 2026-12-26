@@ -251,3 +251,6 @@ const BRANDS = [
 {n:'Creativate',url:'https://creativate.in',logo:'creativate.svg'},
 {n:'Galeno Hygiene'},{n:'Education Today'},{n:'Wedding Memories'},{n:'Daksha Ayuretreat'},{n:'Assure'},{n:'Travel Memories'},{n:'Personova'},{n:'Sharda Greens'},{n:'Sudama Stays'},{n:'Enchantive Asia'}];
 const SHOW_LOGOS = false; // true shows the white logo files instead of names
+
+// Where the email box posts. Leave empty until workers/subscribe.js is deployed: the box stays hidden while this is empty.
+const SUBSCRIBE_URL = '';

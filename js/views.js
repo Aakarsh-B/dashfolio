@@ -107,6 +107,9 @@ return `<div class="cm rv"><h2 class="l-h">Claudemaxxxing, <em>in numbers</em></
 <div class="cm-sq" role="img" aria-label="One square per day of Claude Code use from ${CLAUDE.from} to ${CLAUDE.to}; darker means more tokens">${cells}</div></div>
 <dl class="cm-s"><div><dt>replies from Claude Code</dt><dd>${CLAUDE.replies}</dd></div><div><dt>days in a row</dt><dd>${CLAUDE.streak}</dd></div><div><dt>replies on the busiest day</dt><dd>${Number(CLAUDE.peak).toLocaleString('en-US')}</dd></div></dl></div>`};
 const stackBlock=()=>`<div class="stack" id="stack" aria-roledescription="carousel" aria-label="Testimonials">${QUOTES.map(qcard).join('')}</div><span id="stPos" class="vh" role="status" aria-live="polite">1 of ${QUOTES.length}</span><p class="stack-hint">Flick the card to read the next one</p>`;
+// Routes that replace the site's header/footer and styling with their own look (css: body[data-skin=...]).
+const SKIN={'/tools/palette-generator':'palette'};
+const emailBox=src=>SUBSCRIBE_URL?`<form class="sub" data-src="${src}" novalidate><div><h2>New free tools, in your inbox</h2><p>I build a small tool most weeks. Get each one the day it ships. No spam, unsubscribe any time.</p></div><div class="sub-f"><label class="sr" for="sub-${src}">Email</label><input id="sub-${src}" name="email" type="email" autocomplete="email" placeholder="you@email.com" required><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn p" type="submit">Send me new tools</button></div><p class="sub-c">By signing up you agree to get occasional emails about new tools. Unsubscribe any time.</p><p class="sub-m" role="status" aria-live="polite"></p></form>`:'';
 const HOME_TOOLS=['webflow-speed','style-guide','palette-generator'];
 const HOME_WORK=['creative-studio','bitespeed','mavion','garmin-streaks'];
 const I_UR='M7 17L17 7M8 7h9v9';
@@ -167,13 +170,13 @@ const V={
  <div><h3>Resize first</h3><p>A 4000px photo in a 1200px slot wastes most of its weight. Set a max width to match where the image is shown: 1920 for full-width, 1280 or less for content.</p></div>
  <div><h3>Private by design</h3><p>Nothing is uploaded. Your browser does the work, so it's as fast as your device and works offline once the page has loaded.</p></div>
 </div><p class="tool-cta">I took a landing page from 47 to 85 on PageSpeed, mostly by fixing images like this. <a href="work-with-me">Need a faster site?</a></p></section>`,
-'/tools/palette-generator':()=>`${head('Palette generator','Lock the colours you love and generate the rest. Press space (or Generate) as often as you like, up to five colours. When it feels right, turn the palette into full 50–950 scales and download the lot.')}
-<div class="tk">
+'/tools/palette-generator':()=>`<div class="tk"><div class="stage"><div class="pg-bar"><a href="tools">‹ All tools</a><span>Click a hex to copy · 🔒 keeps a colour</span><a href="./">by Aakarsh B</a></div>
  <div class="pbar"><button class="btn p" type="button" id="gen">Generate <kbd>space</kbd></button><button class="btn sm" type="button" id="undo" disabled>Undo</button><button class="btn sm" type="button" id="addc">+ Add colour</button><span class="pbar-h">Click a hex to copy it · 🔒 keeps a colour</span></div>
- <div class="pal" id="pal" aria-live="polite"></div>
+ <div class="pal" id="pal" aria-live="polite"></div></div>
  <section class="scales"><div class="scales-h"><h2 class="h4">Full scales</h2><p class="hint">Every colour from 50 to 950, plus a neutral grey tinted by your first colour. Rename them for your code.</p></div><div id="scales"></div>
  <div class="exp"><div class="exp-h"><div class="seg" role="tablist" aria-label="Export format"><button role="tab" type="button" data-f="css" aria-selected="true">CSS</button><button role="tab" type="button" data-f="tw" aria-selected="false">Tailwind</button><button role="tab" type="button" data-f="json" aria-selected="false">JSON</button></div><span class="exp-b"><button class="btn sm" type="button" id="cpy">Copy code</button><button class="btn sm" type="button" id="dlf">Download file</button><button class="btn p sm" type="button" id="dlp">Download PNG</button></span></div><pre class="code" id="code" tabindex="0"></pre></div></section>
  <p class="tool-cta">Got a photo you like? Try <a href="tools/image-palette">palette from image</a>. Checking text colours? Try the <a href="tools/contrast-checker">contrast checker</a>.</p>
+ ${emailBox('palette-generator')}
 </div>
 <section class="tips"><h2 class="h3">Good to know</h2><div class="tip-grid">
  <div><h3>Lock, then explore</h3><p>Start with your brand colour, lock it, and generate. Each round picks a colour scheme (close neighbours, opposites or triads) built around what you've locked.</p></div>

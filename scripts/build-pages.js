@@ -25,10 +25,11 @@ const inlineFonts=html=>html.replace('<link rel="stylesheet" href="css/fonts.css
 // A copy in a sub-folder (or 404.html, at any depth) resolves every relative link from the site root.
 const rel=(html,pre)=>html.replace('<meta charset="utf-8">',`<meta charset="utf-8">\n<base href="${pre}">`);
 const src=f=>fs.readFileSync(path.join(root,f),'utf8');
-const data=new Function(src('js/data.js')+';'+src('js/views.js')+';return {PROJECTS,COMMUNITY,SERVICES,FAQ,FREE,page}')();
+const data=new Function(src('js/data.js')+';'+src('js/views.js')+';return {PROJECTS,COMMUNITY,SERVICES,FAQ,FREE,SKIN,page}')();
 const PROJ=Object.fromEntries(data.PROJECTS.map(p=>['projects/'+p.id,p]));
 // Fill the sidebar, page content and tab bar for one route, as app.js would on load.
 const fill=(html,route)=>{const p=data.page(route);return html
+ .replace('<body>',()=>data.SKIN[route]?`<body data-skin="${data.SKIN[route]}">`:'<body>')
  .replace('<nav aria-label="Main" id="nav"></nav>',()=>`<nav aria-label="Main" id="nav">${p.nav}</nav>`)
  .replace('<main id="main" tabindex="-1"></main>',()=>`<main id="main" tabindex="-1" data-pre="${route}">${p.html}</main>`)
  .replace('<ul id="brands"></ul>',()=>`<ul id="brands">${p.brands}</ul>`)

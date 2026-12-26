@@ -1557,3 +1557,63 @@ main,#app{overflow-x:clip}
 .cm-top{margin-top:36px;gap:32px}
 @media(max-width:760px){.cm-sq{--s:calc((100vw - 48px - 36px)/10);gap:4px}}
 .hcard.wide .frame{aspect-ratio:2/1}
+
+/* v4.2: Palette generator has its own look (body[data-skin=palette]); the site header and footer step aside */
+body[data-skin=palette]{background:#0d0d0f;color:#f4f4f1;--ink:#f4f4f1;--faint:rgba(244,244,241,.58);font-family:'Bricolage Grotesque','Funnel Sans',system-ui,sans-serif}
+body[data-skin=palette] #top,body[data-skin=palette] .foot,body[data-skin=palette] .tabbar,body[data-skin=palette] .skip+.cur{display:none}
+body[data-skin=palette] main{padding:0;max-width:none}
+body[data-skin=palette] .tk{max-width:none;padding:0;margin:0}
+body[data-skin=palette] .stage{position:relative;height:100svh;min-height:560px}
+body[data-skin=palette] .pal{height:100%;min-height:0;border-radius:0;box-shadow:none}
+body[data-skin=palette] .pcol{padding:0 12px 150px;gap:10px;transition:flex .5s cubic-bezier(.2,.7,.2,1)}
+body[data-skin=palette] .pcol:hover{flex:1.35}
+body[data-skin=palette] .pc-hex{font:700 clamp(22px,3.4vw,50px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+body[data-skin=palette] .pc-n{font:500 clamp(13px,1.1vw,16px) 'Bricolage Grotesque',sans-serif;opacity:.75;text-transform:capitalize}
+body[data-skin=palette] .pg-bar{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px clamp(18px,3vw,40px);color:#fff;mix-blend-mode:difference;font:600 15px 'Bricolage Grotesque',sans-serif}
+body[data-skin=palette] .pg-bar a{color:inherit;text-decoration:none}
+body[data-skin=palette] .pg-bar a:hover{text-decoration:underline}
+body[data-skin=palette] .pg-bar span{opacity:.75;font-weight:500;font-size:14px}
+body[data-skin=palette] .pbar{position:absolute;z-index:7;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-wrap:nowrap;gap:6px;padding:8px;border-radius:999px;background:#0d0d0f;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+body[data-skin=palette] .pbar .btn{white-space:nowrap}
+body[data-skin=palette] .pbar .btn.p{background:#2f56f5;color:#fff;border-color:transparent}
+body[data-skin=palette] .pbar .btn:not(.p){background:transparent;color:#f4f4f1;border-color:rgba(255,255,255,.16)}
+body[data-skin=palette] .scales,body[data-skin=palette] .tool-cta,body[data-skin=palette] .sub{max-width:1100px;margin-left:auto;margin-right:auto;padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
+body[data-skin=palette] .scales{padding-top:clamp(70px,10vw,130px)}
+body[data-skin=palette] .scales-h h2{font:700 clamp(36px,6vw,72px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:#f4f4f1}
+body[data-skin=palette] .hint,body[data-skin=palette] .tool-cta{color:rgba(244,244,241,.6)}
+body[data-skin=palette] .tool-cta a{color:#9fb1ff}
+body[data-skin=palette] .sname{background:#17171b;color:#f4f4f1;border-color:rgba(255,255,255,.12)}
+body[data-skin=palette] .exp{background:#17171b;border-radius:22px;color:#f4f4f1}
+body[data-skin=palette] .code{background:transparent;color:#d9def7}
+body[data-skin=palette] .seg button{color:#f4f4f1}
+body[data-skin=palette] .exp .btn:not(.p){background:transparent;color:#f4f4f1;border-color:rgba(255,255,255,.18)}
+/* email box (any skin) */
+.sub{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 48px;align-items:center;margin:clamp(50px,7vw,90px) auto;padding:clamp(26px,4vw,44px);border-radius:28px;background:#2f56f5;color:#fff}
+.sub h2{font:700 clamp(26px,3.4vw,42px)/1.05 'Bricolage Grotesque','Funnel Sans',sans-serif;letter-spacing:-.02em;margin:0 0 8px;color:#fff}
+.sub p{margin:0;color:rgba(255,255,255,.85);font-size:15.5px}
+.sub-f{display:flex;gap:8px;flex-wrap:wrap}
+.sub-f input[type=email]{flex:1 1 200px;min-width:0;padding:15px 20px;border-radius:999px;border:0;font:500 16px inherit;background:#fff;color:#0d0d0f}
+.sub-f .btn{background:#0d0d0f;color:#fff;border-color:transparent}
+.sub .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sub-m{grid-column:1/-1;min-height:1.2em;font-size:14px!important}
+.sub.done .sub-f{display:none}
+body[data-skin=palette] .sub{width:calc(100% - clamp(36px,8vw,80px));max-width:1020px;padding:clamp(26px,4vw,44px)}
+@media(max-width:760px){.sub{grid-template-columns:1fr}
+ body[data-skin=palette] .stage{height:auto;min-height:0}
+ body[data-skin=palette] .pal{height:auto}
+ body[data-skin=palette] .pcol{padding:14px 18px;min-height:19svh}
+ body[data-skin=palette] .pcol:hover{flex:1}
+ body[data-skin=palette] .pg-bar span{display:none}
+ body[data-skin=palette] .pg-bar{position:static;mix-blend-mode:normal;color:#f4f4f1;background:#0d0d0f;padding:16px 18px}
+ body[data-skin=palette] .pbar{position:sticky;bottom:14px;left:auto;transform:none;margin:14px auto;width:max-content;max-width:calc(100% - 24px)}}
+body[data-skin=palette] .pbar-h{display:none}
+body[data-skin=palette] .pg-bar{mix-blend-mode:normal;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+body[data-skin=palette] .tips{max-width:1100px;margin:0 auto;padding:clamp(30px,5vw,60px) clamp(18px,4vw,40px) 40px}
+body[data-skin=palette] .tips h2{font:700 clamp(30px,4.5vw,52px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:#f4f4f1;margin-bottom:24px}
+body[data-skin=palette] .tip-grid>div{background:#17171b;border-radius:22px;padding:26px;color:rgba(244,244,241,.7)}
+body[data-skin=palette] .tip-grid h3{color:#f4f4f1;font:700 20px 'Bricolage Grotesque',sans-serif}
+body[data-skin=palette] .tips~*,body[data-skin=palette] main>p{max-width:1100px;margin-left:auto;margin-right:auto;padding:0 clamp(18px,4vw,40px);color:rgba(244,244,241,.6)}
+body[data-skin=palette] .tips~* a,body[data-skin=palette] main>p a{color:#9fb1ff}
+body[data-skin=palette] #dlp{background:#2f56f5;color:#fff}
+.sub-c{grid-column:1/-1;font-size:13px!important;opacity:.8;margin-top:-14px!important}
+.sub.done{grid-template-columns:1fr}.sub.done .sub-c{display:none}
