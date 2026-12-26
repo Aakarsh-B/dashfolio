@@ -111,10 +111,10 @@ const HOME_TOOLS=['webflow-speed','style-guide','palette-generator'];
 const HOME_WORK=['creative-studio','bitespeed','mavion','garmin-streaks'];
 const I_UR='M7 17L17 7M8 7h9v9';
 // One card for every list page: a clean image, a ↗ that pops in on hover, a title and one quiet line.
-const gcard=(o,i=9)=>`<a class="hcard rv${o.wide?' wide':''}" href="${o.href}"${o.ext?' target="_blank" rel="noopener"':''}><div class="frame"><img src="${o.img}"${o.set?` srcset="${o.set}" sizes="(max-width:760px) 46vw, 460px"`:''} width="${o.wide?1600:1200}" height="${o.wide?1000:900}" alt="${o.alt||''}" ${i<2?'':'loading="lazy"'}><span class="go" aria-hidden="true">${SVGI(I_UR)}</span></div><h3>${o.t}</h3><p>${o.sub}${o.ext?'<span class="sr"> (opens in a new tab)</span>':''}</p></a>`;
+const gcard=(o,i=9)=>`<a class="hcard rv${o.wide?' wide':''}" href="${o.href}"${o.ext?' target="_blank" rel="noopener"':''}><div class="frame"><img src="${o.img}"${o.set?` srcset="${o.set}" sizes="(max-width:760px) 46vw, 460px"`:''} width="${o.wide?1600:1200}" height="${o.wide?800:900}" alt="${o.alt||''}" ${i<2?'':'loading="lazy"'}><span class="go" aria-hidden="true">${SVGI(I_UR)}</span></div><h3>${o.t}</h3><p>${o.sub}${o.ext?'<span class="sr"> (opens in a new tab)</span>':''}</p></a>`;
 const hcard=(p,i=9)=>gcard({href:'projects/'+p.id,img:coverSm(p),set:coverSet(p),alt:p.t+' cover',t:p.t.split(' · ')[0],sub:p.ty},i);
 const toolCard=(t,i)=>gcard({href:'tools/'+t[0],img:'images/tool-covers/'+t[0]+'.jpg',alt:t[1],t:t[1],sub:t[2]},i);
-const postCard=(w,i)=>gcard({href:w.url,ext:1,wide:1,img:'images/writing/'+w.slug+'.jpg?v=2',t:w.t,sub:'Medium · '+w.d},i);
+const postCard=(w,i)=>gcard({href:w.url,ext:1,wide:1,img:'images/writing/'+w.slug+'.jpg?v=3',t:w.t,sub:'Medium · '+w.d},i);
 const freebieCard=(c,i)=>gcard({href:c.url,ext:1,img:'images/community/'+c.slug+'.jpg',alt:c.t+' preview',t:c.t,sub:c.k+' · '+kfmt(c.uses)+' uses'},i);
 const certCard=(c,i)=>gcard({href:c.url,ext:1,img:c.img,alt:c.t+' certificate for Aakarsh B',t:c.t,sub:c.by+' · '+c.d},i);
 const ME=WORLD.find(w=>w.src.endsWith('me.jpg'));
