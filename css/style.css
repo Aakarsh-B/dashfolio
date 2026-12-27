@@ -1617,3 +1617,15 @@ body[data-skin=palette] .tips~* a,body[data-skin=palette] main>p a{color:#9fb1ff
 body[data-skin=palette] #dlp{background:#2f56f5;color:#fff}
 .sub-c{grid-column:1/-1;font-size:13px!important;opacity:.8;margin-top:-14px!important}
 .sub.done{grid-template-columns:1fr}.sub.done .sub-c{display:none}
+
+/* v4.3: Writing is a list led by the title; the thumbnail is a small side image */
+.wlist{border-top:1px solid var(--line,rgba(0,0,0,.1))}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,240px);gap:clamp(18px,4vw,56px);align-items:center;padding:clamp(22px,3vw,34px) 0;border-bottom:1px solid var(--line,rgba(0,0,0,.1));color:inherit;text-decoration:none}
+.wr-m{display:block;font:500 13.5px var(--head);color:var(--faint,#777);margin-bottom:10px}
+.wrow h3{font:700 clamp(22px,2.9vw,34px)/1.12 var(--head);letter-spacing:-.02em;margin:0 0 10px;text-wrap:pretty;max-width:26em;transition:color .2s}
+.wrow p{margin:0 0 14px;color:var(--faint,#666);font-size:16px;line-height:1.5;max-width:62ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wr-go{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--head);color:var(--ink);opacity:.55;transition:opacity .2s,gap .2s}
+.wr-go svg{width:14px;height:14px}
+.wrow:hover h3{color:#2f56f5}.wrow:hover .wr-go{opacity:1;gap:9px}
+.wr-i{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+@media(max-width:640px){.wrow{grid-template-columns:1fr;gap:14px}.wr-i{order:-1;max-width:210px}}
